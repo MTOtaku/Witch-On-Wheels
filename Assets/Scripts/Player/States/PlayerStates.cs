@@ -797,11 +797,19 @@ public class GrindState : PlayerState {
 }
 
 // ------------------------------------------- Interact -------------------------------------------
-// Jogador interagindo (diálogo, NPC, objeto). O movimento fica desabilitado:
-// só freia até parar. Quem entra e sai deste estado é o PlayerController
-// (TryBeginInteraction / EndInteraction), chamado pelo sistema de diálogo.
+public enum InteractType {
+    None,
+    Dialog,
+    QuestBook
+}
 public class InteractState : PlayerState {
+    public InteractType CurrentType { get; private set; } = InteractType.None;
+
     public InteractState(PlayerController player) : base(player) { }
+
+    public void SetInteractType(InteractType interactType) {
+        CurrentType = interactType;
+    }
 
     public override void Enter() {
         player.ConsumeJump();           // um pulo apertado antes não dispara ao sair
@@ -809,13 +817,11 @@ public class InteractState : PlayerState {
         player.SetGravityMultiplier(1f);
         player.PlayAnimation(PlayerAnim.Interact);
     }
-
-    // Sem lógica no Tick: nenhuma transição acontece sozinha, só o EndInteraction sai daqui.
-
-    // Freia até parar e deixa a gravidade agir (se estiver no ar, cai)
+    
     public override void PhysicsTick() => player.MoveHorizontal(0f, braking: true);
 
     public override void Exit() {
+        CurrentType = InteractType.None;
         player.ConsumeJump();           // botões apertados durante o diálogo não viram pulo
     }
 }
