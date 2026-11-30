@@ -981,29 +981,7 @@ public class PlayerController : MonoBehaviour {
             return interactAllowedInAir && (current == Rise || current == Fall);
         }
     }
-
-    // Entra no estado Interagindo e desabilita o movimento. Retorna false se não pôde (ex.: está no trilho).
-    public bool TryBeginInteraction() {
-        if (!CanInteract) return false;
-
-        StateMachine.ChangeState(Interact);
-        InteractionStarted?.Invoke();
-        onInteractionStarted?.Invoke();
-        return true;
-    }
-
-    // Versão sem retorno, para ligar em UnityEvent / botões / sistema de diálogo
-    public void BeginInteraction() => TryBeginInteraction();
-
-    // Sai do estado Interagindo e devolve o controle. Chamar ao terminar o diálogo.
-    public void EndInteraction() {
-        if (!IsInteracting) return;
-
-        StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
-        InteractionEnded?.Invoke();
-        onInteractionEnded?.Invoke();
-    }
-
+    
     // ------------------------------------------- Rail: tempo, boost, embalo -------------------------------------------
 
     // Chamado pelo GrindState ao entrar (true) e sair (false) do trilho
@@ -1367,5 +1345,14 @@ public class PlayerController : MonoBehaviour {
         Gizmos.DrawLine(
             new Vector3(railCheckPosition.x + zx, railCheckPosition.y - h, railCheckPosition.z),
             new Vector3(railCheckPosition.x + zx, railCheckPosition.y + h, railCheckPosition.z));
+    }
+
+    private void PausePlayer(bool isPaused){
+        if (isPaused) {
+            StateMachine.ChangeState(Interact);
+        }
+        else {
+            StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
+        }
     }
 }

@@ -319,8 +319,9 @@ MonoBehaviour:
   entrance: 0
   entryZoneLength: 3
   insideSide: 0
+  entryFollowsFacing: 1
   wrongWayTolerance: 1
   sideTolerance: 0.1
   reentryWindow: 1
-  lockDirection: 1
+  allowReverse: 1
   allowRailSwitch: 0

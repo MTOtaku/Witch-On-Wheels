@@ -490,12 +490,11 @@ public class GrindState : PlayerState {
 
         Vector2 tangent = _rail.GetTangent(_distance);
 
-        // Trilhos especiais (loop) obrigam o lado e o sentido; os comuns deixam livre
+        // Trilhos especiais (loop) podem obrigar o lado e/ou o sentido; os comuns deixam livre
         RailEntry entry = player.GrindEntry;
-        bool forced = entry.Forced;
 
         // Lado do trilho em que o Player está (normalmente em cima)
-        if (forced) {
+        if (entry.SideForced) {
             _normalSign = entry.normalSign;
         }
         else {
@@ -504,13 +503,13 @@ public class GrindState : PlayerState {
             _normalSign = Mathf.Abs(side) > 0.01f ? Mathf.Sign(side) : (Perp(tangent).y >= 0f ? 1f : -1f);
         }
 
-        // Lado do mundo: input atual, senão o movimento horizontal. Parado: o lado para onde o trilho segue.
+        // Lado do mundo: input atual, senão o movimento horizontal. Parado: para onde o Player está OLHANDO.
         int worldSide;
         if (player.HasInput)                         worldSide = player.MoveInput > 0f ? 1 : -1;
         else if (Mathf.Abs(player.VelocityX) > 0.5f) worldSide = player.VelocityX > 0f ? 1 : -1;
-        else                                         worldSide = tangent.x >= 0f ? 1 : -1;
+        else                                         worldSide = player.FacingDirection >= 0 ? 1 : -1;
 
-        _dir = forced ? entry.dir : SideToDir(tangent, worldSide);
+        _dir = entry.DirForced ? entry.dir : SideToDir(tangent, worldSide);
         _lastInputSide = player.HasInput ? (player.MoveInput > 0f ? 1 : -1) : 0;
 
         // Velocidade ao entrar: a guardada do pulo (volta com a mesma velocidade) ou o embalo atual
@@ -759,10 +758,8 @@ public class GrindState : PlayerState {
         float newNormalSign = Vector2.Dot(Perp(nextTangent), oldNormal) >= 0f ? 1f : -1f;
 
         // Se o novo trilho for um loop, ele obriga o sentido e o lado
-        if (nextEntry.Forced) {
-            newDir = nextEntry.dir;
-            newNormalSign = nextEntry.normalSign;
-        }
+        if (nextEntry.SideForced) newNormalSign = nextEntry.normalSign;
+        if (nextEntry.DirForced) newDir = nextEntry.dir;
 
         _speed *= newDir * _dir;
         _dir = newDir;
