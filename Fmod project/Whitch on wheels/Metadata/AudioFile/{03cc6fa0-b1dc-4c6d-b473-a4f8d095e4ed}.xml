@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{03cc6fa0-b1dc-4c6d-b473-a4f8d095e4ed}">
+		<property name="assetPath">
+			<value>caindo.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>6.1473958333333334</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0c6528b1-4b10-413c-92f4-f127e816eca7}</destination>
+		</relationship>
+	</object>
+</objects>
