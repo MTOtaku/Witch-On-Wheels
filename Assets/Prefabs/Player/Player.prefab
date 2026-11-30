@@ -754,6 +754,10 @@ MonoBehaviour:
   onInteractionStarted:
     m_PersistentCalls:
       m_Calls: []
+  instantTransitionAnims:
+  - TurnOver
+  - Grind
+  - LedgeGrab
   onInteractionEnded:
     m_PersistentCalls:
       m_Calls: []
@@ -767,11 +771,10 @@ MonoBehaviour:
   wallDirection: 0
   currentSpeed: 0
   currentVelocity: {x: 0, y: 0}
+  playerQuestManager: {fileID: 5521326752157535231}
   currentState: 
   data: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   playerInteractable: {fileID: 5266231385878499710}
-  playerQuestManager: {fileID: 5521326752157535231}
-  playerInventoryManager: {fileID: 1635841917595955590}
 --- !u!114 &3600075169590544203
 MonoBehaviour:
   m_ObjectHideFlags: 0
