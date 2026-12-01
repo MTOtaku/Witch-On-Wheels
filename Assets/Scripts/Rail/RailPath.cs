@@ -13,10 +13,11 @@ public enum RailEndLaunch {
 // Resultado da consulta de entrada em um trilho (ver RailPath.TryGetEntry)
 public struct RailEntry {
     public float distance;     // onde no trilho o Player entra
-    public int dir;            // 0 = livre (trilho comum). +1 / -1 = sentido OBRIGATÓRIO (+1 rumo ao fim, -1 rumo ao início)
-    public float normalSign;   // lado OBRIGATÓRIO do trilho (+1 / -1). Só vale se dir != 0
+    public float normalSign;   // lado OBRIGATÓRIO do trilho (+1 / -1). 0 = livre (trilho comum: fica do lado onde está)
+    public int dir;            // sentido OBRIGATÓRIO (+1 rumo ao fim, -1 rumo ao início). 0 = livre (input, velocidade ou para onde olha)
 
-    public bool Forced => dir != 0;
+    public bool SideForced => normalSign != 0f;
+    public bool DirForced => dir != 0;
 }
 
 // Lembrança da última saída de um loop, para o Player poder voltar a ele no ar (ver LoopRailPath.reentryWindow)
@@ -226,7 +227,7 @@ public class RailPath : MonoBehaviour {
     // feet = pés, pivot = pivô do Player, velocity = velocidade atual, maxDistance = raio máximo de detecção,
     // reentry = lembrança da última saída deste trilho (inactive = nenhuma).
     public virtual bool TryGetEntry(Vector2 feet, Vector2 pivot, Vector2 velocity, float maxDistance, RailReentry reentry, out RailEntry entry) {
-        entry = new RailEntry { distance = GetClosestDistance(feet), dir = 0, normalSign = 0f };
+        entry = new RailEntry { distance = GetClosestDistance(feet), normalSign = 0f, dir = 0 };
         return true;
     }
 
