@@ -339,6 +339,8 @@ public class PlayerController : MonoBehaviour {
     public LedgeClimbState LedgeClimb { get; private set; }
     public GrindState Grind { get; private set; }
     public InteractState Interact { get; private set; }
+    public DeathState Death { get; private set; }
+    public RespawnState Respawn { get; private set; }
 
     // ------------------------------------------- Leitura de entrada -------------------------------------------
     public float MoveInput { get; private set; }
@@ -527,6 +529,8 @@ public class PlayerController : MonoBehaviour {
         LedgeClimb = new LedgeClimbState(this);
         Grind = new GrindState(this);
         Interact = new InteractState(this);
+        Death = new DeathState(this);
+        Respawn = new RespawnState(this);
 
         StateMachine.StateChanged += (_, next) =>
             currentState = next != null ? next.GetType().Name : string.Empty;
@@ -597,6 +601,15 @@ public class PlayerController : MonoBehaviour {
 
     // ------------------------------------------- Ler Input -------------------------------------------
     private void ReadInput(){
+        if (IsDeadOrRespawning) {
+            MoveInput = 0f;
+            MoveInputY = 0f;
+            JumpHeld = false;
+            _jumpBufferTimer = 0f;
+            _jumpReleased = false;
+            return;
+        }
+
         if (IsInteracting) {
             MoveInput = 0f;
             MoveInputY = 0f;
@@ -1074,7 +1087,7 @@ public class PlayerController : MonoBehaviour {
         if (!flipSpriteToFacing || StateMachine == null) return;
 
         PlayerState current = StateMachine.Current;
-        if (current == Grind || current == Interact || current == TurnOver) return;
+        if (current == Grind || current == Interact || current == TurnOver || current == Death || current == Respawn) return;
 
         // Quina: sempre olha para a parede/quina (LedgeDir = lado da quina), não importa como chegou
         if (current == LedgeGrab || current == LedgeClimb) {
@@ -1103,11 +1116,27 @@ public class PlayerController : MonoBehaviour {
 
     // Flag de leitura: o jogador está no estado Interagindo (movimento desabilitado)
     public bool IsInteracting => StateMachine != null && StateMachine.Current == Interact;
+    public bool IsDeadOrRespawning => StateMachine != null && (StateMachine.Current == Death || StateMachine.Current == Respawn);
+
+    public void EnterDeathState(){
+        if (StateMachine == null || IsDeadOrRespawning) return;
+        StateMachine.ChangeState(Death);
+    }
+
+    public void EnterRespawnState(){
+        if (StateMachine == null) return;
+        StateMachine.ChangeState(Respawn);
+    }
+
+    public void FinishRespawnState(){
+        if (StateMachine == null || StateMachine.Current != Respawn) return;
+        StateMachine.ChangeState(isGrounded ? Idle : Fall);
+    }
 
     // Só pode começar a interagir parado no chão (ou no ar, se permitido) e fora de outro estado especial
     public bool CanInteract {
         get {
-            if (!enabled || StateMachine == null || IsInteracting) return false;
+            if (!enabled || StateMachine == null || IsInteracting || IsDeadOrRespawning) return false;
 
             PlayerState current = StateMachine.Current;
             if (current is GroundedState) return true;

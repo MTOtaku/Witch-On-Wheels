@@ -14,6 +14,8 @@ public static class PlayerAnim {
     public static readonly int Grind      = Animator.StringToHash("Grind");
     public static readonly int RailSwitch = Animator.StringToHash("RailSwitch");
     public static readonly int Interact   = Animator.StringToHash("Interact");     // ainda sem animação: mantém a atual   // ainda sem animação: usa a de pulo (Rise)
+    public static readonly int Death      = Animator.StringToHash("Death");
+    public static readonly int Respawn    = Animator.StringToHash("Respawn");
 }
 
 // -------------------------------------------  Base dos estados no chão -------------------------------------------
@@ -836,5 +838,53 @@ public class InteractState : PlayerState {
     public override void Exit() {
         CurrentType = InteractType.None;
         player.ConsumeJump();           // botões apertados durante o diálogo não viram pulo
+    }
+}
+
+// ------------------------------------------- Death & Respawn -------------------------------------------
+public class DeathState : PlayerState {
+    public DeathState(PlayerController player) : base(player) { }
+
+    public override void Enter() {
+        player.StopRailBoost();
+        player.ClearRailMomentum();
+        player.ConsumeJump();
+
+        if (player.rb != null) {
+            player.rb.linearVelocity = Vector2.zero;
+            player.rb.angularVelocity = 0f;
+            player.rb.bodyType = RigidbodyType2D.Static;
+        }
+
+        player.PlayAnimation(PlayerAnim.Death);
+    }
+}
+
+public class RespawnState : PlayerState {
+    public RespawnState(PlayerController player) : base(player) { }
+
+    public override void Enter() {
+        player.ConsumeJump();
+
+        if (player.rb != null) {
+            if (player.rb.bodyType != RigidbodyType2D.Static) {
+                player.rb.linearVelocity = Vector2.zero;
+                player.rb.angularVelocity = 0f;
+                player.rb.bodyType = RigidbodyType2D.Static;
+            }
+        }
+
+        player.PlayAnimation(PlayerAnim.Respawn);
+    }
+
+    public override void Exit() {
+        if (player.rb != null) {
+            player.rb.bodyType = RigidbodyType2D.Dynamic;
+            player.rb.linearVelocity = Vector2.zero;
+            player.rb.angularVelocity = 0f;
+        }
+
+        player.SetGravityMultiplier(1f);
+        player.ConsumeJump();
     }
 }

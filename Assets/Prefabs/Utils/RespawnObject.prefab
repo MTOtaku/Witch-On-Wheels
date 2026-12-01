@@ -125,6 +125,8 @@ MonoBehaviour:
   targetSpawnPoint: {fileID: 2828155730688390605}
   playerTag: Player
   resetVelocity: 1
+  deathDuration: 2
+  respawnDuration: 2
   onTeleport:
     m_PersistentCalls:
       m_Calls: []

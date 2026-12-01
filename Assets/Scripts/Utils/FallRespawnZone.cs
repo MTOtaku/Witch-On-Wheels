@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,6 +18,15 @@ public class FallRespawnZone : MonoBehaviour
 
     [Tooltip("Zera a velocidade física do jogador ao teleportar para evitar que continue caindo.")]
     [SerializeField] private bool resetVelocity = true;
+
+    [Header("Timers de Morte e Respawn")]
+    [Tooltip("Tempo (s) no estado Death (animação de morte) antes de teleportar o jogador.")]
+    [Min(0f)]
+    [SerializeField] private float deathDuration = 0.5f;
+
+    [Tooltip("Tempo (s) no estado Respawn (animação de respawn) após o teleporte antes de devolver o controle e a física Dynamic.")]
+    [Min(0f)]
+    [SerializeField] private float respawnDuration = 0.5f;
 
     [Header("Eventos (Opcional)")]
     [Tooltip("Evento disparado no momento em que o jogador é teleportado.")]
@@ -65,15 +75,43 @@ public class FallRespawnZone : MonoBehaviour
         PlayerController playerController = incomingObject.GetComponentInParent<PlayerController>();
         if (playerController != null)
         {
+            if (playerController.IsDeadOrRespawning) return;
+
             playerRoot = playerController.transform;
+            StartCoroutine(RespawnSequence(playerController, playerRoot));
+            return;
         }
 
+        TeleportPlayer(playerRoot);
+        onTeleport?.Invoke();
+    }
+
+    private IEnumerator RespawnSequence(PlayerController playerController, Transform playerRoot)
+    {
+        playerController.EnterDeathState();
+
+        if (deathDuration > 0f)
+            yield return new WaitForSeconds(deathDuration);
+
+        TeleportPlayer(playerRoot);
+        onTeleport?.Invoke();
+
+        playerController.EnterRespawnState();
+
+        if (respawnDuration > 0f)
+            yield return new WaitForSeconds(respawnDuration);
+
+        playerController.FinishRespawnState();
+    }
+
+    private void TeleportPlayer(Transform playerRoot)
+    {
         // 1. Tratamento para física 2D (Rigidbody2D)
         Rigidbody2D rb2D = playerRoot.GetComponent<Rigidbody2D>();
         if (rb2D != null)
         {
             rb2D.position = targetSpawnPoint.position;
-            if (resetVelocity)
+            if (resetVelocity && rb2D.bodyType != RigidbodyType2D.Static)
             {
 #if UNITY_6000_0_OR_NEWER
                 rb2D.linearVelocity = Vector2.zero;
@@ -89,7 +127,7 @@ public class FallRespawnZone : MonoBehaviour
         if (rb3D != null)
         {
             rb3D.position = targetSpawnPoint.position;
-            if (resetVelocity)
+            if (resetVelocity && !rb3D.isKinematic)
             {
 #if UNITY_6000_0_OR_NEWER
                 rb3D.linearVelocity = Vector3.zero;
@@ -112,8 +150,6 @@ public class FallRespawnZone : MonoBehaviour
         {
             playerRoot.position = targetSpawnPoint.position;
         }
-
-        onTeleport?.Invoke();
     }
 
     private void OnDrawGizmos()
