@@ -29,6 +29,10 @@ public class LoopRailPath : RailPath {
              "Em um loop desenhado anti-horário o lado de dentro é a ESQUERDA. Os risquinhos verde-água no Gizmo mostram onde o Player vai ficar.")]
     public LoopSide insideSide = LoopSide.Left;
 
+    [Tooltip("Sentido ao entrar. Ligado: o Player vai para onde está OLHANDO (ou onde segura o direcional / se move), mesmo parado, sem precisar segurar o direcional antes. " +
+             "Desligado: o sentido é sempre o da ponta de entrada para dentro do loop.")]
+    public bool entryFollowsFacing = true;
+
     [Tooltip("Velocidade horizontal (u/s) máxima, no sentido CONTRÁRIO ao da entrada, que ainda é aceita para agarrar. Acima disso o Player não gruda (está vindo pelo lado errado).")]
     [Min(0f)] public float wrongWayTolerance = 1f;
 
@@ -41,8 +45,8 @@ public class LoopRailPath : RailPath {
     [Min(0f)] public float reentryWindow = 1f;
 
     [Header("Dentro do loop")]
-    [Tooltip("Impede o Player de inverter o sentido dentro do loop (evita voltar de costas no meio da curva).")]
-    public bool lockDirection = true;
+    [Tooltip("Permite inverter o sentido dentro do loop: apertar o lado oposto ao que o Player está indo faz ele frear e voltar (igual ao trilho comum). Desligado: o sentido fica travado.")]
+    public bool allowReverse = true;
 
     [Tooltip("Permite trocar de trilho (cima/baixo) de dentro do loop.")]
     public bool allowRailSwitch = false;
@@ -55,7 +59,7 @@ public class LoopRailPath : RailPath {
     // É um lado FÍSICO do trilho, igual nos dois sentidos de percurso.
     private float NormalSign => insideSide == LoopSide.Left ? 1f : -1f;
 
-    public override bool LockDirection => lockDirection;
+    public override bool LockDirection => !allowReverse;
     public override bool AllowRailSwitch => allowRailSwitch;
     public override float ReentryWindow => reentryWindow;
 
@@ -128,7 +132,8 @@ public class LoopRailPath : RailPath {
 
             bestSqr = sqr;
             found = true;
-            entry = new RailEntry { distance = d, dir = travelSign, normalSign = normalSign };
+            // O lado é sempre obrigatório. O sentido só é obrigatório se o loop não seguir para onde o Player olha.
+            entry = new RailEntry { distance = d, normalSign = normalSign, dir = entryFollowsFacing ? 0 : travelSign };
         }
     }
 
