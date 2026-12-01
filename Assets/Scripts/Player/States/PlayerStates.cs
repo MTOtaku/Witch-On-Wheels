@@ -570,8 +570,8 @@ public class GrindState : PlayerState {
         UpdateDirection();
         UpdateFlip();
 
-        // Boost: só liga se não estiver ativo nem em cooldown.
-        if (player.RailBoostPressed) player.TryStartRailBoost();
+        // Boost: ativa enquanto o botão estiver segurado (se tiver carga suficiente) e desativa ao soltar.
+        player.SetRailBoostInput(player.RailBoostHeld);
 
         TiltVisual();
     }
@@ -624,6 +624,7 @@ public class GrindState : PlayerState {
     }
 
     public override void Exit() {
+        player.StopRailBoost();
         player.SetGravityMultiplier(1f);
         player.SetRailGrinding(false);
         player.StartRailCooldown();

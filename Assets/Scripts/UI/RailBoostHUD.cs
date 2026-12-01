@@ -80,23 +80,7 @@ public class RailBoostHUD : MonoBehaviour
     {
         if (fillImage == null) return;
 
-        float fill;
-        if (player.RailBoostReady)
-        {
-            fill = 1f;
-        }
-        else
-        {
-            // One continuous refill spanning boost duration + cooldown
-            float total = player.railBoostDuration + player.railBoostCooldown;
-            float timeLeft = player.RailBoostActive
-                ? player.RailBoostTimeLeft + player.railBoostCooldown
-                : player.RailBoostCooldownLeft;
-
-            fill = total > 0f ? 1f - Mathf.Clamp01(timeLeft / total) : 1f;
-        }
-
-        fillImage.fillAmount = fill;
+        fillImage.fillAmount = player.RailBoostChargeNormalized;
     }
 
     private void UpdatePulse()
