@@ -430,7 +430,7 @@ public class PlayerController : MonoBehaviour {
     private float _coyoteTimer;
     private float _jumpBufferTimer;
     private bool _jumpReleased;
-
+    private bool _isBookOpen;
     // ------------------------------------------- Wall Jump & Wall Grab -------------------------------------------
     private float _wallJumpControlTimer; // bloqueio do controle horizontal
     private int _wallJumpDir; // lado da parede de onde pulou (para manter impulso)
@@ -510,6 +510,7 @@ public class PlayerController : MonoBehaviour {
         if (railBoostAction?.action != null) railBoostAction.action.Enable();
         if (bookAction?.action != null) bookAction.action.Enable();
 
+        GameEvents.System.PauseGame += PausePlayer;
     }
 
     private void OnDisable(){
@@ -518,6 +519,8 @@ public class PlayerController : MonoBehaviour {
         if (interactAction?.action != null) interactAction.action.Disable();
         if (railBoostAction?.action != null) railBoostAction.action.Disable();
         if (bookAction?.action != null) bookAction.action.Disable();
+
+        GameEvents.System.PauseGame -= PausePlayer;
     }
 
     private void Start() => StateMachine.Initialize(Idle);
@@ -604,6 +607,8 @@ public class PlayerController : MonoBehaviour {
         }
 
         if (bookAction?.action != null && bookAction.action.WasPressedThisFrame()) {
+            _isBookOpen = !_isBookOpen;
+            PausePlayer(_isBookOpen, PauseTypeEnum.QuestBook);
             GameEvents.UI.SetBookVisibility?.Invoke(TypeBook.GameBook, playerQuestManager.PlayerQuest);
         }
     }
@@ -1441,38 +1446,23 @@ public class PlayerController : MonoBehaviour {
             new Vector3(railCheckPosition.x + zx, railCheckPosition.y + h, railCheckPosition.z));
     }
 
-    /*
-     * Edilson pra te ajudar eu fiz as 2 versões, não sei qual você quer usar, ja que como mudei o PlayerStates
-     * Para Aceitar os tipos de interação, vai ter alteração na forma que funciona o "pause" do jogador (Interagir no caso)
-     * que qualquer coisa você decide se vai usar a 1° ou a 2°, a forma que estava antes de você sair está em baixo comentado,
-     * a nova que eu fiz pra integrar as alterações do InteractType está atualmente ligada
-     */
-
-    /*
-        private void PausePlayer(bool isPaused, InteractType interactType = InteractType.None){
-        if (isPaused) {
-            if (IsInteracting) return;
-
-            Interact.SetInteractType(interactType);
-            StateMachine.ChangeState(Interact);
-            InteractionStarted?.Invoke();
-            onInteractionStarted?.Invoke();
+    private void PausePlayer(bool isPaused, PauseTypeEnum pauseType){
+        if(pauseType == PauseTypeEnum.Dialog)
+        {
+            if (isPaused) {
+                StateMachine.ChangeState(Interact);
+            }
+            else {
+                StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
+            }
         }
-        else {
-            if (!IsInteracting) return;
-
-            StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
-            InteractionEnded?.Invoke();
-            onInteractionEnded?.Invoke();
-        }
-    }
-    */
-    private void PausePlayer(bool isPaused){
-        if (isPaused) {
-            StateMachine.ChangeState(Interact);
-        }
-        else {
-            StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
+        else
+        {
+            Time.timeScale = isPaused ? 0 : 1;
+            if(isPaused)
+                interactAction.action.Disable();
+            else
+                interactAction.action.Enable();
         }
     }
 }
