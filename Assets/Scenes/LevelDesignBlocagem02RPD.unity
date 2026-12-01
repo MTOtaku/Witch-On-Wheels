@@ -1117,11 +1117,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.22469078
       objectReference: {fileID: 0}
     - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8480023
+      value: 1.2154084
       objectReference: {fileID: 0}
     - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1201,7 +1201,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: railBoostDuration
-      value: 6
+      value: 100000000
       objectReference: {fileID: 0}
     - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: railBoostMaxSpeed
@@ -8915,21 +8915,21 @@ MonoBehaviour:
   CameraDistance: 10
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0, y: 0.099}
+    ScreenPosition: {x: 0.00000008940697, y: 0.009000003}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.08958329, y: 0.1122225}
+      Size: {x: 0.04479164, y: 0.1122225}
     HardLimits:
       Enabled: 1
-      Size: {x: 0.2487486, y: 0.5659258}
+      Size: {x: 0.15916535, y: 0.36036968}
       Offset: {x: 0, y: -0.4}
   CenterOnActivate: 0
   TargetOffset: {x: 0, y: 0, z: 0}
   Damping: {x: 1, y: 1, z: 1}
   Lookahead:
-    Enabled: 0
-    Time: 0.6
-    Smoothing: 10.8
+    Enabled: 1
+    Time: 0.3000003
+    Smoothing: 2.500002
     IgnoreY: 0
 --- !u!114 &793893398
 MonoBehaviour:
@@ -8983,7 +8983,7 @@ Transform:
   m_GameObject: {fileID: 793893396}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 423, y: -61.614, z: -10}
+  m_LocalPosition: {x: 423.16852, y: -62.088444, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9018,16 +9018,16 @@ MonoBehaviour:
     hardLimitsEnabled: 0
     hardLimitsSize: {x: 0.8, y: 0.8}
     hardLimitsOffset: {x: 0, y: 0}
-    lookaheadEnabled: 0
+    lookaheadEnabled: 1
     lookaheadTime: 0.2
     lookaheadSmoothing: 10
     lookaheadIgnoreY: 0
   grindProfile:
     deadZoneEnabled: 0
     deadZoneSize: {x: 0.2, y: 0.2}
-    hardLimitsEnabled: 0
-    hardLimitsSize: {x: 0.8, y: 0.8}
-    hardLimitsOffset: {x: 0, y: 0}
+    hardLimitsEnabled: 1
+    hardLimitsSize: {x: 0, y: 0.15}
+    hardLimitsOffset: {x: 0, y: -1.45}
     lookaheadEnabled: 0
     lookaheadTime: 0.3
     lookaheadSmoothing: 10
@@ -9035,12 +9035,12 @@ MonoBehaviour:
   boostProfile:
     deadZoneEnabled: 0
     deadZoneSize: {x: 0.2, y: 0.2}
-    hardLimitsEnabled: 0
-    hardLimitsSize: {x: 0.8, y: 0.8}
+    hardLimitsEnabled: 1
+    hardLimitsSize: {x: 0, y: 0.06}
     hardLimitsOffset: {x: 0, y: 0}
     lookaheadEnabled: 0
-    lookaheadTime: 0.5
-    lookaheadSmoothing: 15
+    lookaheadTime: 1
+    lookaheadSmoothing: 8
     lookaheadIgnoreY: 0
   composerBlendTime: 0.4
   dialogueZoomIn: 1.5
@@ -32809,6 +32809,7 @@ SceneRoots:
   - {fileID: 465541935}
   - {fileID: 1636517641}
   - {fileID: 89694615}
+  - {fileID: 793893399}
   - {fileID: 565394947}
   - {fileID: 5946214}
   - {fileID: 820376490}
@@ -32817,7 +32818,6 @@ SceneRoots:
   - {fileID: 1644147533}
   - {fileID: 695091528}
   - {fileID: 1940823254}
-  - {fileID: 793893399}
   - {fileID: 201099325}
   - {fileID: 1622496947}
   - {fileID: 1527257127}
