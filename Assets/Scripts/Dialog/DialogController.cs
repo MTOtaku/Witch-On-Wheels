@@ -12,6 +12,7 @@ public class DialogController : MonoBehaviour
     [SerializeField] private Action finishDialogCallback;
     public void SetupDialog(DialogData newDialog, List<BubbleChatController> avatarChats, Action finishCallback = null)
     {
+        GameEvents.System.PauseGame?.Invoke(true, PauseTypeEnum.Dialog);
         avatarsChatController.Clear();
         foreach (var chat in avatarChats)
         {
@@ -43,6 +44,8 @@ public class DialogController : MonoBehaviour
         {
            Delivery();
         }
+        GameEvents.System.PauseGame?.Invoke(false, PauseTypeEnum.Dialog);
+
         finishDialogCallback?.Invoke();
         ObjectPoolManager.ReturnObjectToPool(this.gameObject, PoolType.DialogSystem);
     }

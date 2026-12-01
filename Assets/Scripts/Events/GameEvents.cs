@@ -4,6 +4,10 @@ using System.Collections.Generic;
 
 public static class GameEvents
 {
+    public static class System
+    {
+        public static Action<bool, PauseTypeEnum> PauseGame;
+    }
     public static class Quest
     {
         public static Action<QuestData> DeliveryQuest;
@@ -19,6 +23,7 @@ public static class GameEvents
     public static class Dialog
     {
         public static Action<AvatarData> AvatarUpdateDialogStatusToFinishQuest;
+        public static Action<bool> StatusDialog;
     }
 
     public static class UI
