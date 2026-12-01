@@ -503,14 +503,26 @@ public class GrindState : PlayerState {
             _normalSign = Mathf.Abs(side) > 0.01f ? Mathf.Sign(side) : (Perp(tangent).y >= 0f ? 1f : -1f);
         }
 
-        // Lado do mundo: input atual, senão o movimento horizontal. Parado: para onde o Player está OLHANDO.
+        // Lado do mundo, por prioridade:
+        //  1) velocidade horizontal alta: continua para o lado em que já ia (o direcional oposto só freia e vira depois);
+        //  2) direcional; 3) velocidade baixa; 4) parado: para onde o Player está OLHANDO.
         int worldSide;
-        if (player.HasInput)                         worldSide = player.MoveInput > 0f ? 1 : -1;
+        bool keptByVelocity = false;
+        if (Mathf.Abs(player.VelocityX) >= player.railEntryKeepDirectionSpeed && Mathf.Abs(player.VelocityX) > 0.5f) {
+            worldSide = player.VelocityX > 0f ? 1 : -1;
+            keptByVelocity = true;
+        }
+        else if (player.HasInput)                    worldSide = player.MoveInput > 0f ? 1 : -1;
         else if (Mathf.Abs(player.VelocityX) > 0.5f) worldSide = player.VelocityX > 0f ? 1 : -1;
         else                                         worldSide = player.FacingDirection >= 0 ? 1 : -1;
 
         _dir = entry.DirForced ? entry.dir : SideToDir(tangent, worldSide);
-        _lastInputSide = player.HasInput ? (player.MoveInput > 0f ? 1 : -1) : 0;
+
+        // Entrou levado pela velocidade: não conta o direcional já segurado como "lado novo ainda não apertado".
+        // Assim, segurar o lado oposto cai no UpdateDirection, que inverte o sentido e o motor freia (railTurnDeceleration) e acelera para o outro lado.
+        // (Sentido obrigatório do trilho continua como antes: o direcional já segurado não inverte sozinho.)
+        bool leaveInputPending = keptByVelocity && !entry.DirForced;
+        _lastInputSide = (player.HasInput && !leaveInputPending) ? (player.MoveInput > 0f ? 1 : -1) : 0;
 
         // Velocidade ao entrar: a guardada do pulo (volta com a mesma velocidade) ou o embalo atual
         float magnitude;

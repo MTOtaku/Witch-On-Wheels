@@ -266,6 +266,11 @@ public class PlayerController : MonoBehaviour {
     [Min(0.01f)]
     public float railAirTurnDeceleration = 18f;
 
+    [Tooltip("Velocidade horizontal mínima (u/s) para o Player CONTINUAR no sentido em que vinha ao entrar no trilho, mesmo segurando o lado oposto. " +
+             "Nesse caso ele freia (Rail Turn Deceleration) e só depois vira. Abaixo disso, quem decide o sentido é o direcional ou para onde ele olha.")]
+    [Min(0f)]
+    public float railEntryKeepDirectionSpeed = 2f;
+
     [Header("Visual do Feio")] [Tooltip("Objeto do sprite que é espelhado")]
     public Transform TurnOverSprite;
 
