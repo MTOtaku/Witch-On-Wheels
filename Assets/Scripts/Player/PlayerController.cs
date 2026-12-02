@@ -167,7 +167,7 @@ public class PlayerController : MonoBehaviour {
     [Min(0.01f)]
     public float railTurnDeceleration = 18f;
 
-    [Header("Rail Grinding - Boost")] [Tooltip("Ação do Input System utilizada para ativar o boost.")]
+    [Header("Rail Grinding - Boost")] [Tooltip("Ação do Input System utilizada para ativar o boost (segurar para usar, soltar para desativar).")]
     public InputActionReference railBoostAction;
 
     [Tooltip(
@@ -178,13 +178,26 @@ public class PlayerController : MonoBehaviour {
     [Tooltip("Aceleração aplicada enquanto o boost estiver ativo (unidades/s²).")] [Min(0f)]
     public float railBoostAcceleration = 20f;
 
-    [Tooltip("Duração do boost em segundos. Ao acabar, é preciso apertar o botão de novo (conta também no ar).")]
-    [Min(0.1f)]
-    public float railBoostDuration = 1.5f;
+    [Tooltip("Carga máxima do boost.")] [Min(0.1f)]
+    public float railBoostMaxCharge = 100f;
 
-    [Tooltip("Tempo de espera após o término do boost para poder utilizá-lo novamente (conta também fora do trilho).")]
-    [Min(0f)]
-    public float railBoostCooldown = 2f;
+    [Tooltip("Consumo de carga por segundo enquanto o boost estiver ativo.")] [Min(0f)]
+    public float railBoostDrainRate = 15f;
+
+    [Tooltip("Recarga automática de carga por segundo quando o boost estiver desativado (após o tempo de espera).")] [Min(0f)]
+    public float railBoostRechargeRate = 25f;
+
+    [Tooltip("Tempo de espera (s) após desativar ou esgotar o boost para começar a recarregar sozinho.")] [Min(0f)]
+    public float railBoostRechargeDelay = 1.5f;
+
+    [Tooltip("Carga mínima necessária para conseguir ativar o boost.")] [Min(0f)]
+    public float railBoostMinChargeToStart = 20f;
+
+    [Tooltip("Quantidade de carga recarregada no boost ao coletar um CollectibleItem (multiplicado pelo value do item).")] [Min(0f)]
+    public float railBoostCollectibleRecharge = 30f;
+
+    [Tooltip("Opcional. Se vazio, procura PlayerCollector no Player, filhos ou pai.")]
+    public PlayerCollector collector;
 
     [Tooltip(
         "Desaceleração (u/s²) da velocidade acima da fixa, depois do boost, até voltar à velocidade normal. 0 = mantém a velocidade para sempre.")]
@@ -252,6 +265,11 @@ public class PlayerController : MonoBehaviour {
         "Frenagem (u/s²) no ar ao apertar para o lado oposto enquanto mantém o embalo do trilho. O Player freia, vira e acelera de novo.")]
     [Min(0.01f)]
     public float railAirTurnDeceleration = 18f;
+
+    [Tooltip("Velocidade horizontal mínima (u/s) para o Player CONTINUAR no sentido em que vinha ao entrar no trilho, mesmo segurando o lado oposto. " +
+             "Nesse caso ele freia (Rail Turn Deceleration) e só depois vira. Abaixo disso, quem decide o sentido é o direcional ou para onde ele olha.")]
+    [Min(0f)]
+    public float railEntryKeepDirectionSpeed = 2f;
 
     [Header("Visual do Feio")] [Tooltip("Objeto do sprite que é espelhado")]
     public Transform TurnOverSprite;
@@ -321,6 +339,8 @@ public class PlayerController : MonoBehaviour {
     public LedgeClimbState LedgeClimb { get; private set; }
     public GrindState Grind { get; private set; }
     public InteractState Interact { get; private set; }
+    public DeathState Death { get; private set; }
+    public RespawnState Respawn { get; private set; }
 
     // ------------------------------------------- Leitura de entrada -------------------------------------------
     public float MoveInput { get; private set; }
@@ -337,14 +357,17 @@ public class PlayerController : MonoBehaviour {
     public bool HasCoyoteTime => _coyoteTimer > 0f;
     public bool IsTouchingWall => wallDirection != 0;
     public bool RailBoostPressed => railBoostAction?.action != null && railBoostAction.action.WasPressedThisFrame();
+    public bool RailBoostHeld => railBoostAction?.action != null && railBoostAction.action.IsPressed();
 
     // ------------------------------------------- Rail: leitura para o jogo / HUD -------------------------------------------
     public bool IsGrinding { get; private set; }
     public float RailCruiseSpeed => Mathf.Min(railCruiseSpeed, maxSpeed);
-    public bool RailBoostActive => _railBoostTimer > 0f;
-    public bool RailBoostReady => _railBoostTimer <= 0f && _railBoostCooldownTimer <= 0f;
-    public float RailBoostTimeLeft => _railBoostTimer;
-    public float RailBoostCooldownLeft => _railBoostCooldownTimer;
+    public bool RailBoostActive => _railBoostActive;
+    public bool RailBoostReady => railBoostMaxCharge > 0f &&
+                                  _railBoostCharge >= Mathf.Max(0.01f, Mathf.Min(railBoostMinChargeToStart, railBoostMaxCharge));
+    public float RailBoostCharge => _railBoostCharge;
+    public float RailBoostMaxCharge => railBoostMaxCharge;
+    public float RailBoostChargeNormalized => railBoostMaxCharge > 0f ? Mathf.Clamp01(_railBoostCharge / railBoostMaxCharge) : 0f;
     public bool RailMomentumActive => _railMomentumTimer > 0f;
 
     // Troca de trilho: o evento avisa (trilho de origem, trilho de destino, +1 subiu / -1 desceu)
@@ -446,9 +469,10 @@ public class PlayerController : MonoBehaviour {
     private readonly Collider2D[] _railHits = new Collider2D[8];
     private float _railCooldownUntil;
 
-    // Boost (os tempos ficam aqui para continuarem contando fora do trilho)
-    private float _railBoostTimer;
-    private float _railBoostCooldownTimer;
+    // Boost (a carga e os tempos ficam aqui para continuarem contando fora do trilho)
+    private bool _railBoostActive;
+    private float _railBoostCharge;
+    private float _railBoostRechargeDelayTimer;
 
     // Tempo no trilho
     private float _railRechargeDelayTimer;
@@ -477,6 +501,13 @@ public class PlayerController : MonoBehaviour {
         rb.freezeRotation = true;
         _defaultGravity = rb.gravityScale;
         RefillRailTime();
+        RefillRailBoost();
+
+        if (collector == null) {
+            collector = GetComponent<PlayerCollector>()
+                        ?? GetComponentInChildren<PlayerCollector>()
+                        ?? GetComponentInParent<PlayerCollector>();
+        }
 
         if (ledgeGrabVisual == null)
             ledgeGrabVisual = transform.Find("LedgeGrab_Sprite");
@@ -498,6 +529,8 @@ public class PlayerController : MonoBehaviour {
         LedgeClimb = new LedgeClimbState(this);
         Grind = new GrindState(this);
         Interact = new InteractState(this);
+        Death = new DeathState(this);
+        Respawn = new RespawnState(this);
 
         StateMachine.StateChanged += (_, next) =>
             currentState = next != null ? next.GetType().Name : string.Empty;
@@ -509,6 +542,7 @@ public class PlayerController : MonoBehaviour {
         if (interactAction?.action != null) interactAction.action.Enable();
         if (railBoostAction?.action != null) railBoostAction.action.Enable();
         if (bookAction?.action != null) bookAction.action.Enable();
+        if (collector != null) collector.OnItemCollected += HandleCollectibleCollected;
 
         GameEvents.System.PauseGame += PausePlayer;
     }
@@ -519,6 +553,7 @@ public class PlayerController : MonoBehaviour {
         if (interactAction?.action != null) interactAction.action.Disable();
         if (railBoostAction?.action != null) railBoostAction.action.Disable();
         if (bookAction?.action != null) bookAction.action.Disable();
+        if (collector != null) collector.OnItemCollected -= HandleCollectibleCollected;
 
         GameEvents.System.PauseGame -= PausePlayer;
     }
@@ -566,6 +601,15 @@ public class PlayerController : MonoBehaviour {
 
     // ------------------------------------------- Ler Input -------------------------------------------
     private void ReadInput(){
+        if (IsDeadOrRespawning) {
+            MoveInput = 0f;
+            MoveInputY = 0f;
+            JumpHeld = false;
+            _jumpBufferTimer = 0f;
+            _jumpReleased = false;
+            return;
+        }
+
         if (IsInteracting) {
             MoveInput = 0f;
             MoveInputY = 0f;
@@ -681,16 +725,28 @@ public class PlayerController : MonoBehaviour {
     private void UpdateRailTimers(){
         float dt = Time.deltaTime;
 
-        // Boost: ao acabar começa o cooldown. Precisa apertar de novo para reativar.
-        if (_railBoostTimer > 0f) {
-            _railBoostTimer -= dt;
-            if (_railBoostTimer <= 0f) {
-                _railBoostTimer = 0f;
-                _railBoostCooldownTimer = railBoostCooldown;
+        // Boost: drena carga enquanto ativo; após desativar e passar o delay, recarrega sozinho.
+        if (_railBoostCharge > railBoostMaxCharge) _railBoostCharge = railBoostMaxCharge;
+
+        if (_railBoostActive) {
+            if (!IsGrinding) {
+                StopRailBoost();
+            }
+            else {
+                _railBoostCharge = Mathf.Max(0f, _railBoostCharge - railBoostDrainRate * dt);
+                _railBoostRechargeDelayTimer = railBoostRechargeDelay;
+                if (_railBoostCharge <= 0f) {
+                    StopRailBoost();
+                }
             }
         }
-        else if (_railBoostCooldownTimer > 0f) {
-            _railBoostCooldownTimer -= dt;
+        else {
+            if (_railBoostRechargeDelayTimer > 0f) {
+                _railBoostRechargeDelayTimer -= dt;
+            }
+            else if (_railBoostCharge < railBoostMaxCharge && railBoostRechargeRate > 0f) {
+                _railBoostCharge = Mathf.Min(railBoostMaxCharge, _railBoostCharge + railBoostRechargeRate * dt);
+            }
         }
 
         // Tempo no trilho: recarrega fora do trilho, depois de uma espera
@@ -1031,7 +1087,7 @@ public class PlayerController : MonoBehaviour {
         if (!flipSpriteToFacing || StateMachine == null) return;
 
         PlayerState current = StateMachine.Current;
-        if (current == Grind || current == Interact || current == TurnOver) return;
+        if (current == Grind || current == Interact || current == TurnOver || current == Death || current == Respawn) return;
 
         // Quina: sempre olha para a parede/quina (LedgeDir = lado da quina), não importa como chegou
         if (current == LedgeGrab || current == LedgeClimb) {
@@ -1060,11 +1116,27 @@ public class PlayerController : MonoBehaviour {
 
     // Flag de leitura: o jogador está no estado Interagindo (movimento desabilitado)
     public bool IsInteracting => StateMachine != null && StateMachine.Current == Interact;
+    public bool IsDeadOrRespawning => StateMachine != null && (StateMachine.Current == Death || StateMachine.Current == Respawn);
+
+    public void EnterDeathState(){
+        if (StateMachine == null || IsDeadOrRespawning) return;
+        StateMachine.ChangeState(Death);
+    }
+
+    public void EnterRespawnState(){
+        if (StateMachine == null) return;
+        StateMachine.ChangeState(Respawn);
+    }
+
+    public void FinishRespawnState(){
+        if (StateMachine == null || StateMachine.Current != Respawn) return;
+        StateMachine.ChangeState(isGrounded ? Idle : Fall);
+    }
 
     // Só pode começar a interagir parado no chão (ou no ar, se permitido) e fora de outro estado especial
     public bool CanInteract {
         get {
-            if (!enabled || StateMachine == null || IsInteracting) return false;
+            if (!enabled || StateMachine == null || IsInteracting || IsDeadOrRespawning) return false;
 
             PlayerState current = StateMachine.Current;
             if (current is GroundedState) return true;
@@ -1117,11 +1189,35 @@ public class PlayerController : MonoBehaviour {
         RefillRailTime();
     }
 
-    // Tenta ligar o boost. Só funciona se não estiver ativo nem em cooldown.
-    public bool TryStartRailBoost(){
-        if (!RailBoostReady) return false;
-        _railBoostTimer = railBoostDuration;
-        return true;
+    // Controla o boost por botão segurado: ativa se tiver carga suficiente e desativa ao soltar.
+    public void SetRailBoostInput(bool held){
+        if (held) {
+            if (!_railBoostActive && RailBoostReady) {
+                _railBoostActive = true;
+                _railBoostRechargeDelayTimer = railBoostRechargeDelay;
+            }
+        }
+        else if (_railBoostActive) {
+            StopRailBoost();
+        }
+    }
+
+    public void StopRailBoost(){
+        if (!_railBoostActive) return;
+        _railBoostActive = false;
+        _railBoostRechargeDelayTimer = railBoostRechargeDelay;
+    }
+
+    public void AddRailBoostCharge(float amount){
+        if (amount <= 0f || railBoostMaxCharge <= 0f) return;
+        _railBoostCharge = Mathf.Min(railBoostMaxCharge, _railBoostCharge + amount);
+    }
+
+    public void RefillRailBoost() => _railBoostCharge = Mathf.Max(0f, railBoostMaxCharge);
+
+    private void HandleCollectibleCollected(int amount){
+        if (amount <= 0 || railBoostCollectibleRecharge <= 0f) return;
+        AddRailBoostCharge(amount * railBoostCollectibleRecharge);
     }
 
     // Guarda a velocidade do trilho: no ar mantém a velocidade horizontal e, se voltar ao trilho, recupera o módulo.

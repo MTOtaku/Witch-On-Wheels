@@ -731,8 +731,13 @@ MonoBehaviour:
   railBoostAction: {fileID: -7471211009204490832, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   railBoostMaxSpeed: 40
   railBoostAcceleration: 40
-  railBoostDuration: 1.5
-  railBoostCooldown: 2
+  railBoostMaxCharge: 100
+  railBoostDrainRate: 15
+  railBoostRechargeRate: 25
+  railBoostRechargeDelay: 1.5
+  railBoostMinChargeToStart: 20
+  railBoostCollectibleRecharge: 30
+  collector: {fileID: 7149332743464143872}
   railBoostEndDeceleration: 10
   railTiltVisual: 1
   railVisual: {fileID: 5313584631457963771}

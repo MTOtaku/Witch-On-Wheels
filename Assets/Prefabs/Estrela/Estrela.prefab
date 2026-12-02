@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4036725935736877782}
   - component: {fileID: 4579332158951044893}
   m_Layer: 0
-  m_Name: Estrela_teste
+  m_Name: Estrela
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

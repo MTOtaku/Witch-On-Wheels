@@ -14,6 +14,8 @@ public static class PlayerAnim {
     public static readonly int Grind      = Animator.StringToHash("Grind");
     public static readonly int RailSwitch = Animator.StringToHash("RailSwitch");
     public static readonly int Interact   = Animator.StringToHash("Interact");     // ainda sem animação: mantém a atual   // ainda sem animação: usa a de pulo (Rise)
+    public static readonly int Death      = Animator.StringToHash("Death");
+    public static readonly int Respawn    = Animator.StringToHash("Respawn");
 }
 
 // -------------------------------------------  Base dos estados no chão -------------------------------------------
@@ -503,14 +505,26 @@ public class GrindState : PlayerState {
             _normalSign = Mathf.Abs(side) > 0.01f ? Mathf.Sign(side) : (Perp(tangent).y >= 0f ? 1f : -1f);
         }
 
-        // Lado do mundo: input atual, senão o movimento horizontal. Parado: para onde o Player está OLHANDO.
+        // Lado do mundo, por prioridade:
+        //  1) velocidade horizontal alta: continua para o lado em que já ia (o direcional oposto só freia e vira depois);
+        //  2) direcional; 3) velocidade baixa; 4) parado: para onde o Player está OLHANDO.
         int worldSide;
-        if (player.HasInput)                         worldSide = player.MoveInput > 0f ? 1 : -1;
+        bool keptByVelocity = false;
+        if (Mathf.Abs(player.VelocityX) >= player.railEntryKeepDirectionSpeed && Mathf.Abs(player.VelocityX) > 0.5f) {
+            worldSide = player.VelocityX > 0f ? 1 : -1;
+            keptByVelocity = true;
+        }
+        else if (player.HasInput)                    worldSide = player.MoveInput > 0f ? 1 : -1;
         else if (Mathf.Abs(player.VelocityX) > 0.5f) worldSide = player.VelocityX > 0f ? 1 : -1;
         else                                         worldSide = player.FacingDirection >= 0 ? 1 : -1;
 
         _dir = entry.DirForced ? entry.dir : SideToDir(tangent, worldSide);
-        _lastInputSide = player.HasInput ? (player.MoveInput > 0f ? 1 : -1) : 0;
+
+        // Entrou levado pela velocidade: não conta o direcional já segurado como "lado novo ainda não apertado".
+        // Assim, segurar o lado oposto cai no UpdateDirection, que inverte o sentido e o motor freia (railTurnDeceleration) e acelera para o outro lado.
+        // (Sentido obrigatório do trilho continua como antes: o direcional já segurado não inverte sozinho.)
+        bool leaveInputPending = keptByVelocity && !entry.DirForced;
+        _lastInputSide = (player.HasInput && !leaveInputPending) ? (player.MoveInput > 0f ? 1 : -1) : 0;
 
         // Velocidade ao entrar: a guardada do pulo (volta com a mesma velocidade) ou o embalo atual
         float magnitude;
@@ -570,8 +584,8 @@ public class GrindState : PlayerState {
         UpdateDirection();
         UpdateFlip();
 
-        // Boost: só liga se não estiver ativo nem em cooldown.
-        if (player.RailBoostPressed) player.TryStartRailBoost();
+        // Boost: ativa enquanto o botão estiver segurado (se tiver carga suficiente) e desativa ao soltar.
+        player.SetRailBoostInput(player.RailBoostHeld);
 
         TiltVisual();
     }
@@ -624,6 +638,7 @@ public class GrindState : PlayerState {
     }
 
     public override void Exit() {
+        player.StopRailBoost();
         player.SetGravityMultiplier(1f);
         player.SetRailGrinding(false);
         player.StartRailCooldown();
@@ -823,5 +838,53 @@ public class InteractState : PlayerState {
     public override void Exit() {
         CurrentType = InteractType.None;
         player.ConsumeJump();           // botões apertados durante o diálogo não viram pulo
+    }
+}
+
+// ------------------------------------------- Death & Respawn -------------------------------------------
+public class DeathState : PlayerState {
+    public DeathState(PlayerController player) : base(player) { }
+
+    public override void Enter() {
+        player.StopRailBoost();
+        player.ClearRailMomentum();
+        player.ConsumeJump();
+
+        if (player.rb != null) {
+            player.rb.linearVelocity = Vector2.zero;
+            player.rb.angularVelocity = 0f;
+            player.rb.bodyType = RigidbodyType2D.Static;
+        }
+
+        player.PlayAnimation(PlayerAnim.Death);
+    }
+}
+
+public class RespawnState : PlayerState {
+    public RespawnState(PlayerController player) : base(player) { }
+
+    public override void Enter() {
+        player.ConsumeJump();
+
+        if (player.rb != null) {
+            if (player.rb.bodyType != RigidbodyType2D.Static) {
+                player.rb.linearVelocity = Vector2.zero;
+                player.rb.angularVelocity = 0f;
+                player.rb.bodyType = RigidbodyType2D.Static;
+            }
+        }
+
+        player.PlayAnimation(PlayerAnim.Respawn);
+    }
+
+    public override void Exit() {
+        if (player.rb != null) {
+            player.rb.bodyType = RigidbodyType2D.Dynamic;
+            player.rb.linearVelocity = Vector2.zero;
+            player.rb.angularVelocity = 0f;
+        }
+
+        player.SetGravityMultiplier(1f);
+        player.ConsumeJump();
     }
 }

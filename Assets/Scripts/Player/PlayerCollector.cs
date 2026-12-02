@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.Events;
     
 public class PlayerCollector : MonoBehaviour {
@@ -9,10 +10,12 @@ public class PlayerCollector : MonoBehaviour {
     public int CollectedAmount => collectedAmount;
     
     public UnityEvent<int> onCollectChanged;
+    public event Action<int> OnItemCollected;
     
     public void AddCollectible(int amount = 1){
         collectedAmount += amount;
     
         onCollectChanged?.Invoke(collectedAmount);
+        OnItemCollected?.Invoke(amount);
     }
 }
