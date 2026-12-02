@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a50505d85fd651348a5946362dcfb092
+guid: 216cd49e35db3554c9afa054fdfcbcb3
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - CozyPurple
+  - EB Garamond
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

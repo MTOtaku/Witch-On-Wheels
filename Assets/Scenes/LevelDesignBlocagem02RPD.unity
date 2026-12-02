@@ -28693,19 +28693,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 372743367070621493, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 372743367070621493, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 372743367070621493, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 372743367070621493, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -857.5
       objectReference: {fileID: 0}
     - target: {fileID: 526604511124549670, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -28861,35 +28861,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3172113110584047356, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3172113110584047356, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3172113110584047356, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3172113110584047356, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -392.5
       objectReference: {fileID: 0}
     - target: {fileID: 3386477810599382288, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3386477810599382288, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3386477810599382288, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3386477810599382288, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -82.5
       objectReference: {fileID: 0}
     - target: {fileID: 3391662565808319173, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -28905,19 +28905,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3410548582765453741, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3410548582765453741, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3410548582765453741, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3410548582765453741, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -702.5
       objectReference: {fileID: 0}
     - target: {fileID: 4219437328976253172, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -28983,6 +28983,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: InventoryUI, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 5791117267798146460, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6182921328135418754, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -29057,35 +29061,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8276446134787346654, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8276446134787346654, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8276446134787346654, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8276446134787346654, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -547.5
       objectReference: {fileID: 0}
     - target: {fileID: 8726632238122723604, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8726632238122723604, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8726632238122723604, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8726632238122723604, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -237.5
       objectReference: {fileID: 0}
     - target: {fileID: 8839214497582437468, guid: 0a4f2bde4cda4844b8770f47e80e504f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
