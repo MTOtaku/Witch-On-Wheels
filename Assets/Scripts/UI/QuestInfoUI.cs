@@ -33,7 +33,7 @@ public class QuestInfoUI : MonoBehaviour
                 textoFinal += task.Name + "\n";
                 foreach(var subTask in task.SubTasks)
                 {
-                    textoFinal += subTask.IsComplete ? "\t\u25CF " : "\t\u25CB ";
+                    textoFinal += subTask.IsComplete ? "   \u25CF " : "   \u25CB ";
                     textoFinal += subTask.Name + "\n";
                 }
             }
