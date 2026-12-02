@@ -9264,6 +9264,10 @@ PrefabInstance:
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: overspeedDeceleration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: railInvertedNormalThreshold
       value: 0.5
       objectReference: {fileID: 0}

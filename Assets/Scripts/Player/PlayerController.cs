@@ -15,6 +15,12 @@ public class PlayerController : MonoBehaviour {
     [Tooltip("Tempo em segundos para frear da velocidade máxima até parar.")] [Min(0.01f)]
     public float decelerationTime = 0.5f;
 
+    [Tooltip("Tempo em segundos para desacelerar do Rail Boost Max Speed até a Max Speed quando a velocidade horizontal está ACIMA da Max Speed " +
+             "(ex.: depois do boost do rail e do pulo). É separada do 'Deceleration Time', que continua valendo para frear no chão " +
+             "(sem input, freio e inverter o sentido). Vale no ar e, no chão, só enquanto segura o direcional para a frente.")]
+    [Min(0.01f)]
+    public float overspeedDeceleration = 1f;
+
     [Tooltip("Velocidade mínima para disparar o Turn Over ao inverter o sentido.")] [Min(0.1f)]
     public float turnOverMinSpeed = 1f;
 
@@ -1495,6 +1501,7 @@ public class PlayerController : MonoBehaviour {
     private bool IsRailIgnored(RailPath rail) => rail == _ignoredRail && Time.time < _ignoredRailUntil;
 
     // Mantém a velocidade horizontal do trilho no ar. Retorna true se controlou o movimento neste passo.
+    //   - Acima da maxSpeed (ex.: boost do rail + pulo): desacelera até a maxSpeed usando overspeedDeceleration.
     //   - Apertar para o lado oposto: freia aos poucos até parar; depois o controle normal vira e acelera de novo.
     //   - Bateu em algo (perdeu velocidade) ou pousou: o embalo termina.
     private bool HandleRailMomentum(float input){
@@ -1520,8 +1527,18 @@ public class PlayerController : MonoBehaviour {
             return true;
         }
 
+        if (Mathf.Abs(_railMomentumSpeed) > maxSpeed + 0.01f) {
+            float cappedTarget = Mathf.Sign(_railMomentumSpeed) * maxSpeed;
+            _railMomentumSpeed = Mathf.MoveTowards(_railMomentumSpeed, cappedTarget, GetOverspeedDecelerationRate() * dt);
+        }
+
         rb.linearVelocity = new Vector2(_railMomentumSpeed, rb.linearVelocity.y);
         return true;
+    }
+
+    private float GetOverspeedDecelerationRate(){
+        float speedRange = railBoostMaxSpeed > maxSpeed ? (railBoostMaxSpeed - maxSpeed) : maxSpeed;
+        return speedRange / Mathf.Max(0.01f, overspeedDeceleration);
     }
 
 
@@ -1561,8 +1578,18 @@ public class PlayerController : MonoBehaviour {
         bool noInput = Mathf.Abs(input) < 0.001f;
         bool reversing = currentX * targetX < 0f;
 
-        float time = (braking || noInput || reversing) ? decelerationTime : accelerationTime;
-        float rate = maxSpeed / time;
+        // Acima da velocidade máxima (embalo do boost do rail): usa a desaceleração própria, separada da do chão.
+        // O freio do chão (sem input no chão, braking, inverter o sentido) continua usando decelerationTime.
+        bool overspeed = Mathf.Abs(currentX) > maxSpeed + 0.01f && !braking && !reversing && (!isGrounded || !noInput);
+
+        float rate;
+        if (overspeed) {
+            rate = GetOverspeedDecelerationRate();
+        }
+        else {
+            float time = (braking || noInput || reversing) ? decelerationTime : accelerationTime;
+            rate = maxSpeed / time;
+        }
 
         float newX = Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
