@@ -699,6 +699,7 @@ MonoBehaviour:
   ledgeGrabOffset: {x: 0.35, y: 0.7}
   ledgeClimbOffset: {x: 0.5, y: 2}
   ledgeClimbDuration: 1.3
+  ledgeDropCooldown: 1
   ledgeGrabVisual: {fileID: 2109613418720259379}
   oneWayPlatformLayer:
     serializedVersion: 2
@@ -747,11 +748,21 @@ MonoBehaviour:
   railEndLaunchForce: 18
   railSwitchSpeed: 12
   railSwitchAnimDuration: 0.3
+  railFlipAction: {fileID: 8281549577370558145, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  railFlipEnabled: 1
+  railFlipSlideSpeed: 20
+  railFlipCooldown: 0.2
+  railFlipAnimDuration: 0.25
+  railInvertGravityOnJump: 1
+  railInvertedNormalThreshold: 0.3
+  invertedAirMaxTime: 2
+  railFlipCancelsInvertedAir: 1
   railDropInputThreshold: 0.5
   railDropIgnoreTime: 0.4
   railDownSwitchesRail: 1
   railMomentumDuration: 2
   railAirTurnDeceleration: 18
+  railEntryKeepDirectionSpeed: 2
   TurnOverSprite: {fileID: 1467571229178400737}
   flipSpriteToFacing: 1
   facingVisual: {fileID: 8701793374564086483}

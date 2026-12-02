@@ -87,6 +87,11 @@ public class PlayerController : MonoBehaviour {
     [Tooltip("Duração do movimento de subida na plataforma.")]
     public float ledgeClimbDuration = 0.2f;
 
+    [Tooltip("Tempo (s) sem poder agarrar NENHUMA quina depois de SOLTAR a quina (Baixo ou direção contrária). " +
+             "Evita agarrar de novo a mesma borda por causa do tamanho do Rigidbody enquanto cai.")]
+    [Min(0f)]
+    public float ledgeDropCooldown = 1f;
+
     [Tooltip("Objeto do sprite de Ledge Grab. Se vazio, procura por 'LedgeGrab_Sprite' nos filhos.")]
     public Transform ledgeGrabVisual;
 
@@ -241,6 +246,39 @@ public class PlayerController : MonoBehaviour {
     [Min(0.05f)]
     public float railSwitchAnimDuration = 0.3f;
 
+    [Header("Rail Grinding - Flip (virar de lado / gravidade invertida)")]
+    [Tooltip("Ação do Input System (botão) para 'flipar' no trilho: passa para o outro lado dele (em pé <-> de cabeça para baixo). Vazio = flip desligado.")]
+    public InputActionReference railFlipAction;
+
+    [Tooltip("Liga o flip no trilho.")]
+    public bool railFlipEnabled = true;
+
+    [Tooltip("Velocidade (u/s) com que o Player passa para o outro lado do trilho ao flipar. 0 = instantâneo.")]
+    [Min(0f)]
+    public float railFlipSlideSpeed = 16f;
+
+    [Tooltip("Tempo (s) mínimo entre dois flips.")]
+    [Min(0f)]
+    public float railFlipCooldown = 0.2f;
+
+    [Tooltip("Tempo (s) em que a animação 'RailFlip' toca antes de voltar para a de Grind. Só vale se o estado 'RailFlip' existir no Animator.")]
+    [Min(0.05f)]
+    public float railFlipAnimDuration = 0.25f;
+
+    [Tooltip("Ao PULAR do trilho de cabeça para baixo, inverte a gravidade (estado InvertedAir) para o Player voltar ao trilho. Desligado: o pulo de cabeça para baixo usa a gravidade normal.")]
+    public bool railInvertGravityOnJump = true;
+
+    [Tooltip("O Player só conta como 'de cabeça para baixo' se a normal do trilho apontar para baixo mais que isso (0 = horizontal, 1 = totalmente para baixo). Evita inverter em trechos quase verticais de loops.")]
+    [Range(0.05f, 1f)]
+    public float railInvertedNormalThreshold = 0.3f;
+
+    [Tooltip("Tempo máximo (s) com a gravidade invertida no ar. Passou disso, a gravidade volta ao normal e o Player cai (proteção contra o Player 'voar' para cima).")]
+    [Min(0.1f)]
+    public float invertedAirMaxTime = 2f;
+
+    [Tooltip("Apertar o botão de flip no ar, de cabeça para baixo, cancela a gravidade invertida e o Player cai normalmente.")]
+    public bool railFlipCancelsInvertedAir = true;
+
     [Header("Rail Grinding - Pulo, Queda e Embalo")]
     [Tooltip(
         "Valor do input para BAIXO (MoveInputY) que conta como 'segurando baixo'. Baixo + Pulo = descer do trilho.")]
@@ -341,6 +379,7 @@ public class PlayerController : MonoBehaviour {
     public InteractState Interact { get; private set; }
     public DeathState Death { get; private set; }
     public RespawnState Respawn { get; private set; }
+    public InvertedAirState InvertedAir { get; private set; }
 
     // ------------------------------------------- Leitura de entrada -------------------------------------------
     public float MoveInput { get; private set; }
@@ -358,6 +397,7 @@ public class PlayerController : MonoBehaviour {
     public bool IsTouchingWall => wallDirection != 0;
     public bool RailBoostPressed => railBoostAction?.action != null && railBoostAction.action.WasPressedThisFrame();
     public bool RailBoostHeld => railBoostAction?.action != null && railBoostAction.action.IsPressed();
+    public bool RailFlipPressed => railFlipAction?.action != null && railFlipAction.action.WasPressedThisFrame();
 
     // ------------------------------------------- Rail: leitura para o jogo / HUD -------------------------------------------
     public bool IsGrinding { get; private set; }
@@ -369,6 +409,13 @@ public class PlayerController : MonoBehaviour {
     public float RailBoostMaxCharge => railBoostMaxCharge;
     public float RailBoostChargeNormalized => railBoostMaxCharge > 0f ? Mathf.Clamp01(_railBoostCharge / railBoostMaxCharge) : 0f;
     public bool RailMomentumActive => _railMomentumTimer > 0f;
+
+    // Flip / gravidade invertida (leitura para o jogo, animação, VFX)
+    public bool CanRailFlip => railFlipEnabled && railFlipAction != null && Time.time >= _railFlipCooldownUntil;
+    public bool IsRailUpsideDown { get; private set; }          // no trilho, de cabeça para baixo (normal apontando para baixo)
+    public bool IsGravityInverted => _invertedGravity;          // gravidade invertida ligada (estado InvertedAir)
+    public int GravitySign => _invertedGravity ? -1 : 1;        // +1 normal, -1 invertida
+    public event Action<RailPath, bool> RailFlipped;            // (trilho, ficou de cabeça para baixo?)
 
     // Troca de trilho: o evento avisa (trilho de origem, trilho de destino, +1 subiu / -1 desceu)
     public event Action<RailPath, RailPath, int> RailSwitched;
@@ -425,6 +472,9 @@ public class PlayerController : MonoBehaviour {
         GrindEntry { get; private set; } // sentido/lado obrigatórios da entrada (loop); dir = 0 em trilho comum
 
     public Vector2 FeetPosition => new Vector2(_col.bounds.center.x, _col.bounds.min.y);
+
+    // "Pés" quando o Player está de cabeça para baixo: os pés normais espelhados em volta do pivô (igual ao sprite girado 180°)
+    public Vector2 InvertedFeetPosition => new Vector2(_col.bounds.center.x, 2f * rb.position.y - _col.bounds.min.y);
     public float PivotToFeet => rb.position.y - _col.bounds.min.y;
     public Transform RailVisualRoot => railVisual != null ? railVisual : (animator != null ? animator.transform : null);
 
@@ -471,8 +521,17 @@ public class PlayerController : MonoBehaviour {
 
     // Boost (a carga e os tempos ficam aqui para continuarem contando fora do trilho)
     private bool _railBoostActive;
+    private bool _railBoostLocked;   // carga zerou com o botão ainda segurado: só reativa soltando e apertando de novo
     private float _railBoostCharge;
     private float _railBoostRechargeDelayTimer;
+
+    // Flip e gravidade invertida
+    private float _railFlipCooldownUntil;
+    private bool _invertedGravity;
+    private bool _invertedVisualOn;
+    private readonly Transform[] _invertedTargets = new Transform[2];   // sprites girados de cabeça para baixo (Facing Visual e/ou Rail Visual)
+    private readonly Vector3[] _invertedRest = new Vector3[2];          // posição local original de cada um (a do Animator)
+    private readonly Vector3[] _invertedLastSet = new Vector3[2];       // última posição girada que gravamos
 
     // Tempo no trilho
     private float _railRechargeDelayTimer;
@@ -531,6 +590,7 @@ public class PlayerController : MonoBehaviour {
         Interact = new InteractState(this);
         Death = new DeathState(this);
         Respawn = new RespawnState(this);
+        InvertedAir = new InvertedAirState(this);
 
         StateMachine.StateChanged += (_, next) =>
             currentState = next != null ? next.GetType().Name : string.Empty;
@@ -541,6 +601,7 @@ public class PlayerController : MonoBehaviour {
         if (jumpAction?.action != null) jumpAction.action.Enable();
         if (interactAction?.action != null) interactAction.action.Enable();
         if (railBoostAction?.action != null) railBoostAction.action.Enable();
+        if (railFlipAction?.action != null) railFlipAction.action.Enable();
         if (bookAction?.action != null) bookAction.action.Enable();
         if (collector != null) collector.OnItemCollected += HandleCollectibleCollected;
 
@@ -552,6 +613,7 @@ public class PlayerController : MonoBehaviour {
         if (jumpAction?.action != null) jumpAction.action.Disable();
         if (interactAction?.action != null) interactAction.action.Disable();
         if (railBoostAction?.action != null) railBoostAction.action.Disable();
+        if (railFlipAction?.action != null) railFlipAction.action.Disable();
         if (bookAction?.action != null) bookAction.action.Disable();
         if (collector != null) collector.OnItemCollected -= HandleCollectibleCollected;
 
@@ -597,6 +659,9 @@ public class PlayerController : MonoBehaviour {
                 ledge.localPosition = lp;
             }
         }
+
+        // De cabeça para baixo: reaplica a pose DEPOIS do Animator (que sobrescreve o localPosition a cada frame)
+        if (_invertedVisualOn) ApplyInvertedPose();
     }
 
     // ------------------------------------------- Ler Input -------------------------------------------
@@ -728,6 +793,9 @@ public class PlayerController : MonoBehaviour {
         // Boost: drena carga enquanto ativo; após desativar e passar o delay, recarrega sozinho.
         if (_railBoostCharge > railBoostMaxCharge) _railBoostCharge = railBoostMaxCharge;
 
+        // Soltou o botão: libera o travamento (ver abaixo), mesmo fora do trilho
+        if (_railBoostLocked && !RailBoostHeld) _railBoostLocked = false;
+
         if (_railBoostActive) {
             if (!IsGrinding) {
                 StopRailBoost();
@@ -736,6 +804,9 @@ public class PlayerController : MonoBehaviour {
                 _railBoostCharge = Mathf.Max(0f, _railBoostCharge - railBoostDrainRate * dt);
                 _railBoostRechargeDelayTimer = railBoostRechargeDelay;
                 if (_railBoostCharge <= 0f) {
+                    // Zerou com o botão segurado: trava até soltar e apertar de novo (senão reativaria sozinho
+                    // a cada pedacinho de carga que o item coletável ou a recarga devolver)
+                    _railBoostLocked = RailBoostHeld;
                     StopRailBoost();
                 }
             }
@@ -925,6 +996,9 @@ public class PlayerController : MonoBehaviour {
 
     public void StartLedgeCooldown() => _ledgeGrabCooldown = 0.3f;
 
+    // Ao soltar a quina de propósito: tempo editável (ledgeDropCooldown)
+    public void StartLedgeDropCooldown() => _ledgeGrabCooldown = Mathf.Max(_ledgeGrabCooldown, ledgeDropCooldown);
+
     // ------------------------------------------- API do Rail Grinding -------------------------------------------
 
     // Tenta entrar no grind. Retorna true se trocou de estado (quem chamou deve dar return).
@@ -937,8 +1011,9 @@ public class PlayerController : MonoBehaviour {
         bool manualRequest = railGrindInput != null &&
                              railGrindInput.action.WasPressedThisFrame();
 
+        // Com a gravidade invertida "cair" é subir: a velocidade vertical é medida no referencial do Player
         bool automaticRequest = !isGrounded &&
-                                VelocityY <= railMaxAttachRiseSpeed;
+                                VelocityY * GravitySign <= railMaxAttachRiseSpeed;
 
         if (!manualRequest && !automaticRequest)
             return false;
@@ -960,7 +1035,9 @@ public class PlayerController : MonoBehaviour {
         best = null;
         bestEntry = default;
 
-        Vector2 feet = FeetPosition;
+        // De cabeça para baixo (gravidade invertida) os "pés" do Player ficam em cima e o trilho é procurado acima dele
+        int gSign = GravitySign;
+        Vector2 feet = gSign > 0 ? FeetPosition : InvertedFeetPosition;
         int count = OverlapRails(feet, railCheckRadius);
         float bestSqr = float.MaxValue;
 
@@ -976,7 +1053,8 @@ public class PlayerController : MonoBehaviour {
                     out RailEntry entry)) continue;
             Vector2 point = rail.GetPoint(entry.distance);
 
-            if (!manualRequest && point.y > feet.y + railAboveTolerance) continue;
+            // Ignora trilhos "do outro lado" dos pés (vindo por baixo; no invertido, vindo por cima)
+            if (!manualRequest && (point.y - feet.y) * gSign > railAboveTolerance) continue;
 
             float sqr = (point - feet).sqrMagnitude;
 
@@ -1050,6 +1128,14 @@ public class PlayerController : MonoBehaviour {
     // Usado pelo GrindState (no trilho o espelho segue o sentido do trilho, não o lado do mundo)
     public void SetVisualFlip(float sign) => ApplyVisualFlip(sign);
 
+    // Igual ao SetFacing, mas para o Player de cabeça para baixo (sprite girado 180°: o espelho do X compensa a rotação)
+    public void SetFacingInverted(int direction){
+        if (direction == 0) return;
+
+        FacingDirection = direction > 0 ? 1 : -1;
+        ApplyVisualFlip(railTiltVisual ? -FacingDirection : FacingDirection);
+    }
+
     private void ApplyVisualFlip(float sign){
         if (!flipSpriteToFacing) return;
 
@@ -1105,7 +1191,11 @@ public class PlayerController : MonoBehaviour {
         if (HasInput && !IsWallJumpLocked) direction = MoveInput > 0f ? 1 : -1;
         else if (Mathf.Abs(VelocityX) > 0.1f) direction = VelocityX > 0f ? 1 : -1;
 
-        if (direction != 0) SetFacing(direction);
+        if (direction == 0) return;
+
+        // De cabeça para baixo o sprite está girado 180°, então o espelho do X é o contrário
+        if (current == InvertedAir) SetFacingInverted(direction);
+        else SetFacing(direction);
     }
 
     // ------------------------------------------- Interação (diálogo, NPCs, objetos) -------------------------------------------
@@ -1161,8 +1251,108 @@ public class PlayerController : MonoBehaviour {
         RailSwitched?.Invoke(from, to, direction);
     }
 
+    // Chamado pelo GrindState quando o Player flipa de lado no trilho.
+    public void NotifyRailFlipped(RailPath rail, bool upsideDown){
+        _railFlipCooldownUntil = Time.time + railFlipCooldown;
+        IsRailUpsideDown = upsideDown;
+
+        // Só toca se o estado "RailFlip" existir no Animator (sem ele, continua a animação de Grind)
+        bool hasOwn = animator != null && animator.runtimeAnimatorController != null &&
+                      animator.HasState(0, PlayerAnim.RailFlip);
+        if (hasOwn) {
+            _railSwitchAnimTimer = railFlipAnimDuration;   // reaproveita o timer que devolve para a animação de Grind
+            PlayAnimation(PlayerAnim.RailFlip);
+        }
+
+        RailFlipped?.Invoke(rail, upsideDown);
+    }
+
+    // Atualizado pelo GrindState a cada frame (para animação, VFX, etc.)
+    public void SetRailUpsideDown(bool upsideDown) => IsRailUpsideDown = upsideDown;
+
+    // Ao pular do trilho, o Player inverte a gravidade se estiver de cabeça para baixo (normal apontando para baixo)
+    public bool ShouldInvertGravity(Vector2 railNormal) =>
+        railInvertGravityOnJump && railNormal.y <= -railInvertedNormalThreshold;
+
+    // Gravidade invertida: o Player "cai" para cima. Qualquer SetGravityMultiplier() volta ao normal.
+    public void SetInvertedGravity(float multiplier){
+        _invertedGravity = true;
+        rb.gravityScale = -_defaultGravity * Mathf.Abs(multiplier);
+    }
+
+    // Tem chão/teto (camada Ground) encostado na cabeça do collider? Usado no estado de gravidade invertida.
+    public bool IsTouchingCeiling(){
+        if (_col == null) return false;
+        Bounds b = _col.bounds;
+        Vector2 origin = new Vector2(b.center.x, b.max.y);
+        return Physics2D.OverlapCircle(origin, groundCheckRadius, groundLayer) != null;
+    }
+
+    // Gira o sprite 180° (de cabeça para baixo) enquanto a gravidade está invertida, e restaura ao sair.
+    // Chamado todo frame pelo InvertedAirState (o Animator pode sobrescrever a posição local).
+    // Gira cada sprite 180° em volta do pivô do Player. O Animator reescreve o localPosition a cada frame (animação com ossos);
+    // se a posição atual for diferente da que NÓS gravamos, é a do Animator e vira a nova "posição de repouso" a girar.
+    private void ApplyInvertedPose(){
+        if (!railTiltVisual) return;
+
+        Quaternion upside = Quaternion.Euler(0f, 0f, 180f);
+        for (int i = 0; i < 2; i++) {
+            Transform t = _invertedTargets[i];
+            if (t == null) continue;
+
+            Vector3 cur = t.localPosition;
+            if ((cur - _invertedLastSet[i]).sqrMagnitude > 1e-8f) _invertedRest[i] = cur;
+
+            Vector3 pos = upside * _invertedRest[i];
+            t.localRotation = upside;
+            t.localPosition = pos;
+            _invertedLastSet[i] = pos;
+        }
+    }
+
+    // Gira o Facing Visual (sprites de pulo/queda, etc.) E o Rail Visual (sprite do grind), que podem ser objetos diferentes.
+    // Se um for filho do outro, gira só o pai (senão giraria 360° e voltaria ao normal).
+    public void SetInvertedVisual(bool inverted){
+        if (inverted) {
+            if (!_invertedVisualOn) {
+                _invertedVisualOn = true;
+
+                Transform a = FacingRoot;
+                Transform b = RailVisualRoot;
+                if (a == b || (a != null && b != null && b.IsChildOf(a))) b = null;       // b dentro de a: só a
+                else if (a != null && b != null && a.IsChildOf(b)) { a = b; b = null; }    // a dentro de b: só b
+
+                _invertedTargets[0] = a;
+                _invertedTargets[1] = b;
+                for (int i = 0; i < 2; i++) {
+                    if (_invertedTargets[i] == null) continue;
+                    _invertedRest[i] = _invertedTargets[i].localPosition;
+                    _invertedLastSet[i] = new Vector3(1e9f, 1e9f, 1e9f);   // força a 1ª leitura a valer como "posição do Animator"
+                }
+            }
+
+            ApplyInvertedPose();
+            ApplyVisualFlip(railTiltVisual ? -FacingDirection : FacingDirection);
+        }
+        else if (_invertedVisualOn) {
+            _invertedVisualOn = false;
+
+            for (int i = 0; i < 2; i++) {
+                Transform t = _invertedTargets[i];
+                if (t == null) continue;
+
+                t.localRotation = Quaternion.identity;
+                t.localPosition = _invertedRest[i];
+                _invertedTargets[i] = null;
+            }
+
+            ApplyVisualFlip(FacingDirection);
+        }
+    }
+
     public void SetRailGrinding(bool grinding){
         IsGrinding = grinding;
+        if (!grinding) IsRailUpsideDown = false;
         if (!grinding) _railSwitchAnimTimer = 0f;
         if (!grinding) _railRechargeDelayTimer = railTimeRechargeDelay;
     }
@@ -1191,8 +1381,10 @@ public class PlayerController : MonoBehaviour {
 
     // Controla o boost por botão segurado: ativa se tiver carga suficiente e desativa ao soltar.
     public void SetRailBoostInput(bool held){
+        if (!held) _railBoostLocked = false;
+
         if (held) {
-            if (!_railBoostActive && RailBoostReady) {
+            if (!_railBoostActive && !_railBoostLocked && RailBoostReady) {
                 _railBoostActive = true;
                 _railBoostRechargeDelayTimer = railBoostRechargeDelay;
             }
@@ -1377,7 +1569,10 @@ public class PlayerController : MonoBehaviour {
     }
 
     public void SetVelocityY(float y) => rb.linearVelocity = new Vector2(rb.linearVelocity.x, y);
-    public void SetGravityMultiplier(float multiplier) => rb.gravityScale = _defaultGravity * multiplier;
+    public void SetGravityMultiplier(float multiplier){
+        _invertedGravity = false;   // qualquer estado que defina a gravidade "normal" desliga a invertida
+        rb.gravityScale = _defaultGravity * multiplier;
+    }
 
     private void BuildInstantTransitionSet(){
         _instantTransitionHashes.Clear();

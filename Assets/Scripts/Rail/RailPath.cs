@@ -35,6 +35,9 @@ public class RailPath : MonoBehaviour {
     [Tooltip("Gruda sozinho quando o Player cai em cima. Desmarque para trilhos no chão: o Player precisa apertar para cima.")]
     public bool autoGrab = true;
 
+    [Tooltip("Permite o Player 'flipar' neste trilho (passar para o outro lado dele, de cabeça para baixo). Desmarque em trilhos onde o flip daria problema.")]
+    public bool allowFlip = true;
+
     [Tooltip("Lançamento ao chegar na ponta do trilho (em qualquer das pontas, no sentido do movimento). None = sai com a velocidade que tinha. PlayerDefault = usa a força padrão do Player. Custom = usa a força abaixo.")]
     public RailEndLaunch endLaunch = RailEndLaunch.None;
 
@@ -239,6 +242,9 @@ public class RailPath : MonoBehaviour {
 
     // false = o Player não pode trocar de trilho (cima/baixo) de dentro deste trilho
     public virtual bool AllowRailSwitch => true;
+
+    // false = o Player não pode flipar (trocar de lado) neste trilho
+    public virtual bool AllowFlip => allowFlip;
 
     protected virtual void DrawExtraGizmos() { }
 
