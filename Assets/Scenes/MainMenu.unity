@@ -2163,9 +2163,15 @@ MonoBehaviour:
   optionsButton: {fileID: 982729267}
   creditsButton: {fileID: 1775218110}
   quitButton: {fileID: 814673707}
+  backgroundMenuMusic:
+    Guid:
+      Data1: -1633365186
+      Data2: 1327800831
+      Data3: 121239717
+      Data4: -2006844821
+    Path: event:/mx/mx_gameplay
   backsButtons: []
   gameVersionText: {fileID: 604658458}
-  GAME_SCENE_NAME: LevelDesignBlocagem02RPD
 --- !u!4 &1586334464
 Transform:
   m_ObjectHideFlags: 0

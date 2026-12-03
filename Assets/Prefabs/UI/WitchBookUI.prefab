@@ -1301,6 +1301,20 @@ MonoBehaviour:
   - {fileID: 4353981636374342532}
   questBookUI: {fileID: 2264263196502646493}
   inventoryUI: {fileID: 931676967001074494}
+  openBookSound:
+    Guid:
+      Data1: -1617012703
+      Data2: 1319209883
+      Data3: 1567517867
+      Data4: 868538925
+    Path: event:/sfx/sfx_bookopen
+  closeBookSound:
+    Guid:
+      Data1: 1396328838
+      Data2: 1313233029
+      Data3: -10785372
+      Data4: 1410372112
+    Path: event:/sfx/sfx_bookclose
 --- !u!114 &2264263196502646493
 MonoBehaviour:
   m_ObjectHideFlags: 0
