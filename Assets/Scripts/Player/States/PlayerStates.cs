@@ -50,6 +50,7 @@ public class IdleState : GroundedState {
     public override void Enter() {
         base.Enter();
         player.PlayAnimation(PlayerAnim.Idle);
+        player.StopPlayerSounds(player.PlayerSoundInstance);
     }
 
     public override void Tick() {
@@ -69,11 +70,13 @@ public class RunState : GroundedState {
     public override void Enter() {
         base.Enter();
         player.PlayAnimation(PlayerAnim.Run);
+        var terrain = player.CurrentGroundLayer == 3 ? "floor" : "celling" ;
+        Utils.ChangeGlobalParameter("terreno", terrain);
+        player.PlayPlayerSounds(player.runSound);
     }
 
     public override void Tick() {
         if (CheckAirTransitions()) return;
-
         if (player.IsReversing(player.turnOverMinSpeed))
             player.StateMachine.ChangeState(player.TurnOver);
         else if (!player.HasInput && player.Speed <= StopSpeed)
@@ -136,6 +139,7 @@ public class RiseState : PlayerState {
         }
         player.SetGravityMultiplier(_riseGravity);
         player.PlayAnimation(PlayerAnim.Rise);
+        player.PlayPlayerSounds(player.jumpSound);
     }
 
     public override void Tick() {
@@ -183,6 +187,7 @@ public class FallState : PlayerState {
     public override void Enter() {
         player.SetGravityMultiplier(player.fallMultiplier);
         player.PlayAnimation(PlayerAnim.Fall);
+        player.PlayPlayerSounds(player.fallSound);
     }
 
     public override void Tick() {
@@ -192,6 +197,7 @@ public class FallState : PlayerState {
                 player.StateMachine.ChangeState(player.Rise);
                 return;
             }
+            player.PlayPlayerSounds(player.groundedSound);
             bool moving = player.HasInput || player.Speed > 0.05f;
             player.StateMachine.ChangeState(moving ? (PlayerState)player.Run : player.Idle);
             return;
@@ -221,6 +227,11 @@ public class FallState : PlayerState {
     }
 
     public override void PhysicsTick() => player.MoveHorizontal(player.MoveInput);
+
+    public override void Exit()
+    {
+        player.StopPlayerSounds(player.PlayerSoundInstance);
+    }
 }
 
 // ------------------------------------------- InvertedAir -------------------------------------------
@@ -443,7 +454,12 @@ public class WallSlideState : PlayerState {
 public class LedgeGrabState : PlayerState {
     public LedgeGrabState(PlayerController player) : base(player) { }
 
-    public override void Enter() => player.PlayAnimation(PlayerAnim.LedgeGrab);
+    public override void Enter()
+    {
+        player.PlayAnimation(PlayerAnim.LedgeGrab);
+        player.PlayPlayerSounds(player.LedgeGrabSound);
+    } 
+        
 
     public override void Tick() {
         int   dir    = player.LedgeDir;
@@ -498,6 +514,8 @@ public class LedgeClimbState : PlayerState {
             player.LedgeCorner.x + player.LedgeDir * player.ledgeClimbOffset.x,
             player.LedgeCorner.y + player.ledgeClimbOffset.y);
         _timer = 0f;
+
+         player.PlayPlayerSounds(player.LedgeClimbSound);
     }
 
     public override void PhysicsTick() {
@@ -559,6 +577,8 @@ public class GrindState : PlayerState {
     public GrindState(PlayerController player) : base(player) { }
 
     public override void Enter() {
+        player.PlayPlayerSounds(player.runSound);
+        Utils.ChangeGlobalParameter("terreno", "rail");
         _rail = player.GrindRail;
         _distance = player.GrindStartDistance;
         _height = player.PivotToFeet;

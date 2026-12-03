@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using FMOD.Studio;
+using FMODUnity;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,6 +19,10 @@ public class WitchBookUI : MonoBehaviour
     [SerializeField] private QuestBookUI questBookUI;
     [SerializeField] private  InventoryUI inventoryUI;
 
+
+    private EventInstance bookSoundInstance;
+    [SerializeField] private EventReference openBookSound;
+    [SerializeField] private EventReference closeBookSound;
 
     List<GameQuest> quests;
 
@@ -43,6 +49,7 @@ public class WitchBookUI : MonoBehaviour
         quests = playerQuests;
         CloseQuestUI();
         body.gameObject.SetActive(!body.gameObject.activeSelf);
+        PlayBookMusic();
         if (!body.gameObject.activeSelf)
         {
             return;
@@ -125,6 +132,16 @@ public class WitchBookUI : MonoBehaviour
     private void CloseQuestUI()
     {
         questBookUI.DesactiveAllQuestUI();
+    }
+
+    private void PlayBookMusic()
+    {
+        EventReference sound = body.gameObject.activeSelf ? openBookSound : closeBookSound;
+        if (Utils.IsMusicPlaying(bookSoundInstance))
+        {
+            bookSoundInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+        bookSoundInstance = Utils.FmodSoundPlay(bookSoundInstance, sound);
     }
 }
 

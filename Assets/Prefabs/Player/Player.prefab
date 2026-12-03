@@ -788,6 +788,62 @@ MonoBehaviour:
   onInteractionEnded:
     m_PersistentCalls:
       m_Calls: []
+  LedgeGrabSound:
+    Guid:
+      Data1: -1582342670
+      Data2: 1143227358
+      Data3: -2083882330
+      Data4: 1940839100
+    Path: event:/sfx/sfx_ledge
+  LedgeClimbSound:
+    Guid:
+      Data1: 967198204
+      Data2: 1325176721
+      Data3: -487846228
+      Data4: 1774132250
+    Path: event:/sfx/sfx_climb
+  fallSound:
+    Guid:
+      Data1: 1321599879
+      Data2: 1218395796
+      Data3: -203089238
+      Data4: -577911442
+    Path: event:/sfx/sfx_fall
+  jumpSound:
+    Guid:
+      Data1: -330800923
+      Data2: 1259401127
+      Data3: 1870582454
+      Data4: -1897079005
+    Path: event:/sfx/sfx_jump
+  groundedSound:
+    Guid:
+      Data1: -1489496179
+      Data2: 1228808394
+      Data3: -1375635328
+      Data4: 354134271
+    Path: event:/sfx/sfx_land
+  runSound:
+    Guid:
+      Data1: -2098027939
+      Data2: 1291474408
+      Data3: -1749600596
+      Data4: -1739728775
+    Path: event:/sfx/sfx_patins
+  railSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  railBoostSound:
+    Guid:
+      Data1: 215650887
+      Data2: 1109349895
+      Data3: 609772701
+      Data4: 563296378
+    Path: event:/sfx/sfx_boost
   rb: {fileID: 6477359272641182134}
   animator: {fileID: 91562889086148361}
   moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

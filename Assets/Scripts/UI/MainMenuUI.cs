@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FMODUnity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Diagnostics;
@@ -21,6 +22,7 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GenericButton2D optionsButton;
     [SerializeField] private GenericButton2D creditsButton;
     [SerializeField] private GenericButton2D quitButton;
+    [SerializeField] private EventReference backgroundMenuMusic;
     //[SerializeField] private GenericButton2D languageButton;
 
     //[SerializeField] private List<string> keyReferences;
@@ -30,13 +32,14 @@ public class MainMenuUI : MonoBehaviour
 
     [Header("Level Start")]
     [Tooltip("Nome do Level ou da Scene que vai iniciar ao apertar o Play")]
-    [SerializeField] private string GAME_SCENE_NAME = "LD_2";
+    private const string GAME_SCENE_NAME = "LevelDesignBlocagem02RPD";
 
 
     private GameObject currentPanel;
 
     void Start()
     {
+        BackgroundSoundManager.Instance.InicializarMusica(backgroundMenuMusic);
         startButton.SetupButton(LoadGameLevel);
         creditsButton.SetupButton(OpenCreditsPanel);
         optionsButton.SetupButton(OpenSettingsPanel);

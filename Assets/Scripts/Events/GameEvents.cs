@@ -4,10 +4,16 @@ using System.Collections.Generic;
 
 public static class GameEvents
 {
+    public static class Audio
+    {
+        public static Action<bool> SetRailGrinding;
+    }
+
     public static class System
     {
         public static Action<bool, PauseTypeEnum> PauseGame;
     }
+
     public static class Quest
     {
         public static Action<QuestData> DeliveryQuest;

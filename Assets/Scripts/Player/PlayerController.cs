@@ -3,6 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using FMOD.Studio;
+using FMODUnity;
+using FMOD;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour {
@@ -48,6 +51,8 @@ public class PlayerController : MonoBehaviour {
 
     [Header("Chão")] public Transform groundCheck;
     public LayerMask groundLayer;
+    public int CurrentGroundLayer;
+
     public float groundCheckRadius = 0.2f;
 
     [Header("Parede")] [Tooltip("Camada considerada parede. Se vazia (Nothing), usará groundLayer.")]
@@ -378,6 +383,19 @@ public class PlayerController : MonoBehaviour {
 
     [Tooltip("Chamado quando o jogador sai de Interagindo (ex.: fim do diálogo).")]
     public UnityEvent onInteractionEnded;
+    [Header("Informações de Som do Personagem")]
+    // ------------------------------------------- Musics Variable -------------------------------------------
+
+    public EventInstance PlayerSoundInstance;
+    public EventInstance BoostSoundInstance;
+
+    [SerializeField] public EventReference LedgeGrabSound;
+    [SerializeField] public EventReference LedgeClimbSound;
+    [SerializeField] public EventReference fallSound;
+    [SerializeField] public EventReference jumpSound;
+    [SerializeField] public EventReference groundedSound;
+    [SerializeField] public EventReference runSound;
+    [SerializeField] public EventReference railBoostSound;
 
     [Header("Componentes e Entrada")] public Rigidbody2D rb;
     public Animator animator;
@@ -537,7 +555,6 @@ public class PlayerController : MonoBehaviour {
             return ratio * ratio;
         }
     }
-
     // ------------------------------------------- Privados -------------------------------------------
     private Collider2D _col;
     private float _defaultGravity = 1f;
@@ -806,7 +823,13 @@ public class PlayerController : MonoBehaviour {
             return;
         }
 
-        bool touching = Physics2D.OverlapCircle(origin, groundCheckRadius, groundLayer) != null;
+        var touchingCollider = Physics2D.OverlapCircle(origin, groundCheckRadius, groundLayer);
+        if(touchingCollider != null)
+        {
+            UnityEngine.Debug.Log("Qual o Chao: " + touchingCollider.name + " " + touchingCollider.gameObject.layer);
+            CurrentGroundLayer = touchingCollider.gameObject.layer;
+        }
+        bool touching = touchingCollider != null;
         isGrounded = touching && rb.linearVelocity.y <= 0.05f;
     }
 
@@ -1421,6 +1444,7 @@ public class PlayerController : MonoBehaviour {
     }
 
     public void SetRailGrinding(bool grinding){
+        GameEvents.Audio.SetRailGrinding?.Invoke(grinding);
         IsGrinding = grinding;
         if (!grinding) IsRailUpsideDown = false;
         if (!grinding) _railSwitchAnimTimer = 0f;
@@ -1457,10 +1481,12 @@ public class PlayerController : MonoBehaviour {
             if (!_railBoostActive && !_railBoostLocked && RailBoostReady) {
                 _railBoostActive = true;
                 _railBoostRechargeDelayTimer = railBoostRechargeDelay;
+                PlayBoostSounds(railBoostSound);
             }
         }
         else if (_railBoostActive) {
             StopRailBoost();
+            PlayPlayerSounds(runSound);
         }
     }
 
@@ -1772,7 +1798,7 @@ public class PlayerController : MonoBehaviour {
             int hash = Animator.StringToHash(n);
             if (!animator.HasState(0, hash)) {
                 if (_warnedTricks.Add(hash))
-                    Debug.LogWarning($"[PlayerController] Manobra '{n}' não existe como estado no Animator (o nome precisa ser idêntico).", this);
+                    UnityEngine.Debug.LogWarning($"[PlayerController] Manobra '{n}' não existe como estado no Animator (o nome precisa ser idêntico).", this);
                 continue;
             }
 
@@ -2030,6 +2056,26 @@ public class PlayerController : MonoBehaviour {
                 interactAction.action.Disable();
             else
                 interactAction.action.Enable();
+        }
+    }
+
+    public void PlayPlayerSounds(EventReference soundReference)
+    {
+        StopPlayerSounds(PlayerSoundInstance);
+        PlayerSoundInstance = Utils.FmodSoundPlay(PlayerSoundInstance, soundReference);
+    }
+
+    public void PlayBoostSounds(EventReference soundReference)
+    {
+        StopPlayerSounds(BoostSoundInstance);
+        BoostSoundInstance= Utils.FmodSoundPlay(BoostSoundInstance, soundReference);
+    }
+
+    public void StopPlayerSounds(EventInstance instance)
+    {
+        if (Utils.IsMusicPlaying(instance))
+        {
+            instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
     }
 }
