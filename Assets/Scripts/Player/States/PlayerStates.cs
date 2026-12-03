@@ -698,8 +698,8 @@ public class GrindState : PlayerState {
         UpdateFlip();
         player.SetRailUpsideDown(IsUpsideDown(_rail.GetTangent(_distance)));
 
-        // Boost: ativa enquanto o botão estiver segurado (se tiver carga suficiente) e desativa ao soltar.
-        player.SetRailBoostInput(player.RailBoostHeld);
+        // Boost: apertar liga / apertar de novo desliga (ou segurar, se railBoostToggle estiver desligado).
+        player.UpdateRailBoostInput();
 
         TiltVisual();
     }
