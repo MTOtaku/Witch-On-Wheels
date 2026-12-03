@@ -9271,6 +9271,30 @@ PrefabInstance:
       propertyPath: railInvertedNormalThreshold
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: airTrickAnimations.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: railTrickAnimations.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: 'airTrickAnimations.Array.data[0]'
+      value: Manobra_Aerea_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: 'airTrickAnimations.Array.data[1]'
+      value: Manobra_Aerea_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: 'railTrickAnimations.Array.data[1]'
+      value: Manobra_Rail_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
+      propertyPath: 'railTrickAnimations.Array.data[2]'
+      value: Manobra_Rail_3
+      objectReference: {fileID: 0}
     - target: {fileID: 7093237488894433883, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_Name
       value: Player

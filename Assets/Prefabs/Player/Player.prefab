@@ -762,7 +762,11 @@ MonoBehaviour:
   airTrickAction: {fileID: 4128263731596576363, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   railTrickAnimations:
   - Manobra_Rail_1
-  airTrickAnimations: []
+  - Manobra_Rail_2
+  - Manobra_Rail_3
+  airTrickAnimations:
+  - Manobra_Aerea_1
+  - Manobra_Aerea_2
   avoidRepeatingTrick: 1
   trickCooldown: 0.1
   trickFadeTime: 0.05
