@@ -19,6 +19,18 @@ public class RailTrick {
     public float duration;
 }
 
+// Uma manobra do trilho no inspetor: animação + tempo tocando
+[Serializable]
+public class RailTrick {
+    [Tooltip("Nome do estado de animação no Animator (idêntico).")]
+    public string animation;
+
+    [Tooltip("Tempo (s) que a manobra fica tocando antes de voltar para a animação de Grind. A animação repete até completar o tempo " +
+             "(ligue 'Loop Time' no clipe; sem loop ela para no último frame). 0 = toca um ciclo completo e volta.")]
+    [Min(0f)]
+    public float duration;
+}
+
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour {
     [Header("Velocidade")] [Tooltip("Velocidade horizontal máxima (unidades por segundo).")]
