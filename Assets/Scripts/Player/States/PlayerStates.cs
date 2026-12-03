@@ -13,6 +13,7 @@ public static class PlayerAnim {
     public static readonly int LedgeClimb = Animator.StringToHash("LedgeClimb");
     public static readonly int Grind      = Animator.StringToHash("Grind");
     public static readonly int RailSwitch = Animator.StringToHash("RailSwitch");
+    public static readonly int RailFlip   = Animator.StringToHash("RailFlip");       // opcional: sem ele, continua a animação de Grind
     public static readonly int Interact   = Animator.StringToHash("Interact");     // ainda sem animação: mantém a atual   // ainda sem animação: usa a de pulo (Rise)
     public static readonly int Death      = Animator.StringToHash("Death");
     public static readonly int Respawn    = Animator.StringToHash("Respawn");
@@ -222,6 +223,86 @@ public class FallState : PlayerState {
     public override void PhysicsTick() => player.MoveHorizontal(player.MoveInput);
 }
 
+// ------------------------------------------- InvertedAir -------------------------------------------
+// Pulo de cabeça para baixo (a partir de um trilho): gravidade INVERTIDA, o Player "cai" para cima e volta ao trilho.
+//   - O sprite fica girado 180° enquanto durar.
+//   - Só este estado liga a gravidade invertida; qualquer saída volta ao normal (Exit).
+//   - Sai para: o trilho (TryEnterGrind, já orientado para cima), o chão (pousou por baixo),
+//     um teto (bateu a cabeça subindo), o tempo máximo (invertedAirMaxTime) ou o botão de flip (se permitido).
+//   - Sem parede, quina nem pulo no ar: é um estado de proteção, curto de propósito.
+public class InvertedAirState : PlayerState {
+    private float _timer;
+    private bool _returning;   // já está voltando para o trilho (toca a animação de queda)
+
+    public InvertedAirState(PlayerController player) : base(player) { }
+
+    public override void Enter() {
+        _timer = 0f;
+        _returning = false;
+
+        player.ConsumeJump();
+        player.SetInvertedGravity(1f);
+        player.SetInvertedVisual(true);
+        player.PlayAnimation(PlayerAnim.Rise);
+    }
+
+    public override void Tick() {
+        _timer += Time.deltaTime;
+        player.SetInvertedVisual(true);   // reaplica todo frame (o Animator pode sobrescrever a posição local)
+
+        // Saídas de segurança
+        if (_timer >= player.invertedAirMaxTime ||
+            (player.railFlipCancelsInvertedAir && player.RailFlipPressed)) {
+            player.StateMachine.ChangeState(player.Fall);
+            return;
+        }
+
+        // Pousou no chão (por baixo)
+        if (player.isGrounded) {
+            if (player.WantsToJump) {
+                player.StateMachine.ChangeState(player.Rise);
+                return;
+            }
+
+            bool moving = player.HasInput || player.Speed > 0.05f;
+            player.StateMachine.ChangeState(moving ? (PlayerState)player.Run : player.Idle);
+            return;
+        }
+
+        // Bateu a cabeça subindo em um teto: não anda no teto, volta a cair normalmente
+        if (player.VelocityY > 0.05f && player.IsTouchingCeiling()) {
+            player.StateMachine.ChangeState(player.Fall);
+            return;
+        }
+
+        // Volta ao trilho (FindRail já procura acima do Player enquanto a gravidade está invertida)
+        if (player.TryEnterGrind()) return;
+
+        // Animação: afastando do trilho = Rise; voltando = Fall
+        if (!_returning && -player.VelocityY <= 0f) {
+            _returning = true;
+            player.PlayAnimation(PlayerAnim.Fall);
+        }
+    }
+
+    public override void PhysicsTick() {
+        player.MoveHorizontal(player.MoveInput);
+
+        float away = -player.VelocityY;   // + = afastando do trilho (para baixo); - = voltando (para cima)
+
+        // Pulo variável: soltou o botão enquanto se afasta
+        if (player.ConsumeJumpRelease() && away > 0f)
+            player.SetVelocityY(player.VelocityY * player.jumpCutMultiplier);
+
+        player.SetInvertedGravity((away > 0f && player.JumpHeld) ? 1f : player.fallMultiplier);
+    }
+
+    public override void Exit() {
+        player.SetInvertedVisual(false);
+        player.SetGravityMultiplier(1f);   // volta ao normal; o próximo estado define a sua
+    }
+}
+
 // ------------------------------------------- WallGrab -------------------------------------------
 public class WallGrabState : PlayerState {
     private int _wallDir;        // lado da parede ao entrar no estado
@@ -380,7 +461,7 @@ public class LedgeGrabState : PlayerState {
                         (dir > 0 && inputX < -0.3f) ||
                         (dir < 0 && inputX >  0.3f);
         if (dropDown) {
-            player.StartLedgeCooldown();
+            player.StartLedgeDropCooldown();
             player.StateMachine.ChangeState(player.Fall);
             return;
         }
@@ -469,7 +550,8 @@ public class GrindState : PlayerState {
     private float _prevInputY;
     private Transform _visual;
     private Vector3 _visualRestPosition;   // posição local do sprite fora do trilho (restaurada ao sair)
-    private Vector2 _switchOffset;         // deslocamento que falta percorrer até o novo trilho (troca de trilho)
+    private Vector2 _switchOffset;         // deslocamento que falta percorrer até o novo trilho (troca de trilho) ou até o outro lado (flip)
+    private float _switchSpeed;            // velocidade com que o _switchOffset diminui (troca de trilho ou flip)
 
     // Enquanto o Player ainda está se deslocando para o novo trilho
     private bool IsSwitching => _switchOffset.sqrMagnitude > 0.0001f;
@@ -483,6 +565,7 @@ public class GrindState : PlayerState {
         _prevInputY = player.MoveInputY;
         _visual = player.RailVisualRoot;
         _switchOffset = Vector2.zero;
+        _switchSpeed = player.railSwitchSpeed;
         if (_visual != null) _visualRestPosition = _visual.localPosition;
 
         if (_rail == null || !_rail.IsValid) {
@@ -538,6 +621,13 @@ public class GrindState : PlayerState {
 
         UpdateFlip();
 
+        // Voltou de cabeça para baixo (gravidade invertida): continua girado 180° em vez de girar a partir do zero
+        if (_visual != null && player.railTiltVisual && player.StateMachine.Previous == player.InvertedAir) {
+            _visual.localRotation = Quaternion.Euler(0f, 0f, 180f);
+            _visual.localPosition = _visual.localRotation * _visualRestPosition;
+        }
+
+        player.SetRailUpsideDown(IsUpsideDown(tangent));
         player.ClearRailMomentum();   // a partir daqui quem controla é o trilho
         player.SetRailGrinding(true);
         player.SetGravityMultiplier(0f);
@@ -578,11 +668,15 @@ public class GrindState : PlayerState {
 
         _prevInputY = y;
 
+        // Flip: passa para o outro lado do trilho (em pé <-> de cabeça para baixo)
+        if (player.RailFlipPressed) TryFlip();
+
         if (upPressed && TrySwitchRail(+1)) return;
         if (downPressed && player.railDownSwitchesRail && TrySwitchRail(-1)) return;
 
         UpdateDirection();
         UpdateFlip();
+        player.SetRailUpsideDown(IsUpsideDown(_rail.GetTangent(_distance)));
 
         // Boost: ativa enquanto o botão estiver segurado (se tiver carga suficiente) e desativa ao soltar.
         player.SetRailBoostInput(player.RailBoostHeld);
@@ -621,11 +715,11 @@ public class GrindState : PlayerState {
             return;
         }
 
-        // Troca de trilho: o deslocamento até o novo trilho diminui na velocidade railSwitchSpeed.
-        // Ele é relativo ao trilho, então o Player continua avançando enquanto desliza para o novo trilho.
+        // Troca de trilho / flip: o deslocamento até o destino diminui na velocidade _switchSpeed.
+        // Ele é relativo ao trilho, então o Player continua avançando enquanto desliza.
         if (IsSwitching) {
-            _switchOffset = player.railSwitchSpeed > 0f
-                ? Vector2.MoveTowards(_switchOffset, Vector2.zero, player.railSwitchSpeed * dt)
+            _switchOffset = _switchSpeed > 0f
+                ? Vector2.MoveTowards(_switchOffset, Vector2.zero, _switchSpeed * dt)
                 : Vector2.zero;
         }
 
@@ -670,6 +764,9 @@ public class GrindState : PlayerState {
     }
 
     private static Vector2 Perp(Vector2 v) => new Vector2(-v.y, v.x);
+
+    // De cabeça para baixo = a normal do trilho (do lado em que o Player está) aponta para baixo
+    private bool IsUpsideDown(Vector2 tangent) => Normal(tangent).y <= -player.railInvertedNormalThreshold;
 
     // Normal do trilho do lado em que o Player fica (para "cima" do Player)
     private Vector2 Normal(Vector2 tangent) => Perp(tangent) * _normalSign;
@@ -728,9 +825,17 @@ public class GrindState : PlayerState {
         // Pela ponta ou descendo de propósito (Baixo + Pulo) não lembra.
         if (!endOfRail && !dropDown) player.StoreRailReentry(_rail, _dir, _normalSign);
 
+        // Pulo de cabeça para baixo: gravidade invertida, para o Player voltar ao trilho (só no pulo;
+        // ponta do trilho, tempo esgotado e Baixo + Pulo caem com a gravidade normal)
+        bool invertedJump = jump && player.ShouldInvertGravity(normal);
+        if (invertedJump) next = player.InvertedAir;
+
         player.StateMachine.ChangeState(next);
 
-        if (jump) {
+        if (invertedJump) {
+            player.rb.linearVelocity = travel + normal * player.railJumpForce;       // para longe do trilho (para baixo)
+        }
+        else if (jump) {
             player.Rise.UseDefaultGravity();   // pulo do trilho: não usa o Jump Speed
             if (normal.y >= UprightNormalY)
                 player.rb.linearVelocity = new Vector2(travel.x, Mathf.Max(travel.y, 0f) + player.railJumpForce);
@@ -748,6 +853,7 @@ public class GrindState : PlayerState {
     private bool TrySwitchRail(int vertical) {
         if (IsSwitching) return false;   // ainda deslizando para o trilho anterior
         if (!_rail.AllowRailSwitch) return false;   // ex.: dentro de um loop
+        if (IsUpsideDown(_rail.GetTangent(_distance))) return false;   // de cabeça para baixo "cima/baixo" ficaria invertido: não troca
 
         if (!player.FindNeighborRail(
                 _rail,
@@ -782,11 +888,34 @@ public class GrindState : PlayerState {
 
         // Deslocamento até o novo trilho: percorrido na velocidade railSwitchSpeed (0 = instantâneo)
         Vector2 snapPos = _rail.GetPoint(_distance) + Normal(nextTangent) * _height;
+        _switchSpeed = player.railSwitchSpeed;
         _switchOffset = player.railSwitchSpeed > 0f ? playerPos - snapPos : Vector2.zero;
 
         // Avisa a troca (animação + evento). Aqui é o único ponto onde a troca acontece.
         player.NotifyRailSwitched(previous, next, vertical);
 
+        return true;
+    }
+
+    // Flip: passa para o OUTRO lado do trilho. Em pé vira de cabeça para baixo e vice-versa
+    // (o sprite gira pela normal em TiltVisual; o Player desliza até o outro lado na velocidade railFlipSlideSpeed).
+    // Mantém o sentido e a velocidade do movimento.
+    private bool TryFlip() {
+        if (!player.CanRailFlip) return false;
+        if (!_rail.AllowFlip) return false;
+        if (IsSwitching) return false;   // ainda deslizando (troca de trilho ou flip anterior)
+
+        Vector2 from = player.rb.position;
+
+        _normalSign = -_normalSign;
+
+        Vector2 tangent = _rail.GetTangent(_distance);
+        Vector2 snapPos = _rail.GetPoint(_distance) + Normal(tangent) * _height;
+
+        _switchSpeed = player.railFlipSlideSpeed;
+        _switchOffset = _switchSpeed > 0f ? from - snapPos : Vector2.zero;
+
+        player.NotifyRailFlipped(_rail, IsUpsideDown(tangent));
         return true;
     }
 
@@ -808,6 +937,9 @@ public class GrindState : PlayerState {
 
         // Gira também o deslocamento do sprite em relação ao pivô do Player
         _visual.localPosition = _visual.localRotation * _visualRestPosition;
+
+        // Durante a manobra no trilho, o sprite com ossos (Facing Visual) acompanha a mesma inclinação
+        player.SyncRailTrickVisual(_visual);
     }
 }
 
