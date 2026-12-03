@@ -285,6 +285,34 @@ public class PlayerController : MonoBehaviour {
     [Tooltip("Apertar o botão de flip no ar, de cabeça para baixo, cancela a gravidade invertida e o Player cai normalmente.")]
     public bool railFlipCancelsInvertedAir = true;
 
+    [Header("Manobras (Trilho e Ar)")]
+    [Tooltip("Botão da manobra NO TRILHO. Pode ser o mesmo botão da manobra no ar. Vazio = sem manobra no trilho.")]
+    public InputActionReference railTrickAction;
+
+    [Tooltip("Botão da manobra NO AR (Rise, Fall e de cabeça para baixo). Vazio = sem manobra no ar.")]
+    public InputActionReference airTrickAction;
+
+    [Tooltip("Manobras do TRILHO: nomes dos estados de animação no Animator (idênticos). Uma é sorteada a cada manobra. Para criar novas: faça o estado no Animator e adicione o nome aqui.")]
+    public List<string> railTrickAnimations = new List<string> { "Manobra_Rail_1" };
+
+    [Tooltip("Manobras do AR: nomes dos estados de animação no Animator (idênticos). Uma é sorteada a cada manobra.")]
+    public List<string> airTrickAnimations = new List<string>();
+
+    [Tooltip("Com mais de uma manobra na lista, evita sortear a mesma duas vezes seguidas.")]
+    public bool avoidRepeatingTrick = true;
+
+    [Tooltip("Tempo (s) de espera, depois de uma manobra terminar, para poder fazer outra.")]
+    [Min(0f)]
+    public float trickCooldown = 0.1f;
+
+    [Tooltip("Tempo de transição (s) para a animação da manobra.")]
+    [Min(0f)]
+    public float trickFadeTime = 0.05f;
+
+    [Tooltip("Proteção: duração máxima (s) de uma manobra. Passou disso, ela é encerrada mesmo que a animação não tenha acabado.")]
+    [Min(0.1f)]
+    public float trickMaxDuration = 4f;
+
     [Header("Rail Grinding - Pulo, Queda e Embalo")]
     [Tooltip(
         "Valor do input para BAIXO (MoveInputY) que conta como 'segurando baixo'. Baixo + Pulo = descer do trilho.")]
@@ -404,6 +432,13 @@ public class PlayerController : MonoBehaviour {
     public bool RailBoostPressed => railBoostAction?.action != null && railBoostAction.action.WasPressedThisFrame();
     public bool RailBoostHeld => railBoostAction?.action != null && railBoostAction.action.IsPressed();
     public bool RailFlipPressed => railFlipAction?.action != null && railFlipAction.action.WasPressedThisFrame();
+
+    // Manobras (leitura para o jogo, pontos futuros, VFX)
+    public bool IsDoingTrick => _trickKind != TrickKind.None;
+    public bool IsDoingRailTrick => _trickKind == TrickKind.Rail;
+    public bool IsDoingAirTrick => _trickKind == TrickKind.Air;
+    public event Action<bool, string> TrickStarted;   // (foi no trilho?, nome da animação)
+    public event Action<bool> TrickEnded;             // (foi no trilho?)
 
     // ------------------------------------------- Rail: leitura para o jogo / HUD -------------------------------------------
     public bool IsGrinding { get; private set; }
@@ -531,6 +566,23 @@ public class PlayerController : MonoBehaviour {
     private float _railBoostCharge;
     private float _railBoostRechargeDelayTimer;
 
+    // Manobras: uma camada em cima dos estados atuais (a física do trilho/ar continua sendo a do estado);
+    // só controla qual animação toca e por quanto tempo.
+    private enum TrickKind { None, Air, Rail }
+    private TrickKind _trickKind;
+    private int _trickHash;
+    private float _trickTimer;
+    private float _trickCooldownUntil;
+    private bool _trickReached;                 // o Animator já chegou no estado da manobra
+    private int _lastAnimHash;                  // última animação pedida pelos estados (volta a ela quando a manobra acaba)
+    private int _lastRailTrickIndex = -1;
+    private int _lastAirTrickIndex = -1;
+    private Transform _trickFacing;             // Facing Visual acompanhando a inclinação do trilho durante a manobra
+    private Vector3 _trickFacingRest;           // posição local "sem girar" (a que o Animator escreve)
+    private Vector3 _trickFacingLastSet;        // última posição girada que gravamos
+    private Quaternion _trickFacingRot = Quaternion.identity;   // inclinação atual do Rail Visual
+    private readonly HashSet<int> _warnedTricks = new HashSet<int>();
+
     // Flip e gravidade invertida
     private float _railFlipCooldownUntil;
     private bool _invertedGravity;
@@ -598,8 +650,12 @@ public class PlayerController : MonoBehaviour {
         Respawn = new RespawnState(this);
         InvertedAir = new InvertedAirState(this);
 
-        StateMachine.StateChanged += (_, next) =>
+        StateMachine.StateChanged += (_, next) => {
             currentState = next != null ? next.GetType().Name : string.Empty;
+
+            // A manobra só vale dentro dos estados do seu tipo (ar: Rise/Fall/InvertedAir; trilho: Grind)
+            if (_trickKind != TrickKind.None && !IsTrickCompatible(next)) CancelTrick(true);
+        };
     }
 
     private void OnEnable(){
@@ -608,6 +664,8 @@ public class PlayerController : MonoBehaviour {
         if (interactAction?.action != null) interactAction.action.Enable();
         if (railBoostAction?.action != null) railBoostAction.action.Enable();
         if (railFlipAction?.action != null) railFlipAction.action.Enable();
+        if (railTrickAction?.action != null) railTrickAction.action.Enable();
+        if (airTrickAction?.action != null) airTrickAction.action.Enable();
         if (bookAction?.action != null) bookAction.action.Enable();
         if (collector != null) collector.OnItemCollected += HandleCollectibleCollected;
 
@@ -620,6 +678,8 @@ public class PlayerController : MonoBehaviour {
         if (interactAction?.action != null) interactAction.action.Disable();
         if (railBoostAction?.action != null) railBoostAction.action.Disable();
         if (railFlipAction?.action != null) railFlipAction.action.Disable();
+        if (railTrickAction?.action != null) railTrickAction.action.Disable();
+        if (airTrickAction?.action != null) airTrickAction.action.Disable();
         if (bookAction?.action != null) bookAction.action.Disable();
         if (collector != null) collector.OnItemCollected -= HandleCollectibleCollected;
 
@@ -640,6 +700,7 @@ public class PlayerController : MonoBehaviour {
         CheckWall();
         UpdateTimers();
         StateMachine.Tick();
+        UpdateTricks();
         UpdateFacing(); // depois do Tick: já considera o estado novo (ex.: TurnOver)
     }
 
@@ -668,6 +729,9 @@ public class PlayerController : MonoBehaviour {
 
         // De cabeça para baixo: reaplica a pose DEPOIS do Animator (que sobrescreve o localPosition a cada frame)
         if (_invertedVisualOn) ApplyInvertedPose();
+
+        // Manobra no trilho: mesma coisa para o Facing Visual inclinado junto com o trilho
+        if (_trickFacing != null) ApplyTrickFacingPose();
     }
 
     // ------------------------------------------- Ler Input -------------------------------------------
@@ -1615,10 +1679,195 @@ public class PlayerController : MonoBehaviour {
         if (animator == null || animator.runtimeAnimatorController == null) return;
         if (!animator.HasState(0, stateHash)) return;
 
+        if (_trickKind != TrickKind.None) {
+            // Trocar de trilho / flipar é ação do jogador: interrompe a manobra e toca a animação pedida
+            if (stateHash == PlayerAnim.RailSwitch || stateHash == PlayerAnim.RailFlip) {
+                CancelTrick(false);
+            }
+            else {
+                // Durante a manobra os estados continuam pedindo animações (ex.: Rise -> Fall no ápice):
+                // só guarda a última, que volta a tocar quando a manobra acabar
+                _lastAnimHash = stateHash;
+                return;
+            }
+        }
+
+        _lastAnimHash = stateHash;
+        PlayAnimationRaw(stateHash, fadeSeconds);
+    }
+
+    private void PlayAnimationRaw(int stateHash, float fadeSeconds){
         if (fadeSeconds <= 0f || _instantTransitionHashes.Contains(stateHash))
             animator.Play(stateHash, 0, 0f);
         else
             animator.CrossFadeInFixedTime(stateHash, fadeSeconds);
+    }
+
+    // ------------------------------------------- Manobras -------------------------------------------
+    // Funciona como uma camada sobre o estado atual: a física (trilho, pulo, queda) continua a do estado;
+    // a manobra só toca uma animação sorteada da lista e devolve a animação normal quando termina.
+    // Cancela sozinha ao mudar para um estado que não é do seu tipo (pousar, agarrar parede, pular do trilho...).
+
+    private bool IsTrickCompatible(PlayerState state){
+        switch (_trickKind) {
+            case TrickKind.Rail: return state == Grind;
+            case TrickKind.Air:  return state == Rise || state == Fall || state == InvertedAir;
+            default:             return true;
+        }
+    }
+
+    private void UpdateTricks(){
+        if (_trickKind != TrickKind.None) {
+            TickTrick();
+            return;
+        }
+
+        if (Time.time < _trickCooldownUntil) return;
+
+        PlayerState cur = StateMachine.Current;
+
+        if (cur == Grind) {
+            if (railTrickAction?.action != null && railTrickAction.action.WasPressedThisFrame())
+                StartTrick(TrickKind.Rail);
+        }
+        else if ((cur == Rise || cur == Fall || cur == InvertedAir) && !isGrounded) {
+            if (airTrickAction?.action != null && airTrickAction.action.WasPressedThisFrame())
+                StartTrick(TrickKind.Air);
+        }
+    }
+
+    private void StartTrick(TrickKind kind){
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+
+        bool rail = kind == TrickKind.Rail;
+        List<string> list = rail ? railTrickAnimations : airTrickAnimations;
+
+        int pickedIndex = PickTrickIndex(list, rail ? _lastRailTrickIndex : _lastAirTrickIndex);
+        if (pickedIndex < 0) return;   // lista vazia ou sem nenhum nome válido no Animator
+
+        if (rail) _lastRailTrickIndex = pickedIndex;
+        else _lastAirTrickIndex = pickedIndex;
+
+        string animName = list[pickedIndex];
+        _trickHash = Animator.StringToHash(animName);
+        _trickKind = kind;
+        _trickTimer = 0f;
+        _trickReached = false;
+
+        if (rail) CaptureTrickFacing();
+
+        PlayAnimationRaw(_trickHash, trickFadeTime);
+        TrickStarted?.Invoke(rail, animName);
+    }
+
+    // Sorteia um índice entre os nomes que existem no Animator. -1 se não houver nenhum.
+    private int PickTrickIndex(List<string> list, int lastIndex){
+        if (list == null || list.Count == 0) return -1;
+
+        List<int> candidates = new List<int>(list.Count);
+        for (int i = 0; i < list.Count; i++) {
+            string n = list[i];
+            if (string.IsNullOrWhiteSpace(n)) continue;
+
+            int hash = Animator.StringToHash(n);
+            if (!animator.HasState(0, hash)) {
+                if (_warnedTricks.Add(hash))
+                    Debug.LogWarning($"[PlayerController] Manobra '{n}' não existe como estado no Animator (o nome precisa ser idêntico).", this);
+                continue;
+            }
+
+            candidates.Add(i);
+        }
+
+        if (candidates.Count == 0) return -1;
+
+        if (avoidRepeatingTrick && candidates.Count > 1) candidates.Remove(lastIndex);
+
+        return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+
+    private void TickTrick(){
+        _trickTimer += Time.deltaTime;
+
+        if (_trickTimer >= trickMaxDuration) {
+            CancelTrick(true);
+            return;
+        }
+
+        if (animator == null) return;
+
+        AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
+        bool inTransition = animator.IsInTransition(0);
+
+        if (info.shortNameHash == _trickHash) {
+            _trickReached = true;
+            if (!inTransition && info.normalizedTime >= 1f) CancelTrick(true);   // terminou um ciclo
+        }
+        else if (_trickReached && !inTransition) {
+            CancelTrick(true);   // outra animação assumiu antes de terminar
+        }
+    }
+
+    // Encerra a manobra. replay = volta a tocar a animação do estado atual (Grind, Fall...).
+    private void CancelTrick(bool replay){
+        if (_trickKind == TrickKind.None) return;
+
+        bool wasRail = _trickKind == TrickKind.Rail;
+        _trickKind = TrickKind.None;
+        _trickCooldownUntil = Time.time + trickCooldown;
+
+        ReleaseTrickFacing();
+
+        if (replay && _lastAnimHash != 0) PlayAnimationRaw(_lastAnimHash, trickFadeTime);
+
+        TrickEnded?.Invoke(wasRail);
+    }
+
+    // No trilho, o Rail Visual (sprite do grind) é inclinado pela normal do trilho, mas a manobra usa o sprite com ossos (Facing Visual).
+    // Durante a manobra o Facing Visual acompanha a mesma inclinação (o GrindState chama SyncRailTrickVisual todo frame).
+    private void CaptureTrickFacing(){
+        Transform f = FacingRoot;
+        Transform r = RailVisualRoot;
+
+        bool separate = f != null && r != null && f != r && !f.IsChildOf(r) && !r.IsChildOf(f);
+        _trickFacing = separate ? f : null;
+        if (_trickFacing == null) return;
+
+        _trickFacingRest = _trickFacing.localPosition;
+        _trickFacingLastSet = new Vector3(1e9f, 1e9f, 1e9f);   // força a 1ª leitura a valer como "posição do Animator"
+        _trickFacingRot = r.localRotation;                      // já começa na inclinação atual do trilho
+        ApplyTrickFacingPose();
+    }
+
+    // Gira o Facing Visual em volta do pivô do Player. Roda no LateUpdate, depois do Animator:
+    // com Write Defaults ligado ele reescreve o localPosition todo frame; se a posição atual for diferente
+    // da que NÓS gravamos, é a do Animator e vira a nova posição de repouso a girar.
+    private void ApplyTrickFacingPose(){
+        if (_trickFacing == null) return;
+
+        Vector3 cur = _trickFacing.localPosition;
+        if ((cur - _trickFacingLastSet).sqrMagnitude > 1e-8f) _trickFacingRest = cur;
+
+        Vector3 pos = _trickFacingRot * _trickFacingRest;
+        _trickFacing.localRotation = _trickFacingRot;
+        _trickFacing.localPosition = pos;
+        _trickFacingLastSet = pos;
+    }
+
+    private void ReleaseTrickFacing(){
+        if (_trickFacing == null) return;
+
+        _trickFacing.localRotation = Quaternion.identity;
+        _trickFacing.localPosition = _trickFacingRest;
+        _trickFacing = null;
+    }
+
+    // Chamado pelo GrindState a cada frame com o Rail Visual já inclinado: só guarda a inclinação,
+    // quem aplica é o LateUpdate (ApplyTrickFacingPose), depois do Animator.
+    public void SyncRailTrickVisual(Transform railVisualTransform){
+        if (_trickKind != TrickKind.Rail || _trickFacing == null || railVisualTransform == null) return;
+
+        _trickFacingRot = railVisualTransform.localRotation;
     }
 
     // ------------------------------------------- Gizmos -------------------------------------------

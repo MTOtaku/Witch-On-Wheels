@@ -937,6 +937,9 @@ public class GrindState : PlayerState {
 
         // Gira também o deslocamento do sprite em relação ao pivô do Player
         _visual.localPosition = _visual.localRotation * _visualRestPosition;
+
+        // Durante a manobra no trilho, o sprite com ossos (Facing Visual) acompanha a mesma inclinação
+        player.SyncRailTrickVisual(_visual);
     }
 }
 
