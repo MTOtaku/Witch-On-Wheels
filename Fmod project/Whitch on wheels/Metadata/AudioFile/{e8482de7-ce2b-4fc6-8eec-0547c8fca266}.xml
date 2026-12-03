@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{e8482de7-ce2b-4fc6-8eec-0547c8fca266}">
+		<property name="assetPath">
+			<value>cantoria 5-1.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.274875</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0c6528b1-4b10-413c-92f4-f127e816eca7}</destination>
+		</relationship>
+	</object>
+</objects>
