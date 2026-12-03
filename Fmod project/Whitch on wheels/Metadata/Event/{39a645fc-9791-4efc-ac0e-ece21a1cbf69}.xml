@@ -96,7 +96,11 @@
 			<value>2.2279791666666662</value>
 		</property>
 		<relationship name="fadeOutCurve">
+<<<<<<< Updated upstream
 			<destination>{cfaa9b0b-ca47-4457-8d33-6843fe93b301}</destination>
+=======
+			<destination>{f78658c9-8eef-4a2d-aefc-fb8c6f629543}</destination>
+>>>>>>> Stashed changes
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{d83e9665-9ec1-424d-9609-dd4b7c4e113b}</destination>
@@ -126,12 +130,21 @@
 	</object>
 	<object class="MixerBusPanner" id="{18785617-a5fa-4852-91b8-edea92e08079}" />
 	<object class="MixerBusFader" id="{69a93ed2-6bae-4637-b628-e675e35d47f9}" />
+<<<<<<< Updated upstream
 	<object class="FadeCurve" id="{cfaa9b0b-ca47-4457-8d33-6843fe93b301}">
 		<relationship name="startPoint">
 			<destination>{2a91cef5-0831-49da-b180-1d160b15b050}</destination>
 		</relationship>
 		<relationship name="endPoint">
 			<destination>{812afad3-cedf-40b6-8c81-4d49aaf02514}</destination>
+=======
+	<object class="FadeCurve" id="{f78658c9-8eef-4a2d-aefc-fb8c6f629543}">
+		<relationship name="startPoint">
+			<destination>{3f97ccb8-ac69-4a65-9841-ab61c6d64e3a}</destination>
+		</relationship>
+		<relationship name="endPoint">
+			<destination>{60d92e05-3c65-4299-a20b-5804eef73256}</destination>
+>>>>>>> Stashed changes
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{de193b4c-e469-41c4-a787-65ac654b555b}">
@@ -141,9 +154,15 @@
 	</object>
 	<object class="MixerBusPanner" id="{7bcf66cf-574f-4765-9581-fca4b7fd584c}" />
 	<object class="MixerBusFader" id="{85e5f08b-4529-46b2-a3f0-09e3bac9c701}" />
+<<<<<<< Updated upstream
 	<object class="AutomationPoint" id="{2a91cef5-0831-49da-b180-1d160b15b050}">
 		<property name="position">
 			<value>1.90625</value>
+=======
+	<object class="AutomationPoint" id="{3f97ccb8-ac69-4a65-9841-ab61c6d64e3a}">
+		<property name="position">
+			<value>1.8</value>
+>>>>>>> Stashed changes
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -152,7 +171,11 @@
 			<value>0.25471893</value>
 		</property>
 	</object>
+<<<<<<< Updated upstream
 	<object class="AutomationPoint" id="{812afad3-cedf-40b6-8c81-4d49aaf02514}">
+=======
+	<object class="AutomationPoint" id="{60d92e05-3c65-4299-a20b-5804eef73256}">
+>>>>>>> Stashed changes
 		<property name="position">
 			<value>2.2279791666666662</value>
 		</property>
