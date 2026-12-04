@@ -11,7 +11,7 @@ public class BubbleChatController : MonoBehaviour
     [SerializeField] private TextMeshPro bubbleDialogue;
     [SerializeField] private GenericButton2D finishBubbleButton;
     private Action dialogFinishCallBack;
-
+    private Coroutine showDialogCoroutine;
     void Start()
     {
         finishBubbleButton.SetupButton(FinishDialog);
@@ -25,11 +25,12 @@ public class BubbleChatController : MonoBehaviour
     {
         bubbleDialogue.text = "";
     }
+
     public void SetupBubbleDialog(DialogPart dialog, Action callback)
     {
         finishBubbleButton.gameObject.SetActive(false);
         dialogFinishCallBack = callback;
-        StartCoroutine(WriteDialog(dialog));
+        showDialogCoroutine = StartCoroutine(WriteDialog(dialog));
     }
 
     IEnumerator WriteDialog(DialogPart dialog)
@@ -49,12 +50,31 @@ public class BubbleChatController : MonoBehaviour
             count++;
         }
         finishBubbleButton.gameObject.SetActive(true);
+        showDialogCoroutine = null;
+    }
 
+    public void ForceShowAllDialog(DialogPart dialog)
+    {
+        if (!finishBubbleButton.gameObject.activeSelf)
+        {
+            StopCoroutine(showDialogCoroutine);
+            bubbleDialogue.text = dialog.Sentence;
+            finishBubbleButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            ButtonClick();
+        }
     }
 
     private void FinishDialog()
     {
         bubbleDialogue.text = "";
         dialogFinishCallBack?.Invoke();
+    }
+
+    public void ButtonClick()
+    {
+        finishBubbleButton?.OnPointerClick();
     }
 }

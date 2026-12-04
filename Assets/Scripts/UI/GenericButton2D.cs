@@ -22,4 +22,9 @@ public class GenericButton2D : MonoBehaviour,IPointerEnterHandler,IPointerClickH
     public void OnPointerExit(PointerEventData eventData)
     {
     }
+
+    public void OnPointerClick()
+    {
+        buttonAction?.Invoke();
+    }
 }

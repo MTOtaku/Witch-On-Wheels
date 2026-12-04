@@ -8,8 +8,21 @@ public class DialogController : MonoBehaviour
     [SerializeField] private DialogData dialogData;
     [SerializeField] private List<BubbleChatController> avatarsChatController = new List<BubbleChatController>();
     [SerializeField] private bool isShowingMessage;
+    private DialogPart currentDialogData;
+    private BubbleChatController currentChat;
     private Coroutine currentDialog;
     [SerializeField] private Action finishDialogCallback;
+
+    void OnEnable()
+    {
+        GameEvents.Dialog.AdvancedDialogAction += AdvancedDialogAction;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.Dialog.AdvancedDialogAction -= AdvancedDialogAction;
+    }
+
     public void SetupDialog(DialogData newDialog, List<BubbleChatController> avatarChats, Action finishCallback = null)
     {
         if(currentDialog != null)
@@ -30,10 +43,10 @@ public class DialogController : MonoBehaviour
         var currentDialogIndex = 0;
         while(dialogData.LoadNextSequence(currentDialogIndex) != null)
         {
-            var currentDialogData = dialogData.LoadNextSequence(currentDialogIndex);
+            currentDialogData = dialogData.LoadNextSequence(currentDialogIndex);
             currentDialogIndex++;
             HideAllChats();
-            BubbleChatController currentChat = null;
+            currentChat = null;
             currentChat = avatarsChatController.Find(x => x.Avatar.AvatarName == currentDialogData.Avatar.AvatarName);
             currentChat?.ShowChat(true);
             isShowingMessage = true;
@@ -50,6 +63,11 @@ public class DialogController : MonoBehaviour
         currentDialog = null;
         finishDialogCallback?.Invoke();
         ObjectPoolManager.ReturnObjectToPool(this.gameObject, PoolType.DialogSystem);
+    }
+
+    private void AdvancedDialogAction()
+    {
+        currentChat?.ForceShowAllDialog(currentDialogData);
     }
 
     private void FinishWriteDialogSentence()

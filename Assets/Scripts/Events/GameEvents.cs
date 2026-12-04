@@ -31,6 +31,7 @@ public static class GameEvents
     {
         public static Action<AvatarData> AvatarUpdateDialogStatusToFinishQuest;
         public static Action<bool> StatusDialog;
+        public static Action AdvancedDialogAction;
     }
 
     public static class UI
