@@ -828,7 +828,7 @@ public class PlayerController : MonoBehaviour {
             switch (Interact.CurrentType) {
                 case InteractType.Dialog:
                     if (interactAction?.action != null && interactAction.action.WasPressedThisFrame()) {
-                        playerInteractable?.TryExecutInteraction(data);
+                        GameEvents.Dialog.AdvancedDialogAction();
                     }
 
                     break;

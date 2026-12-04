@@ -365,7 +365,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 282606559579666832, guid: 5b2cf4a4d0ea11645b4337f817229f3e, type: 3}
       propertyPath: m_text
-      value: '>>>'
+      value: E>>>
       objectReference: {fileID: 0}
     - target: {fileID: 3628382074055732100, guid: 5b2cf4a4d0ea11645b4337f817229f3e, type: 3}
       propertyPath: m_LocalPosition.x
