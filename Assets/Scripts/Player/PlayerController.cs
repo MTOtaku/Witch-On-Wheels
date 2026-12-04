@@ -225,6 +225,10 @@ public class PlayerController : MonoBehaviour {
              "Desligado: modo antigo, segura para usar e solta para desligar.")]
     public bool railBoostToggle = true;
 
+    [Tooltip("Objeto do EFEITO do boost (sprite + Animator próprio, não é a animação da personagem). Fica ligado só enquanto o boost está ativo; " +
+             "ao ligar, a animação dele começa do início. Coloque como filho do Player (ou do Rail Visual, para inclinar junto com o trilho). Vazio = sem efeito.")]
+    public GameObject railBoostEffect;
+
     [Tooltip(
         "Velocidade máxima que pode ser alcançada durante o boost (u/s). O impulso vai para o lado em que o Player aponta.")]
     [Min(0f)]
@@ -745,7 +749,16 @@ public class PlayerController : MonoBehaviour {
         GameEvents.System.PauseGame -= PausePlayer;
     }
 
-    private void Start() => StateMachine.Initialize(Idle);
+    private void Start(){
+        StateMachine.Initialize(Idle);
+        if (railBoostEffect != null) railBoostEffect.SetActive(false);
+    }
+
+    // Liga/desliga o efeito visual do boost junto com o boost (só mexe quando muda)
+    private void UpdateRailBoostEffect(){
+        if (railBoostEffect == null) return;
+        if (railBoostEffect.activeSelf != _railBoostActive) railBoostEffect.SetActive(_railBoostActive);
+    }
 
     private void OnValidate(){
         MigrateLegacyRailTricks();
@@ -774,6 +787,8 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void LateUpdate(){
+        UpdateRailBoostEffect();
+
         // Durante o LedgeGrab, garante que a posição local X do sprite espelhe conforme a direção da quina,
         // já que o Animator sobrescreve o localPosition.x a cada frame (-0.4f na animação original).
         if (StateMachine != null && StateMachine.Current == LedgeGrab) {
