@@ -7,6 +7,18 @@ using FMOD.Studio;
 using FMODUnity;
 using FMOD;
 
+// Uma manobra do trilho no inspetor: animação + tempo tocando
+[Serializable]
+public class RailTrick {
+    [Tooltip("Nome do estado de animação no Animator (idêntico).")]
+    public string animation;
+
+    [Tooltip("Tempo (s) que a manobra fica tocando antes de voltar para a animação de Grind. A animação repete até completar o tempo " +
+             "(ligue 'Loop Time' no clipe; sem loop ela para no último frame). 0 = toca um ciclo completo e volta.")]
+    [Min(0f)]
+    public float duration;
+}
+
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour {
     [Header("Velocidade")] [Tooltip("Velocidade horizontal máxima (unidades por segundo).")]
@@ -183,8 +195,12 @@ public class PlayerController : MonoBehaviour {
     [Min(0.01f)]
     public float railTurnDeceleration = 18f;
 
-    [Header("Rail Grinding - Boost")] [Tooltip("Ação do Input System utilizada para ativar o boost (segurar para usar, soltar para desativar).")]
+    [Header("Rail Grinding - Boost")] [Tooltip("Ação do Input System utilizada para ativar o boost (apertar liga / apertar de novo desliga; ou segurar, se 'Rail Boost Toggle' estiver desligado).")]
     public InputActionReference railBoostAction;
+
+    [Tooltip("Ligado: apertar o botão LIGA o boost e apertar de novo DESLIGA (não precisa segurar). Desliga sozinho quando a carga acaba ou ao sair do trilho. " +
+             "Desligado: modo antigo, segura para usar e solta para desligar.")]
+    public bool railBoostToggle = true;
 
     [Tooltip(
         "Velocidade máxima que pode ser alcançada durante o boost (u/s). O impulso vai para o lado em que o Player aponta.")]
@@ -297,14 +313,16 @@ public class PlayerController : MonoBehaviour {
     [Tooltip("Botão da manobra NO AR (Rise, Fall e de cabeça para baixo). Vazio = sem manobra no ar.")]
     public InputActionReference airTrickAction;
 
-    [Tooltip("Manobras do TRILHO: nomes dos estados de animação no Animator (idênticos). Uma é sorteada a cada manobra. Para criar novas: faça o estado no Animator e adicione o nome aqui.")]
+    [Tooltip("Manobras do TRILHO: estado de animação no Animator (nome idêntico) + quanto tempo ela fica tocando. " +
+             "Uma é sorteada a cada manobra, nunca a mesma da anterior. Para criar novas: faça o estado no Animator e adicione aqui.")]
+    public List<RailTrick> railTricks = new List<RailTrick>();
+
+    // Lista antiga (só nomes). Convertida sozinha para railTricks (duração 0) ao abrir o Player no editor ou ao dar Play.
+    [HideInInspector]
     public List<string> railTrickAnimations = new List<string> { "Manobra_Rail_1" };
 
-    [Tooltip("Manobras do AR: nomes dos estados de animação no Animator (idênticos). Uma é sorteada a cada manobra.")]
+    [Tooltip("Manobras do AR: nomes dos estados de animação no Animator (idênticos). Uma é sorteada a cada manobra, nunca a mesma da anterior. Tocam um ciclo completo.")]
     public List<string> airTrickAnimations = new List<string>();
-
-    [Tooltip("Com mais de uma manobra na lista, evita sortear a mesma duas vezes seguidas.")]
-    public bool avoidRepeatingTrick = true;
 
     [Tooltip("Tempo (s) de espera, depois de uma manobra terminar, para poder fazer outra.")]
     [Min(0f)]
@@ -592,8 +610,9 @@ public class PlayerController : MonoBehaviour {
     private float _trickCooldownUntil;
     private bool _trickReached;                 // o Animator já chegou no estado da manobra
     private int _lastAnimHash;                  // última animação pedida pelos estados (volta a ela quando a manobra acaba)
-    private int _lastRailTrickIndex = -1;
-    private int _lastAirTrickIndex = -1;
+    private float _trickDuration;               // > 0: tempo fixo da manobra (trilho); 0: um ciclo da animação
+    private string _lastRailTrickName;          // última manobra sorteada (não repete na próxima)
+    private string _lastAirTrickName;
     private Transform _trickFacing;             // Facing Visual acompanhando a inclinação do trilho durante a manobra
     private Vector3 _trickFacingRest;           // posição local "sem girar" (a que o Animator escreve)
     private Vector3 _trickFacingLastSet;        // última posição girada que gravamos
@@ -706,6 +725,7 @@ public class PlayerController : MonoBehaviour {
     private void Start() => StateMachine.Initialize(Idle);
 
     private void OnValidate(){
+        MigrateLegacyRailTricks();
         railCruiseSpeed = Mathf.Min(railCruiseSpeed, maxSpeed);
         railTimeUpgradeLevel = Mathf.Max(0, railTimeUpgradeLevel);
         BuildInstantTransitionSet();
@@ -899,7 +919,7 @@ public class PlayerController : MonoBehaviour {
                 if (_railBoostCharge <= 0f) {
                     // Zerou com o botão segurado: trava até soltar e apertar de novo (senão reativaria sozinho
                     // a cada pedacinho de carga que o item coletável ou a recarga devolver)
-                    _railBoostLocked = RailBoostHeld;
+                    _railBoostLocked = !railBoostToggle && RailBoostHeld;   // só no modo segurar
                     StopRailBoost();
                 }
             }
@@ -1474,6 +1494,27 @@ public class PlayerController : MonoBehaviour {
     }
 
     // Controla o boost por botão segurado: ativa se tiver carga suficiente e desativa ao soltar.
+    // Chamado pelo GrindState todo frame: lê o botão do boost no modo escolhido (alternar ou segurar).
+    public void UpdateRailBoostInput(){
+        if (!railBoostToggle) {
+            SetRailBoostInput(RailBoostHeld);
+            return;
+        }
+
+        // Alternar: cada aperto inverte. Sem carga suficiente, o aperto não liga.
+        // Desliga sozinho quando a carga zera ou ao sair do trilho (UpdateRailTimers).
+        if (!RailBoostPressed) return;
+
+        if (_railBoostActive) {
+            StopRailBoost();
+        }
+        else if (RailBoostReady) {
+            _railBoostActive = true;
+            _railBoostRechargeDelayTimer = railBoostRechargeDelay;
+        }
+    }
+
+    // Modo segurar: ativa enquanto o botão estiver segurado (se tiver carga) e desativa ao soltar.
     public void SetRailBoostInput(bool held){
         if (!held) _railBoostLocked = false;
 
@@ -1766,19 +1807,29 @@ public class PlayerController : MonoBehaviour {
         if (animator == null || animator.runtimeAnimatorController == null) return;
 
         bool rail = kind == TrickKind.Rail;
-        List<string> list = rail ? railTrickAnimations : airTrickAnimations;
 
-        int pickedIndex = PickTrickIndex(list, rail ? _lastRailTrickIndex : _lastAirTrickIndex);
+        List<string> names;
+        if (rail) {
+            MigrateLegacyRailTricks();
+            names = new List<string>(railTricks.Count);
+            for (int i = 0; i < railTricks.Count; i++) names.Add(railTricks[i]?.animation);
+        }
+        else {
+            names = airTrickAnimations;
+        }
+
+        int pickedIndex = PickTrickIndex(names, rail ? _lastRailTrickName : _lastAirTrickName);
         if (pickedIndex < 0) return;   // lista vazia ou sem nenhum nome válido no Animator
 
-        if (rail) _lastRailTrickIndex = pickedIndex;
-        else _lastAirTrickIndex = pickedIndex;
+        string animName = names[pickedIndex];
+        if (rail) _lastRailTrickName = animName;
+        else _lastAirTrickName = animName;
 
-        string animName = list[pickedIndex];
         _trickHash = Animator.StringToHash(animName);
         _trickKind = kind;
         _trickTimer = 0f;
         _trickReached = false;
+        _trickDuration = rail ? Mathf.Max(0f, railTricks[pickedIndex].duration) : 0f;
 
         if (rail) CaptureTrickFacing();
 
@@ -1786,8 +1837,9 @@ public class PlayerController : MonoBehaviour {
         TrickStarted?.Invoke(rail, animName);
     }
 
-    // Sorteia um índice entre os nomes que existem no Animator. -1 se não houver nenhum.
-    private int PickTrickIndex(List<string> list, int lastIndex){
+    // Sorteia um índice entre os nomes que existem no Animator, nunca a mesma animação da anterior
+    // (a não ser que só exista uma). -1 se não houver nenhum.
+    private int PickTrickIndex(List<string> list, string lastName){
         if (list == null || list.Count == 0) return -1;
 
         List<int> candidates = new List<int>(list.Count);
@@ -1807,15 +1859,38 @@ public class PlayerController : MonoBehaviour {
 
         if (candidates.Count == 0) return -1;
 
-        if (avoidRepeatingTrick && candidates.Count > 1) candidates.Remove(lastIndex);
+        // Tira a anterior (pelo nome, então nome repetido na lista também não repete), se sobrar outra opção
+        if (!string.IsNullOrEmpty(lastName)) {
+            bool hasOther = false;
+            for (int i = 0; i < candidates.Count; i++)
+                if (list[candidates[i]] != lastName) { hasOther = true; break; }
+
+            if (hasOther) candidates.RemoveAll(i => list[i] == lastName);
+        }
 
         return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+
+    // Converte a lista antiga (só nomes) para railTricks, uma vez. Duração 0 = um ciclo, igual a antes.
+    private void MigrateLegacyRailTricks(){
+        if (railTrickAnimations == null || railTrickAnimations.Count == 0) return;
+        if (railTricks == null) railTricks = new List<RailTrick>();
+
+        if (railTricks.Count == 0) {
+            foreach (string n in railTrickAnimations)
+                if (!string.IsNullOrWhiteSpace(n)) railTricks.Add(new RailTrick { animation = n, duration = 0f });
+        }
+
+        railTrickAnimations.Clear();
     }
 
     private void TickTrick(){
         _trickTimer += Time.deltaTime;
 
-        if (_trickTimer >= trickMaxDuration) {
+        // Com tempo definido (manobra do trilho): acaba no tempo, a animação repete até lá.
+        // Sem tempo: acaba ao completar um ciclo, com o trickMaxDuration de proteção.
+        bool timed = _trickDuration > 0f;
+        if (_trickTimer >= (timed ? _trickDuration : trickMaxDuration)) {
             CancelTrick(true);
             return;
         }
@@ -1827,7 +1902,7 @@ public class PlayerController : MonoBehaviour {
 
         if (info.shortNameHash == _trickHash) {
             _trickReached = true;
-            if (!inTransition && info.normalizedTime >= 1f) CancelTrick(true);   // terminou um ciclo
+            if (!timed && !inTransition && info.normalizedTime >= 1f) CancelTrick(true);   // terminou um ciclo
         }
         else if (_trickReached && !inTransition) {
             CancelTrick(true);   // outra animação assumiu antes de terminar
