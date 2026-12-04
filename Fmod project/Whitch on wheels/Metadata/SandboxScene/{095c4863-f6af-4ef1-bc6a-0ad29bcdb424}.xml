@@ -13,6 +13,9 @@
 		<relationship name="timeline">
 			<destination>{8645162d-7288-4a20-848f-17942a532ecb}</destination>
 		</relationship>
+		<relationship name="sandboxParameters">
+			<destination>{8d76d0a5-b03b-4b59-a4bd-143b0fb5148e}</destination>
+		</relationship>
 		<relationship name="emitters">
 			<destination>{ea3ece35-f62e-488f-9999-6ea8a3e12ee3}</destination>
 			<destination>{26052231-c676-49ce-a31c-dcf44cbaec7f}</destination>
@@ -34,10 +37,20 @@
 			<destination>{702e16bd-eff9-45eb-b640-2691222ff009}</destination>
 			<destination>{045dabd5-8627-4111-8649-0dd06a585e88}</destination>
 			<destination>{c57d89be-4928-4281-827d-23ee279c1b9a}</destination>
+			<destination>{11854110-d742-4875-92c1-3f6ce222e2ff}</destination>
+			<destination>{4dde0227-b93c-484d-97a3-e405ffb84160}</destination>
 		</relationship>
 	</object>
 	<object class="MarkerTrack" id="{863c49c0-b292-419a-927d-d976ce76eede}" />
 	<object class="Timeline" id="{8645162d-7288-4a20-848f-17942a532ecb}" />
+	<object class="SandboxParameter" id="{8d76d0a5-b03b-4b59-a4bd-143b0fb5148e}">
+		<property name="parameterValue">
+			<value>2</value>
+		</property>
+		<relationship name="parameter">
+			<destination>{a807a00c-7441-4530-bc37-3636fc64b906}</destination>
+		</relationship>
+	</object>
 	<object class="SandboxEmitter" id="{ea3ece35-f62e-488f-9999-6ea8a3e12ee3}">
 		<property name="positionX">
 			<value>-6.92500067</value>
@@ -268,6 +281,28 @@
 		</relationship>
 		<relationship name="event">
 			<destination>{4ec60387-3e94-489f-aa1a-e5f36ec58ddd}</destination>
+		</relationship>
+	</object>
+	<object class="SandboxEmitter" id="{11854110-d742-4875-92c1-3f6ce222e2ff}">
+		<property name="positionX">
+			<value>2.04999995</value>
+		</property>
+		<property name="positionZ">
+			<value>2.97500014</value>
+		</property>
+		<relationship name="event">
+			<destination>{c3a9c95c-0793-4e08-b3df-d4897b73047e}</destination>
+		</relationship>
+	</object>
+	<object class="SandboxEmitter" id="{4dde0227-b93c-484d-97a3-e405ffb84160}">
+		<property name="positionX">
+			<value>-10.3000002</value>
+		</property>
+		<property name="positionZ">
+			<value>1.22500002</value>
+		</property>
+		<relationship name="event">
+			<destination>{f4f6096f-687e-4c05-86ec-ce83cb2e4847}</destination>
 		</relationship>
 	</object>
 	<object class="SandboxParameter" id="{f9bf3c0b-8504-4588-a171-6a27701f78c4}">

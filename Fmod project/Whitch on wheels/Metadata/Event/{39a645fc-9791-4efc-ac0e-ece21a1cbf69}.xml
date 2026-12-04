@@ -93,8 +93,11 @@
 	<object class="MixerBusPanner" id="{06530b7a-7e7d-4f37-bf73-0485830fe637}" />
 	<object class="SingleSound" id="{b10dade3-0e5f-45ae-8875-aca205efb4db}">
 		<property name="length">
-			<value>3.0072083333333328</value>
+			<value>2.2279791666666662</value>
 		</property>
+		<relationship name="fadeOutCurve">
+			<destination>{cfaa9b0b-ca47-4457-8d33-6843fe93b301}</destination>
+		</relationship>
 		<relationship name="audioFile">
 			<destination>{d83e9665-9ec1-424d-9609-dd4b7c4e113b}</destination>
 		</relationship>
@@ -123,6 +126,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{18785617-a5fa-4852-91b8-edea92e08079}" />
 	<object class="MixerBusFader" id="{69a93ed2-6bae-4637-b628-e675e35d47f9}" />
+	<object class="FadeCurve" id="{cfaa9b0b-ca47-4457-8d33-6843fe93b301}">
+		<relationship name="startPoint">
+			<destination>{2a91cef5-0831-49da-b180-1d160b15b050}</destination>
+		</relationship>
+		<relationship name="endPoint">
+			<destination>{812afad3-cedf-40b6-8c81-4d49aaf02514}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{de193b4c-e469-41c4-a787-65ac654b555b}">
 		<relationship name="effects">
 			<destination>{e4551a24-4d4f-4967-8ae2-83d0797b63ff}</destination>
@@ -130,5 +141,24 @@
 	</object>
 	<object class="MixerBusPanner" id="{7bcf66cf-574f-4765-9581-fca4b7fd584c}" />
 	<object class="MixerBusFader" id="{85e5f08b-4529-46b2-a3f0-09e3bac9c701}" />
+	<object class="AutomationPoint" id="{2a91cef5-0831-49da-b180-1d160b15b050}">
+		<property name="position">
+			<value>1.90625</value>
+		</property>
+		<property name="value">
+			<value>1</value>
+		</property>
+		<property name="curveShape">
+			<value>0.25471893</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{812afad3-cedf-40b6-8c81-4d49aaf02514}">
+		<property name="position">
+			<value>2.2279791666666662</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{e4551a24-4d4f-4967-8ae2-83d0797b63ff}" />
 </objects>
