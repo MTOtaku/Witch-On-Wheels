@@ -24,6 +24,7 @@ public static class GameEvents
     public static class Item
     {
         public static Action<ItemData> DeliveryItem;
+        public static Action<ItemData> ReceiveItem;
     }
 
     public static class Dialog
