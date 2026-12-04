@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR;
 
 public class PlayerQuestManager : MonoBehaviour
 {
@@ -23,7 +22,6 @@ public class PlayerQuestManager : MonoBehaviour
 
     private void ReceiveQuest(QuestData data)
     {
-        Debug.Log("Recebi uma quest");
         GameQuest newQuest = new GameQuest();
         newQuest.Initialize(data);
         playerQuests.Add(newQuest);
@@ -80,7 +78,6 @@ public class GameQuest
     {
         var currentTask = QuestTask[CurrentTaskIndex];
         var wasComplete = currentTask.CheckTask(objective);
-        Debug.Log("Testando na task corrente: " + currentTask.Name);
         if (wasComplete)
         {
             CurrentTaskIndex++;
@@ -151,6 +148,7 @@ public class SubTask
     public string Name;
     public ObjectiveTypeEnum ObjectiveType;
     public ScriptableObject Objective;
+    public ItemData ReceiveItem;
     public int count;
     public bool IsComplete;
 
@@ -159,6 +157,7 @@ public class SubTask
         Name = data.Name;
         ObjectiveType = data.ObjectiveType;
         Objective = data.Objective;
+        ReceiveItem = data.ReceiveItem;
         count = data.count;
     }
 
@@ -167,6 +166,10 @@ public class SubTask
         if(Objective == objective)
         {
             IsComplete = true;
+            if(ReceiveItem != null)
+            {
+                GameEvents.Item.ReceiveItem?.Invoke(ReceiveItem);
+            }
         }
         return IsComplete;
     }

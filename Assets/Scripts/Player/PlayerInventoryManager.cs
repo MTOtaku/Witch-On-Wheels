@@ -14,12 +14,14 @@ public class PlayerInventoryManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.Item.DeliveryItem += ReceiveItem;
+        GameEvents.Item.ReceiveItem += DeliveryItem;
+
     }
 
     private void OnDisable()
     {
         GameEvents.Item.DeliveryItem -= ReceiveItem;
-
+        GameEvents.Item.ReceiveItem -= DeliveryItem;
     }
 
     private void InitializeInventory()
@@ -54,6 +56,23 @@ public class PlayerInventoryManager : MonoBehaviour
             }
         }
         GameEvents.Quest.PlayerObtainItem?.Invoke(data);
+        GameEvents.UI.UpdateAvatarItemUI?.Invoke(playerItems);
+    }
+
+    private void DeliveryItem(ItemData data)
+    {
+        var index = playerItems.FindIndex(x => x.Item?.Name == data.Name);
+        UnityEngine.Debug.Log(index);
+        if(index >= 0)
+        {
+            playerItems[index].Amount--;
+
+            if(playerItems[index].Amount == 0)
+            {
+                playerItems[index] = new ItemSlot();
+            }
+
+        }
         GameEvents.UI.UpdateAvatarItemUI?.Invoke(playerItems);
     }
 }
