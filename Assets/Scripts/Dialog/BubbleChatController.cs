@@ -27,8 +27,8 @@ public class BubbleChatController : MonoBehaviour
     }
     public void SetupBubbleDialog(DialogPart dialog, Action callback)
     {
+        finishBubbleButton.gameObject.SetActive(false);
         dialogFinishCallBack = callback;
-        Debug.Log("Ola");
         StartCoroutine(WriteDialog(dialog));
     }
 
@@ -48,11 +48,13 @@ public class BubbleChatController : MonoBehaviour
             yield return new WaitForSeconds(dialog.CharacterDisplayDelay);
             count++;
         }
+        finishBubbleButton.gameObject.SetActive(true);
 
     }
 
     private void FinishDialog()
     {
+        bubbleDialogue.text = "";
         dialogFinishCallBack?.Invoke();
     }
 }
