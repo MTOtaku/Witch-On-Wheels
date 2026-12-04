@@ -31,9 +31,9 @@ public class InventoryUI : MonoBehaviour
 
     public void ClickAction(int index)
     {
-        questInfoSide.SetActive(true);
         if(itens[index].Item != null)
         {
+            questInfoSide.SetActive(true);
             itemInfo.Setup(itens[index]);
         }
     }
