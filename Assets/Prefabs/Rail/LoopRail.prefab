@@ -308,6 +308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoopRailPath
   autoGrab: 1
   allowFlip: 1
+  slopeMultiplier: 1
   endLaunch: 0
   customEndLaunchForce: 20
   spriteShape: {fileID: 1523655009059791888}

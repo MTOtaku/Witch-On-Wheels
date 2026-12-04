@@ -195,12 +195,39 @@ public class PlayerController : MonoBehaviour {
     [Min(0.01f)]
     public float railTurnDeceleration = 18f;
 
+    [Header("Rail Grinding - Rampas (gravidade no trilho)")]
+    [Tooltip("Liga o efeito das rampas: descendo o trilho ganha velocidade, subindo perde.")]
+    public bool railSlopeEnabled = true;
+
+    [Tooltip("FORÇA da rampa: quanta velocidade o Player ganha (descendo) ou perde (subindo) por segundo. " +
+             "Quanto mais inclinada a rampa, mais forte: em 45° ganha uns 70% deste valor por segundo, em 30° metade. " +
+             "Ex.: 20 numa rampa de 45° = +14 de velocidade a cada segundo descendo. Maior = rampas mais 'escorregadias'.")]
+    [Min(0f)]
+    public float railSlopeGravity = 20f;
+
+    [Tooltip("Ângulo mínimo (graus) para o trecho contar como rampa. Abaixo disso o trilho se comporta como plano (velocidade fixa).")]
+    [Range(0f, 45f)]
+    public float railSlopeMinAngle = 5f;
+
+    [Tooltip("Velocidade máxima (u/s) descendo uma rampa. Pode ser MAIOR que a do boost (ex.: boost 40, rampa 60): o boost leva até a velocidade dele e a descida leva o resto. " +
+             "Fora da rampa, a velocidade extra cai devagar com o 'Rail Boost End Deceleration'.")]
+    [Min(0f)]
+    public float railSlopeMaxSpeed = 25f;
+
+    [Tooltip("Velocidade mínima (u/s) subindo uma rampa: o Player perde velocidade até aqui, mas não para nem escorrega para trás.")]
+    [Min(0f)]
+    public float railSlopeMinSpeed = 3f;
+
     [Header("Rail Grinding - Boost")] [Tooltip("Ação do Input System utilizada para ativar o boost (apertar liga / apertar de novo desliga; ou segurar, se 'Rail Boost Toggle' estiver desligado).")]
     public InputActionReference railBoostAction;
 
     [Tooltip("Ligado: apertar o botão LIGA o boost e apertar de novo DESLIGA (não precisa segurar). Desliga sozinho quando a carga acaba ou ao sair do trilho. " +
              "Desligado: modo antigo, segura para usar e solta para desligar.")]
     public bool railBoostToggle = true;
+
+    [Tooltip("Objeto do EFEITO do boost (sprite + Animator próprio, não é a animação da personagem). Fica ligado só enquanto o boost está ativo; " +
+             "ao ligar, a animação dele começa do início. Coloque como filho do Player (ou do Rail Visual, para inclinar junto com o trilho). Vazio = sem efeito.")]
+    public GameObject railBoostEffect;
 
     [Tooltip(
         "Velocidade máxima que pode ser alcançada durante o boost (u/s). O impulso vai para o lado em que o Player aponta.")]
@@ -722,7 +749,16 @@ public class PlayerController : MonoBehaviour {
         GameEvents.System.PauseGame -= PausePlayer;
     }
 
-    private void Start() => StateMachine.Initialize(Idle);
+    private void Start(){
+        StateMachine.Initialize(Idle);
+        if (railBoostEffect != null) railBoostEffect.SetActive(false);
+    }
+
+    // Liga/desliga o efeito visual do boost junto com o boost (só mexe quando muda)
+    private void UpdateRailBoostEffect(){
+        if (railBoostEffect == null) return;
+        if (railBoostEffect.activeSelf != _railBoostActive) railBoostEffect.SetActive(_railBoostActive);
+    }
 
     private void OnValidate(){
         MigrateLegacyRailTricks();
@@ -751,6 +787,8 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void LateUpdate(){
+        UpdateRailBoostEffect();
+
         // Durante o LedgeGrab, garante que a posição local X do sprite espelhe conforme a direção da quina,
         // já que o Animator sobrescreve o localPosition.x a cada frame (-0.4f na animação original).
         if (StateMachine != null && StateMachine.Current == LedgeGrab) {
@@ -2118,9 +2156,11 @@ public class PlayerController : MonoBehaviour {
         if(pauseType == PauseTypeEnum.Dialog)
         {
             if (isPaused) {
+                Interact.SetInteractType(InteractType.Dialog);
                 StateMachine.ChangeState(Interact);
             }
             else {
+                Interact.SetInteractType(InteractType.None);
                 StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
             }
         }

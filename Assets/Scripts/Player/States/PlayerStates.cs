@@ -636,7 +636,7 @@ public class GrindState : PlayerState {
         else
             magnitude = Mathf.Max(0f, Vector2.Dot(player.rb.linearVelocity, tangent * _dir));
 
-        magnitude = Mathf.Min(magnitude, Mathf.Max(player.railBoostMaxSpeed, player.RailCruiseSpeed));
+        magnitude = Mathf.Min(magnitude, MaxRailSpeed);
         _speed = _dir * magnitude;
 
         UpdateFlip();
@@ -716,14 +716,26 @@ public class GrindState : PlayerState {
             : player.RailCruiseSpeed;
         float target = _dir * targetMagnitude;
 
+        // Rampa: seno da inclinação no sentido em que o Player vai (+ descendo, - subindo, 0 plano)
+        float slope = SlopeAlongTravel();
+        bool movingForward = _speed * _dir > 0.01f;   // indo no sentido desejado (não está virando)
+
         // Aceleração / frenagem
         float rate;
         if (_speed * target < 0f)                        rate = player.railTurnDeceleration;      // indo contra o sentido desejado: freia até parar
+        else if (Mathf.Abs(_speed) > targetMagnitude)    rate = slope > 0f ? 0f : player.railBoostEndDeceleration;  // acima do alvo (boost ou fixa): mantém enquanto desce, senão cai devagar
         else if (boosting)                               rate = player.railBoostAcceleration;
-        else if (Mathf.Abs(_speed) > targetMagnitude)    rate = player.railBoostEndDeceleration;  // sobra do boost
-        else                                             rate = player.railAcceleration;
+        else                                             rate = slope < 0f ? 0f : player.railAcceleration;          // subindo: o "motor" não compensa a perda
 
         _speed = Mathf.MoveTowards(_speed, target, rate * dt);
+
+        // Gravidade da rampa: descendo ganha velocidade, subindo perde (até a velocidade mínima de subida)
+        if (slope != 0f && movingForward) {
+            float mag = Mathf.Abs(_speed) + player.railSlopeGravity * _rail.slopeMultiplier * slope * dt;
+            float min = Mathf.Min(player.railSlopeMinSpeed, Mathf.Abs(_speed));   // não "empurra" quem já está mais lento
+            mag = Mathf.Clamp(mag, min, Mathf.Max(MaxRailSpeed, Mathf.Abs(_speed)));
+            _speed = _dir * mag;
+        }
 
         // Avança pelo trilho (velocidade constante em curvas e retas).
         _distance += _speed * dt;
@@ -784,6 +796,20 @@ public class GrindState : PlayerState {
     }
 
     private static Vector2 Perp(Vector2 v) => new Vector2(-v.y, v.x);
+
+    // Maior velocidade possível no trilho (fixa, boost ou descida de rampa)
+    private float MaxRailSpeed => Mathf.Max(player.railBoostMaxSpeed, player.RailCruiseSpeed,
+                                            player.railSlopeEnabled ? player.railSlopeMaxSpeed : 0f);
+
+    // Inclinação do trilho no sentido em que o Player vai: seno do ângulo (+ descendo, - subindo).
+    // 0 com rampas desligadas, no trilho com slopeMultiplier 0 ou abaixo do ângulo mínimo.
+    private float SlopeAlongTravel() {
+        if (!player.railSlopeEnabled || _rail.slopeMultiplier <= 0f || player.railSlopeGravity <= 0f) return 0f;
+
+        float s = -(_rail.GetTangent(_distance) * _dir).y;
+        float minSine = Mathf.Sin(player.railSlopeMinAngle * Mathf.Deg2Rad);
+        return Mathf.Abs(s) < minSine ? 0f : s;
+    }
 
     // De cabeça para baixo = a normal do trilho (do lado em que o Player está) aponta para baixo
     private bool IsUpsideDown(Vector2 tangent) => Normal(tangent).y <= -player.railInvertedNormalThreshold;
