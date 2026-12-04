@@ -18,6 +18,7 @@ public class InventorySlotUI : MonoBehaviour
         item = itemSlot;
         var sprite = itemSlot.Item != null ?itemSlot.Item.ItemUIImage: null;
         itemRenderer.sprite = sprite;
+        itemRenderer.gameObject.SetActive(sprite != null);
         amountItemObject.SetActive(itemSlot.Amount > 1);
         amountItemText.text = "" + itemSlot.Amount;
     }
