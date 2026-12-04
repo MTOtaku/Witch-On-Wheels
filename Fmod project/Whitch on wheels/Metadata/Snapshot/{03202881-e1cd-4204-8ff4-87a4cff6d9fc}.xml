@@ -25,6 +25,7 @@
 		</relationship>
 		<relationship name="snapshotTracks">
 			<destination>{24445d70-c829-4cc4-8f74-c97ace5033e1}</destination>
+			<destination>{1084b269-d6ff-459f-ae11-a7f7f6c56258}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{f6944053-dccd-48ad-a144-47d3ef25e441}">
@@ -60,6 +61,11 @@
 	<object class="SnapshotTrack" id="{24445d70-c829-4cc4-8f74-c97ace5033e1}">
 		<relationship name="mixerStrip">
 			<destination>{7779a68e-9fa6-4c7a-a7df-4ff55f810db0}</destination>
+		</relationship>
+	</object>
+	<object class="SnapshotTrack" id="{1084b269-d6ff-459f-ae11-a7f7f6c56258}">
+		<relationship name="mixerStrip">
+			<destination>{74723497-083b-49af-9efc-d7c0aad65acd}</destination>
 		</relationship>
 	</object>
 	<object class="ADSRModulator" id="{77d1b80f-65c0-4d7c-95e5-0cfea0063126}">
