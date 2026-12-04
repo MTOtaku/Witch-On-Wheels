@@ -2141,9 +2141,11 @@ public class PlayerController : MonoBehaviour {
         if(pauseType == PauseTypeEnum.Dialog)
         {
             if (isPaused) {
+                Interact.SetInteractType(InteractType.Dialog);
                 StateMachine.ChangeState(Interact);
             }
             else {
+                Interact.SetInteractType(InteractType.None);
                 StateMachine.ChangeState(isGrounded ? (PlayerState)Idle : Fall);
             }
         }
