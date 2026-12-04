@@ -8,10 +8,12 @@ public class DialogController : MonoBehaviour
     [SerializeField] private DialogData dialogData;
     [SerializeField] private List<BubbleChatController> avatarsChatController = new List<BubbleChatController>();
     [SerializeField] private bool isShowingMessage;
-
+    private Coroutine currentDialog;
     [SerializeField] private Action finishDialogCallback;
     public void SetupDialog(DialogData newDialog, List<BubbleChatController> avatarChats, Action finishCallback = null)
     {
+        if(currentDialog != null)
+            return;
         GameEvents.System.PauseGame?.Invoke(true, PauseTypeEnum.Dialog);
         avatarsChatController.Clear();
         foreach (var chat in avatarChats)
@@ -20,7 +22,7 @@ public class DialogController : MonoBehaviour
         }
         dialogData = newDialog;
         finishDialogCallback = finishCallback;
-        StartCoroutine(StartDialog());
+        currentDialog = StartCoroutine(StartDialog());
     }
 
     IEnumerator StartDialog()
@@ -45,7 +47,7 @@ public class DialogController : MonoBehaviour
            Delivery();
         }
         GameEvents.System.PauseGame?.Invoke(false, PauseTypeEnum.Dialog);
-
+        currentDialog = null;
         finishDialogCallback?.Invoke();
         ObjectPoolManager.ReturnObjectToPool(this.gameObject, PoolType.DialogSystem);
     }

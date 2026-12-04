@@ -683,6 +683,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 264
+  CurrentGroundLayer: 0
   groundCheckRadius: 0.2
   wallLayer:
     serializedVersion: 2
@@ -731,6 +732,7 @@ MonoBehaviour:
   railAcceleration: 8
   railTurnDeceleration: 18
   railBoostAction: {fileID: -7471211009204490832, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  railBoostToggle: 1
   railBoostMaxSpeed: 40
   railBoostAcceleration: 40
   railBoostMaxCharge: 100
@@ -760,14 +762,17 @@ MonoBehaviour:
   railFlipCancelsInvertedAir: 1
   railTrickAction: {fileID: 4128263731596576363, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   airTrickAction: {fileID: 4128263731596576363, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  railTrickAnimations:
-  - Manobra_Rail_1
-  - Manobra_Rail_2
-  - Manobra_Rail_3
+  railTricks:
+  - animation: Manobra_Rail_1
+    duration: 0
+  - animation: Manobra_Rail_2
+    duration: 0
+  - animation: Manobra_Rail_3
+    duration: 0
+  railTrickAnimations: []
   airTrickAnimations:
   - Manobra_Aerea_1
   - Manobra_Aerea_2
-  avoidRepeatingTrick: 1
   trickCooldown: 0.1
   trickFadeTime: 0.05
   trickMaxDuration: 4
@@ -834,13 +839,6 @@ MonoBehaviour:
       Data3: -1749600596
       Data4: -1739728775
     Path: event:/sfx/sfx_patins
-  railSound:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
   railBoostSound:
     Guid:
       Data1: 215650887
@@ -1018,11 +1016,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3961917053620222252, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.73
+      value: -3.14
       objectReference: {fileID: 0}
     - target: {fileID: 3961917053620222252, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.83
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3961917053620222252, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
       propertyPath: m_LocalPosition.z
