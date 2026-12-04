@@ -38,6 +38,10 @@ public class RailPath : MonoBehaviour {
     [Tooltip("Permite o Player 'flipar' neste trilho (passar para o outro lado dele, de cabeça para baixo). Desmarque em trilhos onde o flip daria problema.")]
     public bool allowFlip = true;
 
+    [Tooltip("Força das rampas NESTE trilho (multiplica o 'Rail Slope Gravity' do Player). 1 = normal, 0 = sem efeito de rampa (ex.: loops), 2 = o dobro.")]
+    [Min(0f)]
+    public float slopeMultiplier = 1f;
+
     [Tooltip("Lançamento ao chegar na ponta do trilho (em qualquer das pontas, no sentido do movimento). None = sai com a velocidade que tinha. PlayerDefault = usa a força padrão do Player. Custom = usa a força abaixo.")]
     public RailEndLaunch endLaunch = RailEndLaunch.None;
 
