@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1890ec92584aa749b06d37dbc177d7c, type: 3}
+  m_Name: ST_Enconte_O_Bisneto
+  m_EditorClassIdentifier: Assembly-CSharp::SubTaskData
+  Name: "Encontre o bisneto da gaia conhecido como p\xE3"
+  ObjectiveType: 4
+  Objective: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
+  ReceiveItem: {fileID: 11400000, guid: 51c24ab7d8532d94b91a127888876896, type: 2}
+  DeliveryItem: {fileID: 11400000, guid: e262450816715854584ed533a32d39de, type: 2}
+  count: 0

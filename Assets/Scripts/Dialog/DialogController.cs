@@ -54,14 +54,19 @@ public class DialogController : MonoBehaviour
             yield return new WaitUntil(() => !isShowingMessage);
         }
         HideAllChats();
+        finishDialogCallback?.Invoke();
 
         if(dialogData.NPCDeliveryAnItem != null)
         {
-           Delivery();
+            NPCDelivery();
+        }
+
+        if(dialogData.NPCReceiveAnItem != null)
+        {
+           NPCReceive();
         }
         GameEvents.System.PauseGame?.Invoke(false, PauseTypeEnum.Dialog);
         currentDialog = null;
-        finishDialogCallback?.Invoke();
         ObjectPoolManager.ReturnObjectToPool(this.gameObject, PoolType.DialogSystem);
     }
 
@@ -84,16 +89,31 @@ public class DialogController : MonoBehaviour
         }
     }
 
-    private void Delivery()
+    private void NPCDelivery()
     {
+            if(dialogData.NPCDeliveryAnItem == null)
+                return;
+
             if(dialogData.NPCDeliveryAnItem is ItemData)
             {
-                GameEvents.Item.DeliveryItem?.Invoke((ItemData) dialogData.NPCDeliveryAnItem);
+                GameEvents.Item.DeliveryItem?.Invoke((ItemData) dialogData.NPCDeliveryAnItem, dialogData.CountDeliveryItem);
             }
 
             if(dialogData.NPCDeliveryAnItem is QuestData)
             {
                 GameEvents.Quest.DeliveryQuest?.Invoke((QuestData) dialogData.NPCDeliveryAnItem);
             }
+    }
+
+    private void NPCReceive()
+    {
+        if(dialogData.NPCReceiveAnItem == null)
+            return;
+
+        if(dialogData.NPCReceiveAnItem is ItemData)
+        {
+            GameEvents.Item.ReceiveItem?.Invoke((ItemData) dialogData.NPCReceiveAnItem, dialogData.CountReceiveItem);
+            GameEvents.Quest.PlayerDeliveryItem?.Invoke((ItemData) dialogData.NPCReceiveAnItem, avatarsChatController[1].Avatar, dialogData.CountReceiveItem);
+        }
     }
 }

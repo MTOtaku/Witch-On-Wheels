@@ -9,6 +9,7 @@ public class NPCController : MonoBehaviour, IInteractable
 
     [Header("Avatar Objects")]
     [SerializeField] private SpriteRenderer body;
+    [SerializeField] private CapsuleCollider2D colliderInteraction;
 
     [Header("Avatar Dialog Objects")]
     [SerializeField] private DialogController dialogController;
@@ -23,7 +24,6 @@ public class NPCController : MonoBehaviour, IInteractable
     [SerializeField] private DialogData questCompletedDialog;
     [Header("Quest Possui Pré Requisito")]
     [SerializeField] private QuestData preRequisiteQuestToShowQuest;
-
     private bool canInteract = true;
 
     void Start()
@@ -38,35 +38,37 @@ public class NPCController : MonoBehaviour, IInteractable
 
     void OnEnable()
     {
-        GameEvents.Dialog.AvatarUpdateDialogStatusToFinishQuest += UpdateDialogReceiveQuest;
+        GameEvents.System.HideAvatarsAfterTaskCompleted += HideAvatarsAfterTaskCompleted;
+        GameEvents.System.ShowAvatarsAfterTaskCompleted += ShowAvatarsAfterTaskCompleted;
+        GameEvents.Dialog.AvatarUpdateDialogStatusInNewTask += CheckAvatar;
+        GameEvents.Quest.PlayerDeliveryItem += DeliveryItem;
+        GameEvents.Quest.PlayerObtainItem += ReceiveItem;
+        GameEvents.Quest.QuestCompleted += QuestCompleted;
     }
 
     void OnDisable()
     {
-        GameEvents.Dialog.AvatarUpdateDialogStatusToFinishQuest -= UpdateDialogReceiveQuest;
-
+        GameEvents.System.HideAvatarsAfterTaskCompleted -= HideAvatarsAfterTaskCompleted;
+        GameEvents.System.ShowAvatarsAfterTaskCompleted -= ShowAvatarsAfterTaskCompleted;
+        GameEvents.Dialog.AvatarUpdateDialogStatusInNewTask -= CheckAvatar;
+        GameEvents.Quest.PlayerDeliveryItem -= DeliveryItem;
+        GameEvents.Quest.PlayerObtainItem -= ReceiveItem;
+        GameEvents.Quest.QuestCompleted -= QuestCompleted;
     }
 
     public void Interact(PlayerInteractable playerInteractable)
     {
         if(!canInteract)
             return;
+
         ShowDialog(playerInteractable.ChatController);
     }
 
     private void FinishDialog()
     {
-        var newStateAfterDialog = npcState;
-        if(npcState == NPCStateEnum.HasQuestToGive)
-            newStateAfterDialog = NPCStateEnum.WaitingToFinishQuest;
-
-        if(npcState == NPCStateEnum.QuestCompleted)
-            newStateAfterDialog = NPCStateEnum.Default;
-        
-        UpdateNPCState(newStateAfterDialog);
-
-        GameEvents.Quest.PlayerSpeakWithNPC?.Invoke(avatarData);
+        UpdateNPCState(NPCStateEnum.Default);
         SetCanInteract();
+
     }
     private void SetCanInteract()
     {
@@ -80,6 +82,14 @@ public class NPCController : MonoBehaviour, IInteractable
         SetCanInteract();
         var dialog = ReturnCorrectDialog();
         controller.SetupDialog(dialog, allDialogChats, FinishDialog);
+    }
+
+    private void CheckAvatar(AvatarData data)
+    {
+        if(avatarData.AvatarName != data.AvatarName)
+            return;
+
+        UpdateNPCState(NPCStateEnum.QuestCompleted);
     }
 
     private DialogData ReturnCorrectDialog()
@@ -98,18 +108,65 @@ public class NPCController : MonoBehaviour, IInteractable
         Debug.LogWarning("Nao to retornando nenhum dialogo");
         return null;
     }
-
-    private void UpdateDialogReceiveQuest(AvatarData data)
+    
+    private void DeliveryItem(ItemData itemData, AvatarData npcData, int count)
     {
-        if(avatarData != data)
+        if(questCompletedDialog == null)
+            return;
+        if(questCompletedDialog.NPCDeliveryAnItem == null)
+            return;
+        if(avatarData.AvatarName != npcData.AvatarName)
+            return;
+        if(questCompletedDialog.NPCDeliveryAnItem.Name == itemData.Name)
+            UpdateNPCState(NPCStateEnum.Default);
+    }
+
+    private void ReceiveItem(ItemData itemData, AvatarData npcData, int count)
+    {
+        if(questCompletedDialog == null)
             return;
 
-        UpdateNPCState(NPCStateEnum.QuestCompleted);
+        if(questCompletedDialog.NPCReceiveAnItem == null)
+            return;
+        if(npcData == null)
+            return;
+        if(npcData.AvatarName != avatarData.AvatarName)
+            return;
+
+        if(questCompletedDialog.NPCReceiveAnItem.Name == itemData.Name)
+            UpdateNPCState(NPCStateEnum.Default);
     }
 
     private void UpdateNPCState(NPCStateEnum newState)
     {
         npcState = newState;
         questStatus.UpdateState(npcState);
+    }
+
+    private void QuestCompleted(string questCompletedName)
+    {
+        if(preRequisiteQuestToShowQuest == null)
+            return;
+        if(preRequisiteQuestToShowQuest.Name != questCompletedName)
+            return;
+        UpdateNPCState(NPCStateEnum.HasQuestToGive);
+    }
+
+    private void HideAvatarsAfterTaskCompleted(List<AvatarData> avatars)
+    {
+        if(avatars.Contains(avatarData))        
+            ActivateNPC(false);        
+    }
+
+    private void ShowAvatarsAfterTaskCompleted(List<AvatarData> avatars)
+    {
+        if (avatars.Contains(avatarData))        
+            ActivateNPC(true);        
+    }
+
+    private void ActivateNPC(bool value)
+    {
+        colliderInteraction.enabled = value;
+        body.enabled = value;
     }
 }

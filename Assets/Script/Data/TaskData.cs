@@ -7,4 +7,7 @@ public class TaskData : ScriptableObject
 {
     public string Name;
     public List<SubTaskData> SubTasks;
+    public List<AvatarData> AvatarsWillDisappearWhenTaskConcluded;
+    public List<AvatarData> AvatarsWillAppearWhenTaskConcluded;
+
 }

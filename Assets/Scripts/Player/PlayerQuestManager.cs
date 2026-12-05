@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Threading.Tasks;
+using System.Collections;
 
 public class PlayerQuestManager : MonoBehaviour
 {
@@ -10,49 +12,52 @@ public class PlayerQuestManager : MonoBehaviour
     {
         GameEvents.Quest.DeliveryQuest += ReceiveQuest;
         GameEvents.Quest.PlayerObtainItem += PlayerObtainedItem;
-        GameEvents.Quest.PlayerSpeakWithNPC += PlayerSpeakedWithNPC;
+        GameEvents.Quest.PlayerDeliveryItem += PlayerDeliveryItem;
+
     }
 
     private void OnDisable()
     {
         GameEvents.Quest.DeliveryQuest -= ReceiveQuest;
         GameEvents.Quest.PlayerObtainItem -= PlayerObtainedItem;
-        GameEvents.Quest.PlayerSpeakWithNPC -= PlayerSpeakedWithNPC;
+        GameEvents.Quest.PlayerDeliveryItem -= PlayerDeliveryItem;
     }
 
     private void ReceiveQuest(QuestData data)
     {
         GameQuest newQuest = new GameQuest();
-        newQuest.Initialize(data);
+        newQuest.Initialize(data, this);
         playerQuests.Add(newQuest);
     }
 
-    private void PlayerObtainedItem(ItemData data)
+    private void PlayerObtainedItem(ItemData itemData, AvatarData avatarData, int count)
     {
         foreach(var quest in playerQuests)
         {
             if (!quest.IsComplete)
             {
-                quest.CheckQuest(data);
+                quest.CheckQuest(itemData, avatarData);
             }
         }
     }
 
-    private void PlayerSpeakedWithNPC(AvatarData data)
+    private void PlayerDeliveryItem(ItemData itemData, AvatarData avatarData, int count)
     {
-        foreach(var quest in playerQuests)
+       foreach(var quest in playerQuests)
         {
             if (!quest.IsComplete)
             {
-                quest.CheckQuest(data);
+                quest.CheckQuest(itemData, avatarData);
             }
-        }
+        } 
     }
 }
+
 
 [System.Serializable]
 public class GameQuest
 {
+    private MonoBehaviour _runner;
     public string QuestName;
     public string Description;
 
@@ -60,8 +65,9 @@ public class GameQuest
     public int CurrentTaskIndex;
     public bool IsComplete;
 
-    public void Initialize(QuestData data)
+    public void Initialize(QuestData data, MonoBehaviour runner)
     {
+        _runner = runner;
         QuestName = data.Name;
         Description = data.Description;
         CurrentTaskIndex = 0;
@@ -72,12 +78,13 @@ public class GameQuest
             QuestTask.Add(task);
         }
         IsComplete = false;
+        InitializeFirstTask();
     }
 
-    public void CheckQuest(ScriptableObject objective)
+    public void CheckQuest(ScriptableObject objective, AvatarData avatarData)
     {
         var currentTask = QuestTask[CurrentTaskIndex];
-        var wasComplete = currentTask.CheckTask(objective);
+        var wasComplete = currentTask.CheckTask(objective, avatarData);
         if (wasComplete)
         {
             CurrentTaskIndex++;
@@ -90,8 +97,21 @@ public class GameQuest
 
         if(CurrentTaskIndex == QuestTask.Count)
         {
-            IsComplete = true;
+            _runner.StartCoroutine(QuestCompleted());
         }
+    }
+
+    public void InitializeFirstTask()
+    {
+        var task = QuestTask[CurrentTaskIndex];
+        task.FindAndUpdateAllSubTasksWorld();
+    }
+    public IEnumerator QuestCompleted()
+    {
+        yield return null; 
+        IsComplete = true;
+        GameEvents.Quest.QuestCompleted?.Invoke(QuestName);
+
     }
 }
 
@@ -100,6 +120,8 @@ public class Task
 {
     public string Name;
     public List<SubTask> SubTasks = new List<SubTask>();
+    public List<AvatarData> AvatarsWillDisappearWhenTaskConcluded = new List<AvatarData>();
+    public List<AvatarData> AvatarsWillAppearWhenTaskConcluded = new List<AvatarData>();
     public bool IsComplete;
 
     public void Initialize(TaskData data)
@@ -111,9 +133,20 @@ public class Task
             SubTasks.Add(subTask);
         }
         Name = data.Name;
+        AvatarsWillDisappearWhenTaskConcluded.Clear();
+        foreach(var avatar in data.AvatarsWillDisappearWhenTaskConcluded)
+        {
+            AvatarsWillDisappearWhenTaskConcluded.Add(avatar);
+        }
+
+        AvatarsWillAppearWhenTaskConcluded.Clear();
+        foreach(var avatar in data.AvatarsWillAppearWhenTaskConcluded)
+        {
+            AvatarsWillAppearWhenTaskConcluded.Add(avatar);
+        }
     }
 
-    public bool CheckTask(ScriptableObject objective)
+    public bool CheckTask(ScriptableObject objective, AvatarData npcObjective)
     {
         bool isAllCompleted = true;
 
@@ -121,23 +154,42 @@ public class Task
         {
             if (!subtask.IsComplete)
             {
-                var wasComplete = subtask.CheckObjective(objective);
+                var wasComplete = subtask.CheckObjective(objective, npcObjective);
                 if (!wasComplete)
                 {
                     isAllCompleted = false;
                 }
             }
         }
-        
+        UpdateAvatarsScenario();
         IsComplete = isAllCompleted;
         return IsComplete;
     }
 
+    private void UpdateAvatarsScenario()
+    {
+        if(AvatarsWillDisappearWhenTaskConcluded.Count > 0)
+            GameEvents.System.HideAvatarsAfterTaskCompleted?.Invoke(AvatarsWillDisappearWhenTaskConcluded);
+
+          if(AvatarsWillAppearWhenTaskConcluded.Count > 0)
+            GameEvents.System.ShowAvatarsAfterTaskCompleted?.Invoke(AvatarsWillAppearWhenTaskConcluded);      
+    }
     public void CheckQuestDeliveryItemToAvatar()
     {
         foreach(var subtask in SubTasks)
         {
             subtask.CheckAvatarUpdateDialog();
+        }
+    }
+
+    public void FindAndUpdateAllSubTasksWorld()
+    {
+        foreach(var subtask in SubTasks)
+        {
+            if(subtask.ObjectiveType == ObjectiveTypeEnum.Avatar)
+            {
+                subtask.UpdateAvatarSubTaskDialog((AvatarData) subtask.Objective);
+            }
         }
     }
 }
@@ -149,7 +201,8 @@ public class SubTask
     public ObjectiveTypeEnum ObjectiveType;
     public ScriptableObject Objective;
     public ItemData ReceiveItem;
-    public int count;
+    public ItemData DeliveryItem;
+    public int Count;
     public bool IsComplete;
 
     public void Initialize(SubTaskData data)
@@ -158,17 +211,34 @@ public class SubTask
         ObjectiveType = data.ObjectiveType;
         Objective = data.Objective;
         ReceiveItem = data.ReceiveItem;
-        count = data.count;
+        DeliveryItem = data.DeliveryItem;
+        Count = data.count;
     }
 
-    public bool CheckObjective(ScriptableObject objective)
+    public bool CheckObjective(ScriptableObject objective, AvatarData npcObjective)
     {
-        if(Objective == objective)
+        if(Objective is AvatarData)
         {
-            IsComplete = true;
+            var objectiveSubtask = objective as ItemData;
+            ItemData compareItem = new ItemData();
+            var npcTesting = Objective as AvatarData;
             if(ReceiveItem != null)
             {
-                GameEvents.Item.ReceiveItem?.Invoke(ReceiveItem);
+                compareItem = ReceiveItem;
+            }
+
+            if(DeliveryItem != null)
+            {
+                compareItem = DeliveryItem;
+            }
+            if(ObjectiveType == ObjectiveTypeEnum.Avatar && objectiveSubtask.Name == compareItem.Name)
+            {
+                IsComplete = true;
+            }
+
+            if(ObjectiveType == ObjectiveTypeEnum.DeliveryItem && objectiveSubtask.Name == compareItem.Name && npcTesting.AvatarName == npcObjective.AvatarName)
+            {
+                IsComplete = true;
             }
         }
         return IsComplete;
@@ -178,7 +248,23 @@ public class SubTask
     {
         if(ObjectiveType == ObjectiveTypeEnum.Avatar)
         {
-            GameEvents.Dialog.AvatarUpdateDialogStatusToFinishQuest?.Invoke((AvatarData) Objective);
+            GameEvents.Dialog.AvatarUpdateDialogStatusInNewTask?.Invoke((AvatarData) Objective);
+            return;
         }
+        if(ObjectiveType == ObjectiveTypeEnum.DeliveryItem)
+        {
+             GameEvents.Dialog.AvatarUpdateDialogStatusInNewTask?.Invoke((AvatarData) Objective);
+            return;
+        }
+    }
+
+    public void UpdateAvatarSubTaskDialog(AvatarData data)
+    {
+        GameEvents.Dialog.AvatarUpdateDialogStatusInNewTask?.Invoke(data);
+    }
+
+    public void UpdateAvatarSubTaskDialog(ItemData data)
+    {
+        
     }
 }

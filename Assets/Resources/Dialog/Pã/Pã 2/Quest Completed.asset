@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ac85acac33652e4eb45f325dd2f3cec, type: 3}
+  m_Name: Quest Completed
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  SequenceDialog:
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: "Obrigado por trazer o mais r\xE1pido poss\xEDvel o sorvete antes de
+      derreter"
+    Avatar: {fileID: 11400000, guid: 51e8d412bb5770340a8aed8b81b82010, type: 2}
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: A seu dispor.
+    Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
+  NPCDeliveryAnItem: {fileID: 0}
+  CountDeliveryItem: 0
+  NPCReceiveAnItem: {fileID: 11400000, guid: a9a9b710cdf5e8c4a87f97a11fc3630c, type: 2}
+  CountReceiveItem: 1

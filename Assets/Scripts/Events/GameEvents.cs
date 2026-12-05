@@ -12,23 +12,29 @@ public static class GameEvents
     public static class System
     {
         public static Action<bool, PauseTypeEnum> PauseGame;
+        public static Action<List<AvatarData>> HideAvatarsAfterTaskCompleted;
+        public static Action<List<AvatarData>> ShowAvatarsAfterTaskCompleted;
+
     }
 
     public static class Quest
     {
         public static Action<QuestData> DeliveryQuest;
-        public static Action<ItemData> PlayerObtainItem;
+        public static Action<ItemData, AvatarData, int> PlayerObtainItem;
+        public static Action<ItemData, AvatarData, int> PlayerDeliveryItem;
         public static Action<AvatarData> PlayerSpeakWithNPC;
+        public static Action<string> QuestCompleted;
     }
 
     public static class Item
     {
-        public static Action<ItemData> DeliveryItem;
-        public static Action<ItemData> ReceiveItem;
+        public static Action<ItemData, int> DeliveryItem;
+        public static Action<ItemData, int> ReceiveItem;
     }
 
     public static class Dialog
     {
+        public static Action<AvatarData> AvatarUpdateDialogStatusInNewTask;
         public static Action<AvatarData> AvatarUpdateDialogStatusToFinishQuest;
         public static Action<bool> StatusDialog;
         public static Action AdvancedDialogAction;

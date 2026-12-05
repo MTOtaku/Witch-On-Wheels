@@ -7,6 +7,8 @@ public class SubTaskData : ScriptableObject
     public ObjectiveTypeEnum ObjectiveType;
     public ScriptableObject Objective;
     public ItemData ReceiveItem;
+    public ItemData DeliveryItem;
+
     public int count;
 
     public T GetObjective<T>() where T : ScriptableObject
