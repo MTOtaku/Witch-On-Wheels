@@ -12,21 +12,15 @@ public class MainMenuUI : MonoBehaviour
     [Header("Gerenciador das telas")]
     [Tooltip("Linkar os Objetos de quais estes menus pertencem")]
 
-    [Header("Paineis")]
-    [SerializeField] private GameObject[] menuPanels;
-    [SerializeField] private GameObject titleScreenPanel;
-    [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject creditsPanel;
 
-    [SerializeField] private GenericButton2D startButton;
-    [SerializeField] private GenericButton2D optionsButton;
-    [SerializeField] private GenericButton2D creditsButton;
-    [SerializeField] private GenericButton2D quitButton;
-    [SerializeField] private EventReference backgroundMenuMusic;
+    [SerializeField] private GenericButton startButton;
+    [SerializeField] private GenericButton optionsButton;
+    [SerializeField] private GenericButton creditsButton;
+    [SerializeField] private GenericButton quitButton;
     //[SerializeField] private GenericButton2D languageButton;
 
     //[SerializeField] private List<string> keyReferences;
-    [SerializeField] private List<GenericButton2D> backsButtons;
+    [SerializeField] private List<GenericButton> backsButtons;
     //[SerializeField] private int currentLanguageIndex;
     [SerializeField] private TextMeshProUGUI gameVersionText;
 
@@ -39,15 +33,14 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
-        BackgroundSoundManager.Instance.InicializarMusica(backgroundMenuMusic);
-        startButton.SetupButton(LoadGameLevel);
-        creditsButton.SetupButton(OpenCreditsPanel);
-        optionsButton.SetupButton(OpenSettingsPanel);
-        quitButton.SetupButton(QuitGame);
+        startButton.Initialize(LoadGameLevel);
+        creditsButton.Initialize(OpenCreditsPanel);
+        optionsButton.Initialize(OpenSettingsPanel);
+        quitButton.Initialize(QuitGame);
 
         foreach (var backButton in backsButtons)
         {
-            backButton.SetupButton(BackToTitleScreen);
+            backButton.Initialize(BackToTitleScreen);
         }
 
         //gameVersionText.text = $"Game Version: {Application.version}";
@@ -84,12 +77,12 @@ public class MainMenuUI : MonoBehaviour
 
     public void OpenSettingsPanel()
     {
-        OpenPanel(settingsPanel);
+        GameEvents.UI.SetBookVisibility?.Invoke(TypeBook.MenuBook, new List<GameQuest>());
     }
 
     public void OpenCreditsPanel()
     {
-        OpenPanel(creditsPanel);
+        GameEvents.UI.SetBookVisibility?.Invoke(TypeBook.CreditsBook, new List<GameQuest>());
     }
     public void QuitGame()
     {

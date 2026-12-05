@@ -32,6 +32,7 @@ public class WitchBookUI : MonoBehaviour
         inventoryButton.Initialize(OpenInventoryBookMainScreen);
         optionButton.Initialize(OpenMainScreen);
         creditsButton.Initialize(OpenMainScreen);
+        menuExitButton.Initialize(CloseWitchBook);
     }
 
     void OnEnable()
@@ -46,6 +47,7 @@ public class WitchBookUI : MonoBehaviour
 
     public void SetBookVisibility(TypeBook type, List<GameQuest> playerQuests)
     {
+        Debug.Log("Aqui abriu");
         quests = playerQuests;
         CloseQuestUI();
         body.gameObject.SetActive(!body.gameObject.activeSelf);
@@ -62,7 +64,7 @@ public class WitchBookUI : MonoBehaviour
                 questButton.SetActive(true);
                 inventoryButton.SetActive(true);
                 optionButton.SetActive(true);
-                gameExitButton.SetActive(true);
+                menuExitButton.SetActive(true);
                 questButton.ClickSelectedButton(0);
             break;
            case TypeBook.MenuBook:
@@ -111,6 +113,12 @@ public class WitchBookUI : MonoBehaviour
             DesactiveAllSideScreens();          
             mainScreensOption[index].SetActive(true);
         }
+    }
+
+    private void CloseWitchBook(int index, GenericButton button)
+    {
+        Debug.Log("Aqui foi chamado");
+        body.gameObject.SetActive(false);
     }
 
     private void OpenQuestBookMainScreen(int index, GenericButton button)
