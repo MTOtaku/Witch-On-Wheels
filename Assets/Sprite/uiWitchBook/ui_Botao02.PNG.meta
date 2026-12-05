@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 76a5e7ce5384ade48bd1b9b3d85d6f53
+guid: fcd7a5c93d9a1a34399c4d92a49c6daf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8729581707304434329
-    second: ui_marcador 127x125px_0
+      213: 969421609523553904
+    second: "bot\xE3o G c_ contorno (Rosa)_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -24,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -75,9 +75,9 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 2
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ui_marcador 127x125px_0
+      name: "bot\xE3o G c_ contorno (Rosa)_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 127
-        height: 125
+        width: 103
+        height: 116
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 99af0adbf44b52970800000000000000
-      internalID: 8729581707304434329
+      spriteID: 0762d3151d3147d00800000000000000
+      internalID: 969421609523553904
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ui_marcador 127x125px_0: 8729581707304434329
+      "bot\xE3o G c_ contorno (Rosa)_0": 969421609523553904
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

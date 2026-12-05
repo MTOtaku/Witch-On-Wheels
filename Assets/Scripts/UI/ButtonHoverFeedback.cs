@@ -7,7 +7,7 @@ Feedback Visual para Hover/Seleção: muda os sprites e escala o botão.
 Versão Canvas (UI). Não interfere com outros códigos.
 Para adicionar mais efeitos (cor, som, rotação...), colocar dentro de ApplyInstant() e Update()
 */
-public class ButtonHoverFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+public class ButtonHoverFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler, IPointerClickHandler
 {
     [Header("Mudar Sprite")]
     [Tooltip("A Image que mostra o ícone")]
@@ -84,5 +84,14 @@ public class ButtonHoverFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         RefreshSprite();
         if (scaleTarget != null)
             scaleTarget.localScale = IsHighlighted ? baseScale * hoverScaleMultiplier : baseScale;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (EventSystem.current != null &&
+            EventSystem.current.currentSelectedGameObject == gameObject)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
     }
 }

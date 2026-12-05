@@ -17,7 +17,8 @@ public class WitchBookUI : MonoBehaviour
     [SerializeField] private List<GameObject> sideScreens;
 
     [SerializeField] private QuestBookUI questBookUI;
-    [SerializeField] private  InventoryUI inventoryUI;
+    [SerializeField] private InventoryUI inventoryUI;
+    [SerializeField] private OptionsUI optionsUI;
 
 
     private EventInstance bookSoundInstance;
@@ -70,12 +71,14 @@ public class WitchBookUI : MonoBehaviour
            case TypeBook.MenuBook:
                 optionButton.SetActive(true);
                 menuExitButton.SetActive(true);
-           break;
+                optionButton.ClickSelectedButton(2);
+                break;
 
            case TypeBook.CreditsBook:
                 creditsButton.SetActive(true);
                 menuExitButton.SetActive(true);
-           break; 
+                creditsButton.ClickSelectedButton(3);
+                break; 
         }
     }
     private void DesactiveAllButtons()
@@ -117,8 +120,8 @@ public class WitchBookUI : MonoBehaviour
 
     private void CloseWitchBook(int index, GenericButton button)
     {
-        Debug.Log("Aqui foi chamado");
-        body.gameObject.SetActive(false);
+        SetBookVisibility(TypeBook.GameBook, new List<GameQuest>());
+        GameEvents.System.PauseGame?.Invoke(false, PauseTypeEnum.QuestBook);
     }
 
     private void OpenQuestBookMainScreen(int index, GenericButton button)

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d633b54b4283065448c272c53b78ca68
+guid: 4c1f625e16578e64bb3143d78bfe4dbf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8048938858730162624
-    second: ui_voltar_0
+      213: 3222116145615104578
+    second: caderno vazio_v3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ui_voltar_0
+      name: caderno vazio_v3_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 603
-        height: 409
+        width: 1187
+        height: 854
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 046fc8ac0cc6c4090800000000000000
-      internalID: -8048938858730162624
+      spriteID: 24a607c109147bc20800000000000000
+      internalID: 3222116145615104578
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ui_voltar_0: -8048938858730162624
+      caderno vazio_v3_0: 3222116145615104578
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

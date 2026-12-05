@@ -861,8 +861,7 @@ public class PlayerController : MonoBehaviour {
         }
 
         if (bookAction?.action != null && bookAction.action.WasPressedThisFrame()) {
-            _isBookOpen = !_isBookOpen;
-            PausePlayer(_isBookOpen, PauseTypeEnum.QuestBook);
+            PausePlayer(!_isBookOpen, PauseTypeEnum.QuestBook);
             GameEvents.UI.SetBookVisibility?.Invoke(TypeBook.GameBook, playerQuestManager.PlayerQuest);
         }
     }
@@ -2166,6 +2165,7 @@ public class PlayerController : MonoBehaviour {
         }
         else
         {
+            _isBookOpen = isPaused;
             Time.timeScale = isPaused ? 0 : 1;
             if(isPaused)
                 interactAction.action.Disable();

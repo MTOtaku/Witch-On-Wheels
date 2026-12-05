@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f06e8992d32ac844fb383652dcb0902d
+guid: e84e7351551286b4daf81b730ff12c09
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6404496131689451812
-    second: icon_logoSecretDuck_0
+      213: 551584383419165083
+    second: "bot\xE3o G c_ contorno (Amarelo)_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -24,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -75,9 +75,9 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 2
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: icon_logoSecretDuck_0
+      name: "bot\xE3o G c_ contorno (Amarelo)_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 552
-        height: 612
+        width: 103
+        height: 116
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42196be9c4751e850800000000000000
-      internalID: 6404496131689451812
+      spriteID: b992a55031f97a700800000000000000
+      internalID: 551584383419165083
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      icon_logoSecretDuck_0: 6404496131689451812
+      "bot\xE3o G c_ contorno (Amarelo)_0": 551584383419165083
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
