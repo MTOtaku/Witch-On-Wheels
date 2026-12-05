@@ -17,7 +17,6 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GenericButton optionsButton;
     [SerializeField] private GenericButton creditsButton;
     [SerializeField] private GenericButton quitButton;
-    //[SerializeField] private GenericButton2D languageButton;
 
     //[SerializeField] private List<string> keyReferences;
     [SerializeField] private List<GenericButton> backsButtons;
@@ -43,7 +42,7 @@ public class MainMenuUI : MonoBehaviour
             backButton.Initialize(BackToTitleScreen);
         }
 
-        //gameVersionText.text = $"Game Version: {Application.version}";
+        gameVersionText.text = $"Game Version: {Application.version}";
     }
 
 
@@ -64,11 +63,6 @@ public class MainMenuUI : MonoBehaviour
         }
         currentPanel = null;
     }
-
-    /*public void OpenLevelSelectPanel()
-    {
-        GameEvents.UI.OnFadeAnimation?.Invoke(false, LoadGameLevel);
-    }*/
 
     private void LoadGameLevel()
     {
