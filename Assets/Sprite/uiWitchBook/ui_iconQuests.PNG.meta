@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 87045ba856f796247bc3e53612111d0d
+guid: 822e2a41ec3abde46a02aa5ba6ce1634
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8475423396125494410
-    second: ui_inventario_0
+      213: 4626509847358639643
+    second: missoes-v2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -24,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -75,9 +75,9 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 2
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ui_inventario_0
+      name: missoes-v2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 619
-        height: 613
+        width: 482
+        height: 480
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 673b7e0735f316a80800000000000000
-      internalID: -8475423396125494410
+      spriteID: b1e88a1a13aa43040800000000000000
+      internalID: 4626509847358639643
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ui_inventario_0: -8475423396125494410
+      missoes-v2_0: 4626509847358639643
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5f67af83171b86847996e0a5e17fd824
+guid: 6b272a2a5e55b4147954abfebdbd8f5f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6948850773089593739
-    second: ui_caderno_0
+      213: -1940362562059950983
+    second: IMG_0567_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,9 +75,9 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 2
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ui_caderno_0
+      name: IMG_0567_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1121
-        height: 791
+        width: 769
+        height: 692
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b89243726f64f6060800000000000000
-      internalID: 6948850773089593739
+      spriteID: 97423f0c7827215e0800000000000000
+      internalID: -1940362562059950983
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ui_caderno_0: 6948850773089593739
+      IMG_0567_0: -1940362562059950983
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

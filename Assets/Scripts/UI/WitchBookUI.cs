@@ -17,7 +17,8 @@ public class WitchBookUI : MonoBehaviour
     [SerializeField] private List<GameObject> sideScreens;
 
     [SerializeField] private QuestBookUI questBookUI;
-    [SerializeField] private  InventoryUI inventoryUI;
+    [SerializeField] private InventoryUI inventoryUI;
+    [SerializeField] private OptionsUI optionsUI;
 
 
     private EventInstance bookSoundInstance;
@@ -32,6 +33,7 @@ public class WitchBookUI : MonoBehaviour
         inventoryButton.Initialize(OpenInventoryBookMainScreen);
         optionButton.Initialize(OpenMainScreen);
         creditsButton.Initialize(OpenMainScreen);
+        menuExitButton.Initialize(CloseWitchBook);
     }
 
     void OnEnable()
@@ -46,6 +48,7 @@ public class WitchBookUI : MonoBehaviour
 
     public void SetBookVisibility(TypeBook type, List<GameQuest> playerQuests)
     {
+        Debug.Log("Aqui abriu");
         quests = playerQuests;
         CloseQuestUI();
         body.gameObject.SetActive(!body.gameObject.activeSelf);
@@ -62,18 +65,20 @@ public class WitchBookUI : MonoBehaviour
                 questButton.SetActive(true);
                 inventoryButton.SetActive(true);
                 optionButton.SetActive(true);
-                gameExitButton.SetActive(true);
+                menuExitButton.SetActive(true);
                 questButton.ClickSelectedButton(0);
             break;
            case TypeBook.MenuBook:
                 optionButton.SetActive(true);
                 menuExitButton.SetActive(true);
-           break;
+                optionButton.ClickSelectedButton(2);
+                break;
 
            case TypeBook.CreditsBook:
                 creditsButton.SetActive(true);
                 menuExitButton.SetActive(true);
-           break; 
+                creditsButton.ClickSelectedButton(3);
+                break; 
         }
     }
     private void DesactiveAllButtons()
@@ -111,6 +116,12 @@ public class WitchBookUI : MonoBehaviour
             DesactiveAllSideScreens();          
             mainScreensOption[index].SetActive(true);
         }
+    }
+
+    private void CloseWitchBook(int index, GenericButton button)
+    {
+        SetBookVisibility(TypeBook.GameBook, new List<GameQuest>());
+        GameEvents.System.PauseGame?.Invoke(false, PauseTypeEnum.QuestBook);
     }
 
     private void OpenQuestBookMainScreen(int index, GenericButton button)
