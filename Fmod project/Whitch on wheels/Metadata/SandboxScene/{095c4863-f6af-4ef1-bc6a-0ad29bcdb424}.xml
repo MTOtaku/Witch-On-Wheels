@@ -39,6 +39,7 @@
 			<destination>{c57d89be-4928-4281-827d-23ee279c1b9a}</destination>
 			<destination>{11854110-d742-4875-92c1-3f6ce222e2ff}</destination>
 			<destination>{4dde0227-b93c-484d-97a3-e405ffb84160}</destination>
+			<destination>{cae8b3e7-a8a7-4fc6-a41e-e25403122ec3}</destination>
 		</relationship>
 	</object>
 	<object class="MarkerTrack" id="{863c49c0-b292-419a-927d-d976ce76eede}" />
@@ -305,9 +306,20 @@
 			<destination>{f4f6096f-687e-4c05-86ec-ce83cb2e4847}</destination>
 		</relationship>
 	</object>
+	<object class="SandboxEmitter" id="{cae8b3e7-a8a7-4fc6-a41e-e25403122ec3}">
+		<property name="positionX">
+			<value>-11.4000006</value>
+		</property>
+		<property name="positionZ">
+			<value>6.7249999</value>
+		</property>
+		<relationship name="event">
+			<destination>{6a01cfc1-b0b7-4027-a9e1-472e76a8a27c}</destination>
+		</relationship>
+	</object>
 	<object class="SandboxParameter" id="{f9bf3c0b-8504-4588-a171-6a27701f78c4}">
 		<property name="parameterValue">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="parameter">
 			<destination>{61b89d5c-2a7e-4b3a-aceb-1da4e3bb08d5}</destination>
