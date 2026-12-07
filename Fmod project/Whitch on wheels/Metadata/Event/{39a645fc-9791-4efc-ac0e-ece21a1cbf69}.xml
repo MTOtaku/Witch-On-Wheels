@@ -11,7 +11,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{01dfc111-f56a-42b5-8e4d-3088a17c94f5}</destination>
+			<destination>{666de792-479a-478c-928a-60a02a0840b4}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{6baa5311-8706-43e8-a134-8aa2fb0aaa06}</destination>
@@ -95,6 +95,9 @@
 		<property name="length">
 			<value>2.2279791666666662</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{ab8f0135-6631-4dd8-ab65-a55b207cbe7d}</destination>
+		</relationship>
 		<relationship name="fadeOutCurve">
 			<destination>{cfaa9b0b-ca47-4457-8d33-6843fe93b301}</destination>
 		</relationship>
@@ -126,6 +129,20 @@
 	</object>
 	<object class="MixerBusPanner" id="{18785617-a5fa-4852-91b8-edea92e08079}" />
 	<object class="MixerBusFader" id="{69a93ed2-6bae-4637-b628-e675e35d47f9}" />
+	<object class="ADSRModulator" id="{ab8f0135-6631-4dd8-ab65-a55b207cbe7d}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="attackTime">
+			<value>0</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
+	</object>
 	<object class="FadeCurve" id="{cfaa9b0b-ca47-4457-8d33-6843fe93b301}">
 		<relationship name="startPoint">
 			<destination>{2a91cef5-0831-49da-b180-1d160b15b050}</destination>
