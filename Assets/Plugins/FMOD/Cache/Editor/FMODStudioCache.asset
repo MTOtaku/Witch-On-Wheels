@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-9109958935355990050
+--- !u!114 &-8556275375433619285
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10,24 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_hover
+  m_Name: event:/sfx/movement/sfx_land
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_hover
+  Path: event:/sfx/movement/sfx_land
   Guid:
-    Data1: 230512338
-    Data2: 1091912699
-    Data3: -1829060697
-    Data4: -429086071
+    Data1: -1489496179
+    Data2: 1228808394
+    Data3: -1375635328
+    Data4: 354134271
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 455
---- !u!114 &-8857715417188955569
+  Length: 1156
+--- !u!114 &-8542465569469508760
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -37,151 +37,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_dialogue
+  m_Name: event:/sfx/ui/sfx_back
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_dialogue
-  Guid:
-    Data1: 441190095
-    Data2: 1299500132
-    Data3: 714171031
-    Data4: 1017959933
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 583
---- !u!114 &-8280906297546038730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_climb
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_climb
-  Guid:
-    Data1: 967198204
-    Data2: 1325176721
-    Data3: -487846228
-    Data4: 1774132250
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3007
---- !u!114 &-8231827582203773755
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_fall
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_fall
-  Guid:
-    Data1: 1321599879
-    Data2: 1218395796
-    Data3: -203089238
-    Data4: -577911442
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 6147
---- !u!114 &-7740794807460859565
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_words
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_words
-  Guid:
-    Data1: 1044067488
-    Data2: 1230138814
-    Data3: -269340747
-    Data4: -268980584
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 4000
---- !u!114 &-7369470298157766495
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_confirm
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_confirm
-  Guid:
-    Data1: -1446393923
-    Data2: 1262787851
-    Data3: 481980601
-    Data4: 418386599
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 793
---- !u!114 &-6906473684164409056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_back
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_back
+  Path: event:/sfx/ui/sfx_back
   Guid:
     Data1: -1597097664
     Data2: 1333687977
     Data3: 208595897
     Data4: 650379719
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -189,7 +54,361 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 952
---- !u!114 &-6590510738576846795
+--- !u!114 &-7729852124642899512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_fall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_fall
+  Guid:
+    Data1: 1321599879
+    Data2: 1218395796
+    Data3: -203089238
+    Data4: -577911442
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 6147
+--- !u!114 &-7648102097152784585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/ui/sfx_hover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/ui/sfx_hover
+  Guid:
+    Data1: 230512338
+    Data2: 1091912699
+    Data3: -1829060697
+    Data4: -429086071
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 455
+--- !u!114 &-7354865619130412928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/idle_fio_loop/terreno
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: terreno
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3553265578
+    data2: 2040584647
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - floor
+  - celling
+  - rail
+  Exists: 1
+--- !u!114 &-7343277163029978589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_wall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_wall
+  Guid:
+    Data1: 235082093
+    Data2: 1299847547
+    Data3: 1557594772
+    Data4: 1423162611
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 964
+--- !u!114 &-6982401103266526456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_idle
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_idle
+  Guid:
+    Data1: -1012283044
+    Data2: 1309149075
+    Data3: -1982537805
+    Data4: 2114220923
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 4569392885615011369}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 6750
+--- !u!114 &-5202858465263948611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/idle_chao_loop/terreno
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: terreno
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3553265578
+    data2: 2040584647
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - floor
+  - celling
+  - rail
+  Exists: 1
+--- !u!114 &-5177847647735241901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_patins
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_patins
+  Guid:
+    Data1: -2098027939
+    Data2: 1291474408
+    Data3: -1749600596
+    Data4: -1739728775
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 5825147023113918433}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 11937
+--- !u!114 &-4319795001071163823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/ui/sfx_confirm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/ui/sfx_confirm
+  Guid:
+    Data1: -1446393923
+    Data2: 1262787851
+    Data3: 481980601
+    Data4: 418386599
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 793
+--- !u!114 &-4200061117699365621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_jump
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_jump
+  Guid:
+    Data1: -330800923
+    Data2: 1259401127
+    Data3: 1870582454
+    Data4: -1897079005
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 964
+--- !u!114 &-4190506565733404389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/idle_chao_loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/idle_chao_loop
+  Guid:
+    Data1: -189106506
+    Data2: 1113332383
+    Data3: 1698232215
+    Data4: -586843242
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -5202858465263948611}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 7448
+--- !u!114 &-3763051051780273803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/itens/sfx_icecream
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/itens/sfx_icecream
+  Guid:
+    Data1: -920976144
+    Data2: 1183344873
+    Data3: -2020316766
+    Data4: 720928500
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 807
+--- !u!114 &-3491432069803982241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: snapshot:/pause
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: snapshot:/pause
+  Guid:
+    Data1: 52439169
+    Data2: 1107616205
+    Data3: -1534593905
+    Data4: -52824369
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 0
+  MaxDistance: 0
+  Length: 0
+--- !u!114 &-3466900634251159246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_climb
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_climb
+  Guid:
+    Data1: 967198204
+    Data2: 1325176721
+    Data3: -487846228
+    Data4: 1774132250
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2227
+--- !u!114 &-2077364946847406783
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -208,16 +427,16 @@ MonoBehaviour:
     Data3: 121239717
     Data4: -2006844821
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
   Parameters:
-  - {fileID: -2743358225600610136}
+  - {fileID: 2447312667243906663}
   MinDistance: 1
   MaxDistance: 20
-  Length: 166062
---- !u!114 &-6447814685721886601
+  Length: 176496
+--- !u!114 &-1741749176468451310
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -227,16 +446,61 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_flower
+  m_Name: event:/sfx/ui/sfx_dialogue
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_flower
+  Path: event:/sfx/ui/sfx_dialogue
+  Guid:
+    Data1: 441190095
+    Data2: 1299500132
+    Data3: 714171031
+    Data4: 1017959933
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 583
+--- !u!114 &-989818137038834102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: Fmod project/Whitch on wheels/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639322537839959317
+  FileSizes: []
+  Exists: 1
+--- !u!114 &-977851029309839954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/itens/sfx_flower
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/itens/sfx_flower
   Guid:
     Data1: 1976699925
     Data2: 1175293733
     Data3: -1162472784
     Data4: -1060251765
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -244,7 +508,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 712
---- !u!114 &-6303701825997640287
+--- !u!114 &-133082540482643628
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -254,260 +518,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_bookopen
+  m_Name: event:/sfx/ui/sfx_bookclose
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_bookopen
-  Guid:
-    Data1: -1617012703
-    Data2: 1319209883
-    Data3: 1567517867
-    Data4: 868538925
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 935
---- !u!114 &-5632479844873557507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_jump
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_jump
-  Guid:
-    Data1: -330800923
-    Data2: 1259401127
-    Data3: 1870582454
-    Data4: -1897079005
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 964
---- !u!114 &-5553154281420519883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_ledge
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_ledge
-  Guid:
-    Data1: -1582342670
-    Data2: 1143227358
-    Data3: -2083882330
-    Data4: 1940839100
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 680
---- !u!114 &-4942441745088031805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/sfx_patins/terreno
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: terreno
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 3553265578
-    data2: 2040584647
-  Type: 2
-  IsGlobal: 1
-  Labels:
-  - floor
-  - celling
-  - rail
-  Exists: 1
---- !u!114 &-4642126141138352520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_wall
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_wall
-  Guid:
-    Data1: 235082093
-    Data2: 1299847547
-    Data3: 1557594772
-    Data4: 1423162611
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 964
---- !u!114 &-2743358225600610136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/mx_gameplay/gameplay
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: gameplay
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 2
-  ID:
-    data1: 3528440640
-    data2: 3006579529
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - cidade
-  - gameplay
-  - menu
-  Exists: 1
---- !u!114 &-2493637901923879647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_patins
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_patins
-  Guid:
-    Data1: -2098027939
-    Data2: 1291474408
-    Data3: -1749600596
-    Data4: -1739728775
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: -4942441745088031805}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 11937
---- !u!114 &-1090055720996672961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_glasses
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_glasses
-  Guid:
-    Data1: -1953088365
-    Data2: 1075713390
-    Data3: -312376173
-    Data4: 1541789265
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 782
---- !u!114 &-783480966946069237
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_give
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_give
-  Guid:
-    Data1: 1013890262
-    Data2: 1153854240
-    Data3: -85939049
-    Data4: -1253548653
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 2492
---- !u!114 &-378295449041288661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_bookclose
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_bookclose
+  Path: event:/sfx/ui/sfx_bookclose
   Guid:
     Data1: 1396328838
     Data2: 1313233029
     Data3: -10785372
     Data4: 1410372112
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -528,82 +548,100 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
-  - {fileID: 7077196565302252884}
-  - {fileID: 7273118620046617865}
+  - {fileID: 1535224799580109044}
+  - {fileID: -989818137038834102}
   EditorEvents:
-  - {fileID: -6447814685721886601}
-  - {fileID: -6303701825997640287}
-  - {fileID: 3294842315660275671}
-  - {fileID: -6590510738576846795}
-  - {fileID: -6906473684164409056}
-  - {fileID: 2466244410487787657}
-  - {fileID: -2493637901923879647}
-  - {fileID: -4642126141138352520}
-  - {fileID: 9028004824819641434}
-  - {fileID: -378295449041288661}
-  - {fileID: -8231827582203773755}
-  - {fileID: 241971784670047850}
-  - {fileID: -1090055720996672961}
-  - {fileID: -7740794807460859565}
-  - {fileID: -7369470298157766495}
-  - {fileID: -8857715417188955569}
-  - {fileID: -9109958935355990050}
-  - {fileID: -783480966946069237}
-  - {fileID: -5632479844873557507}
-  - {fileID: -5553154281420519883}
-  - {fileID: -8280906297546038730}
+  - {fileID: 6140841316347192198}
+  - {fileID: -977851029309839954}
+  - {fileID: 6776106392333851201}
+  - {fileID: 2424486106269381146}
+  - {fileID: 2062969813776293762}
+  - {fileID: -2077364946847406783}
+  - {fileID: -8542465569469508760}
+  - {fileID: 5665767114427983905}
+  - {fileID: -6982401103266526456}
+  - {fileID: -5177847647735241901}
+  - {fileID: -7343277163029978589}
+  - {fileID: 224763986988665769}
+  - {fileID: -3491432069803982241}
+  - {fileID: -133082540482643628}
+  - {fileID: -7729852124642899512}
+  - {fileID: -8556275375433619285}
+  - {fileID: 6444055091850033098}
+  - {fileID: 3707619023032174447}
+  - {fileID: -4190506565733404389}
+  - {fileID: -4319795001071163823}
+  - {fileID: -1741749176468451310}
+  - {fileID: -7648102097152784585}
+  - {fileID: 2134446722597428132}
+  - {fileID: -4200061117699365621}
+  - {fileID: -3763051051780273803}
+  - {fileID: 4877180464070372475}
+  - {fileID: -3466900634251159246}
   EditorParameters:
-  - {fileID: 2808279384422775814}
+  - {fileID: 310831258214142892}
   MasterBanks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   StringsBanks:
-  - {fileID: 7077196565302252884}
-  cacheVersion: 131849
-  cacheTime: 639318100997439149
+  - {fileID: 1535224799580109044}
+  cacheVersion: 131861
+  cacheTime: 639322537839974156
   SerializableEventsDict:
-  - key: event:/sfx/sfx_flower
+  - key: event:/sfx/movement/idle_fio_loop
     index: 0
-  - key: event:/sfx/sfx_bookopen
+  - key: event:/sfx/itens/sfx_flower
     index: 1
-  - key: event:/sfx/sfx_ring
+  - key: event:/sfx/ui/sfx_bookopen
     index: 2
-  - key: event:/mx/mx_gameplay
+  - key: event:/sfx/movement/idle_telha_loop
     index: 3
-  - key: event:/sfx/sfx_back
+  - key: event:/sfx/itens/sfx_ring
     index: 4
-  - key: event:/sfx/sfx_boost
+  - key: event:/mx/mx_gameplay
     index: 5
-  - key: event:/sfx/sfx_patins
+  - key: event:/sfx/ui/sfx_back
     index: 6
-  - key: event:/sfx/sfx_wall
+  - key: event:/sfx/movement/sfx_boost
     index: 7
-  - key: snapshot:/pause
+  - key: event:/sfx/movement/sfx_idle
     index: 8
-  - key: event:/sfx/sfx_bookclose
+  - key: event:/sfx/movement/sfx_patins
     index: 9
-  - key: event:/sfx/sfx_fall
+  - key: event:/sfx/movement/sfx_wall
     index: 10
-  - key: event:/sfx/sfx_land
+  - key: event:/sfx/ui/sfx_star
     index: 11
-  - key: event:/sfx/sfx_glasses
+  - key: snapshot:/pause
     index: 12
-  - key: event:/sfx/sfx_words
+  - key: event:/sfx/ui/sfx_bookclose
     index: 13
-  - key: event:/sfx/sfx_confirm
+  - key: event:/sfx/movement/sfx_fall
     index: 14
-  - key: event:/sfx/sfx_dialogue
+  - key: event:/sfx/movement/sfx_land
     index: 15
-  - key: event:/sfx/sfx_hover
+  - key: event:/sfx/itens/sfx_glasses
     index: 16
-  - key: event:/sfx/sfx_give
+  - key: event:/sfx/ui/sfx_words
     index: 17
-  - key: event:/sfx/sfx_jump
+  - key: event:/sfx/movement/idle_chao_loop
     index: 18
-  - key: event:/sfx/sfx_ledge
+  - key: event:/sfx/ui/sfx_confirm
     index: 19
-  - key: event:/sfx/sfx_climb
+  - key: event:/sfx/ui/sfx_dialogue
     index: 20
---- !u!114 &241971784670047850
+  - key: event:/sfx/ui/sfx_hover
+    index: 21
+  - key: event:/sfx/itens/sfx_give
+    index: 22
+  - key: event:/sfx/movement/sfx_jump
+    index: 23
+  - key: event:/sfx/itens/sfx_icecream
+    index: 24
+  - key: event:/sfx/movement/sfx_ledge
+    index: 25
+  - key: event:/sfx/movement/sfx_climb
+    index: 26
+--- !u!114 &224763986988665769
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -613,51 +651,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_land
+  m_Name: event:/sfx/ui/sfx_star
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_land
+  Path: event:/sfx/ui/sfx_star
   Guid:
-    Data1: -1489496179
-    Data2: 1228808394
-    Data3: -1375635328
-    Data4: 354134271
+    Data1: -185202321
+    Data2: 1275422846
+    Data3: -2083591034
+    Data4: 1195912907
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1156
---- !u!114 &2466244410487787657
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_boost
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_boost
-  Guid:
-    Data1: 215650887
-    Data2: 1109349895
-    Data3: 609772701
-    Data4: 563296378
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3625
---- !u!114 &2808279384422775814
+  Length: 1170
+--- !u!114 &310831258214142892
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -684,34 +695,7 @@ MonoBehaviour:
   - celling
   - rail
   Exists: 1
---- !u!114 &3294842315660275671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/sfx/sfx_ring
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/sfx/sfx_ring
-  Guid:
-    Data1: 960058916
-    Data2: 1329440675
-    Data3: -719693398
-    Data4: 2070736384
-  Banks:
-  - {fileID: 7273118620046617865}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1866
---- !u!114 &7077196565302252884
+--- !u!114 &1535224799580109044
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -726,30 +710,12 @@ MonoBehaviour:
   Path: Fmod project/Whitch on wheels/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639318100997439149
+  lastModified: 639322537839974156
   FileSizes:
   - Name: 
-    Value: 1994
+    Value: 2342
   Exists: 1
---- !u!114 &7273118620046617865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: Fmod project/Whitch on wheels/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639318100997428994
-  FileSizes: []
-  Exists: 1
---- !u!114 &9028004824819641434
+--- !u!114 &2062969813776293762
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -759,20 +725,346 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/pause
+  m_Name: event:/sfx/itens/sfx_ring
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: snapshot:/pause
+  Path: event:/sfx/itens/sfx_ring
   Guid:
-    Data1: 52439169
-    Data2: 1107616205
-    Data3: -1534593905
-    Data4: -52824369
+    Data1: 960058916
+    Data2: 1329440675
+    Data3: -719693398
+    Data4: 2070736384
   Banks:
-  - {fileID: 7273118620046617865}
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1866
+--- !u!114 &2134446722597428132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/itens/sfx_give
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/itens/sfx_give
+  Guid:
+    Data1: 1013890262
+    Data2: 1153854240
+    Data3: -85939049
+    Data4: -1253548653
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2492
+--- !u!114 &2424486106269381146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/idle_telha_loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/idle_telha_loop
+  Guid:
+    Data1: 463788066
+    Data2: 1194006594
+    Data3: -120526699
+    Data4: 1075870757
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 7685698257758194614}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 8325
+--- !u!114 &2447312667243906663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/mx_gameplay/gameplay
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: gameplay
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 2
+  ID:
+    data1: 3528440640
+    data2: 3006579529
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - cidade
+  - gameplay
+  - menu
+  Exists: 1
+--- !u!114 &3707619023032174447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/ui/sfx_words
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/ui/sfx_words
+  Guid:
+    Data1: 1044067488
+    Data2: 1230138814
+    Data3: -269340747
+    Data4: -268980584
+  Banks:
+  - {fileID: -989818137038834102}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
   Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 4000
+--- !u!114 &4569392885615011369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/sfx_idle/terreno
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: terreno
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3553265578
+    data2: 2040584647
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - floor
+  - celling
+  - rail
+  Exists: 1
+--- !u!114 &4877180464070372475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_ledge
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_ledge
+  Guid:
+    Data1: -1582342670
+    Data2: 1143227358
+    Data3: -2083882330
+    Data4: 1940839100
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 680
+--- !u!114 &5665767114427983905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/sfx_boost
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/sfx_boost
+  Guid:
+    Data1: 215650887
+    Data2: 1109349895
+    Data3: 609772701
+    Data4: 563296378
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3625
+--- !u!114 &5825147023113918433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/sfx_patins/terreno
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: terreno
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3553265578
+    data2: 2040584647
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - floor
+  - celling
+  - rail
+  Exists: 1
+--- !u!114 &6140841316347192198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/movement/idle_fio_loop
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/movement/idle_fio_loop
+  Guid:
+    Data1: -154760954
+    Data2: 1188448737
+    Data3: 2030875799
+    Data4: 1599642920
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -7354865619130412928}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 11357
+--- !u!114 &6444055091850033098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/itens/sfx_glasses
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/itens/sfx_glasses
+  Guid:
+    Data1: -1953088365
+    Data2: 1075713390
+    Data3: -312376173
+    Data4: 1541789265
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 782
+--- !u!114 &6776106392333851201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/ui/sfx_bookopen
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/ui/sfx_bookopen
+  Guid:
+    Data1: -1617012703
+    Data2: 1319209883
+    Data3: 1567517867
+    Data4: 868538925
+  Banks:
+  - {fileID: -989818137038834102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 935
+--- !u!114 &7685698257758194614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/idle_telha_loop/terreno
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: terreno
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3553265578
+    data2: 2040584647
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - floor
+  - celling
+  - rail
+  Exists: 1
