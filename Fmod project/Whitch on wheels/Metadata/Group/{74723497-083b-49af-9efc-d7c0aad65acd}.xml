@@ -6,6 +6,7 @@
 		</property>
 		<relationship name="masters">
 			<destination>{2dbab080-a9d6-46d6-9fa5-1c057c039fbb}</destination>
+			<destination>{0bc15b54-7835-4f4a-8c50-323e72369e33}</destination>
 		</relationship>
 		<relationship name="effectChain">
 			<destination>{b72dbd91-11cb-4e82-b8a9-22294bb432e9}</destination>

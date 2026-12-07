@@ -11,7 +11,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{01dfc111-f56a-42b5-8e4d-3088a17c94f5}</destination>
+			<destination>{66ab3021-4996-46a0-af29-438396809781}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{6ca2e21d-c3ff-4c60-92fe-d192845b2835}</destination>
@@ -104,7 +104,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{a7a6e1aa-e06f-4f30-8480-478b3c63b88e}">
 		<property name="volume">
-			<value>-1</value>
+			<value>-4</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
