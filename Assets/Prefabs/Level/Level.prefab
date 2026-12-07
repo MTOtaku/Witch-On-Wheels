@@ -12414,6 +12414,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8011307871008774902}
+  - component: {fileID: 1696197161543082599}
   m_Layer: 0
   m_Name: Level
   m_TagString: Untagged
@@ -12448,6 +12449,25 @@ Transform:
   - {fileID: 2183971706645209025}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1696197161543082599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9158151838521588286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24e2049c3b92e2847962ba238ed14556, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+  levelSound:
+    Guid:
+      Data1: 1778503617
+      Data2: 1076342967
+      Data3: 776462761
+      Data4: 2091034742
+    Path: event:/sfx/ambience/sfx_ambience
 --- !u!1001 &11013971037837079
 PrefabInstance:
   m_ObjectHideFlags: 0

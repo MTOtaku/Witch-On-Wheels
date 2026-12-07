@@ -1,3 +1,4 @@
+using FMOD;
 using UnityEngine;
 
 // Nomes dos estados no Animator Controller precisam ser idênticos
@@ -51,6 +52,7 @@ public class IdleState : GroundedState {
         base.Enter();
         player.PlayAnimation(PlayerAnim.Idle);
         player.StopPlayerSounds(player.PlayerSoundInstance);
+        player.PlayPlayerSounds(player.idleSound);
     }
 
     public override void Tick() {
@@ -579,6 +581,7 @@ public class GrindState : PlayerState {
     public override void Enter() {
         player.PlayPlayerSounds(player.runSound);
         Utils.ChangeGlobalParameter("terreno", "rail");
+        BackgroundSoundManager.Instance.ChangeParameter(BackgroundSoundManager.Instance.InstanciaMusica, "gameplay", "gameplay");
         _rail = player.GrindRail;
         _distance = player.GrindStartDistance;
         _height = player.PivotToFeet;
@@ -768,6 +771,7 @@ public class GrindState : PlayerState {
         player.SetGravityMultiplier(1f);
         player.SetRailGrinding(false);
         player.StartRailCooldown();
+        BackgroundSoundManager.Instance.ChangeParameter(BackgroundSoundManager.Instance.InstanciaMusica, "gameplay", "cidade");
 
         // Restaura a rotação e a posição originais do sprite.
         if (_visual != null) {

@@ -151,18 +151,18 @@ MonoBehaviour:
   _button: {fileID: 4867470345957187727}
   _hoverSound:
     Guid:
-      Data1: -1301852247
-      Data2: 1289032338
-      Data3: 156113065
-      Data4: 497616006
-    Path: event:/hover
+      Data1: 230512338
+      Data2: 1091912699
+      Data3: -1829060697
+      Data4: -429086071
+    Path: event:/sfx/sfx_hover
   _clickSound:
     Guid:
-      Data1: -1844067217
-      Data2: 1148380022
-      Data3: 140575116
-      Data4: -1873201623
-    Path: event:/button
+      Data1: -1446393923
+      Data2: 1262787851
+      Data3: 481980601
+      Data4: 418386599
+    Path: event:/sfx/sfx_confirm
 --- !u!114 &667955571638788434
 MonoBehaviour:
   m_ObjectHideFlags: 0
