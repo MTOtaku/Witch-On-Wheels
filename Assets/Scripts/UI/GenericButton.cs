@@ -4,8 +4,9 @@ using UnityEngine.UI;
 using FMOD.Studio;
 using FMODUnity;
 using TMPro;
+using UnityEngine.EventSystems;
 
-public class GenericButton : MonoBehaviour
+public class GenericButton : MonoBehaviour, IPointerEnterHandler
 {
     [SerializeField] private TextMeshProUGUI _buttonText;
     private Action _clickAction;
@@ -34,29 +35,29 @@ public class GenericButton : MonoBehaviour
     
     public void ClickButton()
     {
-       //PlayButtonMusic(_clickSound);
+       PlayButtonMusic(_clickSound);
         _clickAction?.Invoke();
     }
 
     public void ClickSelectedButton(int buttonIndex)
     {
-        //PlayButtonMusic(_clickSound);
+        PlayButtonMusic(_clickSound);
         _clickSelectedAction?.Invoke(buttonIndex, this);
     }
 
     public void HoverSelectedButton()
     {
-        //PlayButtonMusic(_hoverSound);
+        PlayButtonMusic(_hoverSound);
     }
 
-    /*private void PlayButtonMusic(EventReference soundReference)
+    private void PlayButtonMusic(EventReference soundReference)
     {
         if (Utils.IsMusicPlaying(buttonSoundInstance))
         {
             buttonSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
         buttonSoundInstance = Utils.FmodSoundPlay(buttonSoundInstance, soundReference);
-    }*/
+    }
 
     public void SetInteractableButtonState(bool isInteractable)
     {
@@ -66,5 +67,10 @@ public class GenericButton : MonoBehaviour
     public void SetActive(bool newState)
     {
         gameObject.SetActive(newState);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+       HoverSelectedButton();
     }
 }

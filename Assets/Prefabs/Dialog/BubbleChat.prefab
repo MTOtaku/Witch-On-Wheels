@@ -355,6 +355,27 @@ MonoBehaviour:
   body: {fileID: 6020928115051115206}
   bubbleDialogue: {fileID: 9088406807261513726}
   finishBubbleButton: {fileID: 7927716889300489455}
+  dialogPopUp:
+    Guid:
+      Data1: 441190095
+      Data2: 1299500132
+      Data3: 714171031
+      Data4: 1017959933
+    Path: event:/sfx/ui/sfx_dialogue
+  wordPopUp:
+    Guid:
+      Data1: 1044067488
+      Data2: 1230138814
+      Data3: -269340747
+      Data4: -268980584
+    Path: event:/sfx/ui/sfx_words
+  nextSound:
+    Guid:
+      Data1: -1446393923
+      Data2: 1262787851
+      Data3: 481980601
+      Data4: 418386599
+    Path: event:/sfx/ui/sfx_confirm
 --- !u!1001 &3727484178786511746
 PrefabInstance:
   m_ObjectHideFlags: 0

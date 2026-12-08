@@ -439,8 +439,10 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] public EventReference fallSound;
     [SerializeField] public EventReference jumpSound;
     [SerializeField] public EventReference groundedSound;
+    [SerializeField] public EventReference idleSound;
     [SerializeField] public EventReference runSound;
     [SerializeField] public EventReference railBoostSound;
+    [SerializeField] public EventReference railBoostMaxPowerSound;
 
     [Header("Componentes e Entrada")] public Rigidbody2D rb;
     public Animator animator;
@@ -883,7 +885,6 @@ public class PlayerController : MonoBehaviour {
         var touchingCollider = Physics2D.OverlapCircle(origin, groundCheckRadius, groundLayer);
         if(touchingCollider != null)
         {
-            UnityEngine.Debug.Log("Qual o Chao: " + touchingCollider.name + " " + touchingCollider.gameObject.layer);
             CurrentGroundLayer = touchingCollider.gameObject.layer;
         }
         bool touching = touchingCollider != null;
@@ -965,9 +966,15 @@ public class PlayerController : MonoBehaviour {
             if (_railBoostRechargeDelayTimer > 0f) {
                 _railBoostRechargeDelayTimer -= dt;
             }
-            else if (_railBoostCharge < railBoostMaxCharge && railBoostRechargeRate > 0f) {
-                _railBoostCharge = Mathf.Min(railBoostMaxCharge, _railBoostCharge + railBoostRechargeRate * dt);
-            }
+            else
+            {
+                if (_railBoostCharge < railBoostMaxCharge && railBoostRechargeRate > 0f)
+                {
+                    _railBoostCharge = Mathf.Min(railBoostMaxCharge, _railBoostCharge + railBoostRechargeRate * dt);
+                    if(_railBoostCharge == railBoostMaxCharge)
+                        PlayBoostSounds(railBoostMaxPowerSound);                        
+                }
+            } 
         }
 
         // Tempo no trilho: recarrega fora do trilho, depois de uma espera
@@ -1547,6 +1554,7 @@ public class PlayerController : MonoBehaviour {
         }
         else if (RailBoostReady) {
             _railBoostActive = true;
+            PlayBoostSounds(railBoostSound);
             _railBoostRechargeDelayTimer = railBoostRechargeDelay;
         }
     }
@@ -1559,7 +1567,6 @@ public class PlayerController : MonoBehaviour {
             if (!_railBoostActive && !_railBoostLocked && RailBoostReady) {
                 _railBoostActive = true;
                 _railBoostRechargeDelayTimer = railBoostRechargeDelay;
-                PlayBoostSounds(railBoostSound);
             }
         }
         else if (_railBoostActive) {
@@ -1577,6 +1584,9 @@ public class PlayerController : MonoBehaviour {
     public void AddRailBoostCharge(float amount){
         if (amount <= 0f || railBoostMaxCharge <= 0f) return;
         _railBoostCharge = Mathf.Min(railBoostMaxCharge, _railBoostCharge + amount);
+
+        if(_railBoostCharge == railBoostMaxCharge)
+            PlayBoostSounds(railBoostMaxPowerSound);
     }
 
     public void RefillRailBoost() => _railBoostCharge = Mathf.Max(0f, railBoostMaxCharge);

@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using FMOD.Studio;
+using FMODUnity;
 using TMPro;
 using UnityEngine;
 
@@ -12,6 +14,12 @@ public class BubbleChatController : MonoBehaviour
     [SerializeField] private GenericButton2D finishBubbleButton;
     private Action dialogFinishCallBack;
     private Coroutine showDialogCoroutine;
+
+    private EventInstance dialogInstance;
+    private EventInstance wordInstance;
+    [SerializeField] private EventReference dialogPopUp;
+    [SerializeField] private EventReference wordPopUp;
+    [SerializeField] private EventReference nextSound;
     void Start()
     {
         finishBubbleButton.SetupButton(FinishDialog);
@@ -30,6 +38,7 @@ public class BubbleChatController : MonoBehaviour
     {
         finishBubbleButton.gameObject.SetActive(false);
         dialogFinishCallBack = callback;
+        PlayDialogSounds(dialogPopUp);
         showDialogCoroutine = StartCoroutine(WriteDialog(dialog));
     }
 
@@ -45,6 +54,7 @@ public class BubbleChatController : MonoBehaviour
 
         while (count < dialog.Sentence.Length)
         {
+            PlayWordSounds(wordPopUp);
             bubbleDialogue.text += dialog.Sentence[count];
             yield return new WaitForSeconds(dialog.CharacterDisplayDelay);
             count++;
@@ -65,10 +75,13 @@ public class BubbleChatController : MonoBehaviour
         {
             ButtonClick();
         }
+        StopSounds(wordInstance);
+        PlayDialogSounds(nextSound);
     }
 
     private void FinishDialog()
     {
+        PlayDialogSounds(nextSound);
         bubbleDialogue.text = "";
         dialogFinishCallBack?.Invoke();
     }
@@ -76,5 +89,25 @@ public class BubbleChatController : MonoBehaviour
     public void ButtonClick()
     {
         finishBubbleButton?.OnPointerClick();
+    }
+
+    public void StopSounds(EventInstance instance)
+    {
+        if (Utils.IsMusicPlaying(instance))
+        {
+            instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+    }
+
+    public void PlayDialogSounds(EventReference soundReference)
+    {
+        StopSounds(dialogInstance);
+        dialogInstance = Utils.FmodSoundPlay(dialogInstance, soundReference);
+    }
+
+        public void PlayWordSounds(EventReference soundReference)
+    {
+        StopSounds(wordInstance);
+        wordInstance = Utils.FmodSoundPlay(wordInstance, soundReference);
     }
 }

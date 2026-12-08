@@ -17,7 +17,7 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GenericButton optionsButton;
     [SerializeField] private GenericButton creditsButton;
     [SerializeField] private GenericButton quitButton;
-
+    [SerializeField] private EventReference musicReference;
     //[SerializeField] private List<string> keyReferences;
     [SerializeField] private List<GenericButton> backsButtons;
     //[SerializeField] private int currentLanguageIndex;
@@ -41,7 +41,7 @@ public class MainMenuUI : MonoBehaviour
         {
             backButton.Initialize(BackToTitleScreen);
         }
-
+        BackgroundSoundManager.Instance.InicializarMusica(musicReference);
         gameVersionText.text = $"Game Version: {Application.version}";
     }
 

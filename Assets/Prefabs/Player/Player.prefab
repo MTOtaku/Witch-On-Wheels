@@ -994,49 +994,63 @@ MonoBehaviour:
       Data2: 1143227358
       Data3: -2083882330
       Data4: 1940839100
-    Path: event:/sfx/sfx_ledge
+    Path: event:/sfx/movement/sfx_ledge
   LedgeClimbSound:
     Guid:
       Data1: 967198204
       Data2: 1325176721
       Data3: -487846228
       Data4: 1774132250
-    Path: event:/sfx/sfx_climb
+    Path: event:/sfx/movement/sfx_climb
   fallSound:
     Guid:
       Data1: 1321599879
       Data2: 1218395796
       Data3: -203089238
       Data4: -577911442
-    Path: event:/sfx/sfx_fall
+    Path: event:/sfx/movement/sfx_fall
   jumpSound:
     Guid:
       Data1: -330800923
       Data2: 1259401127
       Data3: 1870582454
       Data4: -1897079005
-    Path: event:/sfx/sfx_jump
+    Path: event:/sfx/movement/sfx_jump
   groundedSound:
     Guid:
       Data1: -1489496179
       Data2: 1228808394
       Data3: -1375635328
       Data4: 354134271
-    Path: event:/sfx/sfx_land
+    Path: event:/sfx/movement/sfx_land
+  idleSound:
+    Guid:
+      Data1: -1012283044
+      Data2: 1309149075
+      Data3: -1982537805
+      Data4: 2114220923
+    Path: event:/sfx/movement/sfx_idle
   runSound:
     Guid:
       Data1: -2098027939
       Data2: 1291474408
       Data3: -1749600596
       Data4: -1739728775
-    Path: event:/sfx/sfx_patins
+    Path: event:/sfx/movement/sfx_patins
   railBoostSound:
     Guid:
       Data1: 215650887
       Data2: 1109349895
       Data3: 609772701
       Data4: 563296378
-    Path: event:/sfx/sfx_boost
+    Path: event:/sfx/movement/sfx_boost
+  railBoostMaxPowerSound:
+    Guid:
+      Data1: -185202321
+      Data2: 1275422846
+      Data3: -2083591034
+      Data4: 1195912907
+    Path: event:/sfx/ui/sfx_star
   rb: {fileID: 6477359272641182134}
   animator: {fileID: 91562889086148361}
   moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -9,10 +9,9 @@ public class BackgroundSoundManager : Singleton<BackgroundSoundManager>
 
     public void InicializarMusica(EventReference music)
     {
+        if(Utils.IsMusicPlaying(instanciaMusica))
+            return;
         instanciaMusica = Utils.FmodSoundPlay(instanciaMusica, music);
-    }
-    private void StartGame()
-    {
     }
 
     public void ChangeParameter(EventInstance instance, string parameterName, int newValue)
