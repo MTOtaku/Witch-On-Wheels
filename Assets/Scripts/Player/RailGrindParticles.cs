@@ -6,16 +6,10 @@ public class RailGrindParticles : MonoBehaviour
     [Tooltip("Se vazio, busca automaticamente no mesmo objeto ou nos pais.")]
     [SerializeField] private PlayerController player;
 
-    [Tooltip("Partícula de eletricidade no trilho (Fica sempre vertical).")]
-    [SerializeField] private ParticleSystem electricityParticles;
-
     [Tooltip("Partícula de faíscas do atrito (Gira e segue a direção).")]
     [SerializeField] private ParticleSystem sparksParticles;
 
     [Header("Posição e Direção")]
-    [Tooltip("Faz a eletricidade espelhar (flip X) acompanhando o lado que o Player olha.")]
-    [SerializeField] private bool flipElectricityWithPlayer = true;
-
     [Tooltip("Distância (unidades) para recuar a origem das faíscas para TRÁS da personagem.")]
     [SerializeField] private float sparksBackwardOffset = 0.5f;
 
@@ -25,10 +19,6 @@ public class RailGrindParticles : MonoBehaviour
     [Header("Faixa de Velocidade")]
     [Min(0f)][SerializeField] private float minSpeed = 1f;
     [Min(0.1f)][SerializeField] private float maxSpeed = 20f;
-
-    [Header("Eletricidade (Taxa de Emissão)")]
-    [SerializeField] private float minElectricityRate = 5f;
-    [SerializeField] private float maxElectricityRate = 35f;
 
     [Header("Faíscas (Taxa de Emissão)")]
     [Tooltip("Lembre-se de usar Rate Over Distance na partícula para curvas perfeitas!")]
@@ -40,7 +30,6 @@ public class RailGrindParticles : MonoBehaviour
     [SerializeField] private bool scaleSparksSpeed = false;
     [SerializeField] private Vector2 sparksStartSpeedRange = new Vector2(2f, 7f);
 
-    private ParticleSystem.EmissionModule _electricityEmission;
     private ParticleSystem.EmissionModule _sparksEmission;
     private ParticleSystem.MainModule _sparksMain;
     private bool _wasGrinding;
@@ -51,9 +40,6 @@ public class RailGrindParticles : MonoBehaviour
             player = GetComponentInParent<PlayerController>();
 
         transform.SetParent(null);
-
-        if (electricityParticles != null)
-            _electricityEmission = electricityParticles.emission;
 
         if (sparksParticles != null)
         {
@@ -87,12 +73,7 @@ public class RailGrindParticles : MonoBehaviour
             float t = Mathf.InverseLerp(minSpeed, maxSpeed, speed);
             UpdateParticleIntensity(t);
 
-            if (flipElectricityWithPlayer)
-            {
-                UpdateElectricityFlip();
-            }
-
-            // Lógica isolada para as Faíscas
+            // Lógica para as Faíscas
             if (sparksParticles != null && speed > 0.1f)
             {
                 // 1. Recua as faíscas para trás da direção do movimento
@@ -111,25 +92,11 @@ public class RailGrindParticles : MonoBehaviour
         _wasGrinding = shouldEmit;
     }
 
-    private void UpdateElectricityFlip()
-    {
-        if (electricityParticles == null) return;
-        int facing = player.FacingDirection;
-        Vector3 scale = electricityParticles.transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * facing;
-        electricityParticles.transform.localScale = scale;
-    }
-
     private void UpdateParticleIntensity(float normalizedSpeed)
     {
-        if (electricityParticles != null)
-        {
-            _electricityEmission.rateOverTime = Mathf.Lerp(minElectricityRate, maxElectricityRate, normalizedSpeed);
-        }
-
         if (sparksParticles != null)
         {
-            // Se você mudou para Rate Over Distance no Unity, este código agora ajusta o Rate Over Distance em vez do Rate Over Time!
+            // Ajusta o Rate Over Distance em vez do Rate Over Time para manter o rastro contínuo
             _sparksEmission.rateOverDistance = Mathf.Lerp(minSparksRate, maxSparksRate, normalizedSpeed);
             _sparksEmission.rateOverTime = 0f;
 
@@ -142,18 +109,12 @@ public class RailGrindParticles : MonoBehaviour
 
     private void PlayAllParticles()
     {
-        if (electricityParticles != null && !electricityParticles.isEmitting)
-            electricityParticles.Play();
-
         if (sparksParticles != null && !sparksParticles.isEmitting)
             sparksParticles.Play();
     }
 
     private void StopAllParticles()
     {
-        if (electricityParticles != null && electricityParticles.isPlaying)
-            electricityParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-
         if (sparksParticles != null && sparksParticles.isPlaying)
             sparksParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
