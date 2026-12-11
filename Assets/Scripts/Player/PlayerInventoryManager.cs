@@ -15,7 +15,6 @@ public class PlayerInventoryManager : MonoBehaviour
     {
         GameEvents.Item.DeliveryItem += ReceiveItem;
         GameEvents.Item.ReceiveItem += DeliveryItem;
-
     }
 
     private void OnDisable()
@@ -34,17 +33,18 @@ public class PlayerInventoryManager : MonoBehaviour
         GameEvents.UI.UpdateAvatarItemUI?.Invoke(playerItems);
     }
 
-    private void ReceiveItem(ItemData data)
+    private void ReceiveItem(ItemData data, int count)
     {
         var item = playerItems.Find(x => x.Item?.Name == data.Name);
         if(item != null)
         {
-            item.Amount++;
+            item.Amount += count;
         }
         else
         {
             ItemSlot newItem = new ItemSlot();
             newItem.ObtainNewItem(data);
+            newItem.Amount = count;
             var freeSlotIndex = playerItems.FindIndex(x => x.Item == null);
             if(freeSlotIndex >= 0)
             {
@@ -55,17 +55,16 @@ public class PlayerInventoryManager : MonoBehaviour
                 Debug.LogWarning("Inventório lotado impossível adicionar outro item");
             }
         }
-        GameEvents.Quest.PlayerObtainItem?.Invoke(data);
+        GameEvents.Quest.PlayerObtainItem?.Invoke(data, null, count);
         GameEvents.UI.UpdateAvatarItemUI?.Invoke(playerItems);
     }
 
-    private void DeliveryItem(ItemData data)
+    private void DeliveryItem(ItemData data, int count)
     {
         var index = playerItems.FindIndex(x => x.Item?.Name == data.Name);
-        UnityEngine.Debug.Log(index);
         if(index >= 0)
         {
-            playerItems[index].Amount--;
+            playerItems[index].Amount-= count;
 
             if(playerItems[index].Amount == 0)
             {

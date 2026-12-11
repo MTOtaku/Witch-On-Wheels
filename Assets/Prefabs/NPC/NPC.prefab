@@ -77,7 +77,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 3.5, y: 3.5, z: 3.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8782574110478085564}
@@ -303,7 +303,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 1.2, y: 3.5}
   m_Direction: 0
 --- !u!114 &7978970240591610894
 MonoBehaviour:
@@ -317,16 +317,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c6122bb197ccfb489d85994f9011f5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCController
-  npcState: 0
+  npcState: 1
   avatarData: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
   body: {fileID: 9179271077940576312}
+  colliderInteraction: {fileID: 9147273954890205626}
   dialogController: {fileID: 3276144742468995526, guid: 5585dc17f98112b4bbc9ba8dd00afdb5, type: 3}
   chatController: {fileID: 6332679031046644430}
   questStatus: {fileID: 6735744148121142911}
   defaultNPCDialog: {fileID: 11400000, guid: 3f470369bfbeb3c499689bbb6884a1e7, type: 2}
-  hasQuestToGiveDialog: {fileID: 0}
-  waitingToFinishQuestDialog: {fileID: 0}
-  questCompletedDialog: {fileID: 0}
+  hasQuestToGiveDialog: {fileID: 11400000, guid: b9a514d325c687d48ae174969347d4c8, type: 2}
+  waitingToFinishQuestDialog: {fileID: 11400000, guid: 6ebf3eb88e0856743813c2452b9a8c30, type: 2}
+  questCompletedDialog: {fileID: 11400000, guid: abd417d05c7a44f4fb361de9a49abd90, type: 2}
   preRequisiteQuestToShowQuest: {fileID: 0}
 --- !u!1001 &4578365723504575983
 PrefabInstance:
@@ -380,6 +381,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BubbleChat
       objectReference: {fileID: 0}
+    - target: {fileID: 7524298198392317729, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
+      propertyPath: avatar
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

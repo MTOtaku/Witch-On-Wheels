@@ -7,6 +7,9 @@ public class DialogData : ScriptableObject
     public List<DialogPart> SequenceDialog;
 
     public DeliverableObjectData NPCDeliveryAnItem;
+    public int CountDeliveryItem;
+    public DeliverableObjectData NPCReceiveAnItem;
+    public int CountReceiveItem;
 
     public DialogPart LoadNextSequence(int countSequence)
     {

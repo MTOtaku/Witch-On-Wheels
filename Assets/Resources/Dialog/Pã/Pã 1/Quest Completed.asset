@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ac85acac33652e4eb45f325dd2f3cec, type: 3}
+  m_Name: Quest Completed
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  SequenceDialog:
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: "N\xE3o acredito voc\xEA est\xE1 com uma cesta de legumes da minha
+      biv\xF3zinha?"
+    Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: Exatamente ela pediu para lhe entregar
+    Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: Nossa estou muito feliz
+    Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
+  - IsNeedClearDialog: 0
+    CharacterDisplayDelay: 0
+    Sentence: Tome seu pagamento na forma de tickets para comprar um sorvete
+    Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
+  NPCDeliveryAnItem: {fileID: 11400000, guid: 51c24ab7d8532d94b91a127888876896, type: 2}
+  CountDeliveryItem: 2
+  NPCReceiveAnItem: {fileID: 11400000, guid: e262450816715854584ed533a32d39de, type: 2}
+  CountReceiveItem: 1
