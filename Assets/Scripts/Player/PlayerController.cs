@@ -721,6 +721,10 @@ public class PlayerController : MonoBehaviour {
             // A manobra só vale dentro dos estados do seu tipo (ar: Rise/Fall/InvertedAir; trilho: Grind)
             if (_trickKind != TrickKind.None && !IsTrickCompatible(next)) CancelTrick(true);
         };
+
+        Time.timeScale = 1;
+        _isBookOpen = false;
+        BuildInstantTransitionSet();
     }
 
     private void OnEnable(){

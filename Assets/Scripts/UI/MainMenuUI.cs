@@ -25,7 +25,7 @@ public class MainMenuUI : MonoBehaviour
 
     [Header("Level Start")]
     [Tooltip("Nome do Level ou da Scene que vai iniciar ao apertar o Play")]
-    private const string GAME_SCENE_NAME = "LevelDesignBlocagem02RPD";
+    private const string GAME_SCENE_NAME = "GameLevel";
 
 
     private GameObject currentPanel;

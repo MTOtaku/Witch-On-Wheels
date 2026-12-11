@@ -155,14 +155,14 @@ MonoBehaviour:
       Data2: 1091912699
       Data3: -1829060697
       Data4: -429086071
-    Path: event:/sfx/sfx_hover
+    Path: event:/sfx/ui/sfx_hover
   _clickSound:
     Guid:
       Data1: -1446393923
       Data2: 1262787851
       Data3: 481980601
       Data4: 418386599
-    Path: event:/sfx/sfx_confirm
+    Path: event:/sfx/ui/sfx_confirm
 --- !u!114 &667955571638788434
 MonoBehaviour:
   m_ObjectHideFlags: 0

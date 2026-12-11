@@ -6,7 +6,7 @@ using UnityEngine.Pool;
 /// Lida com diversos tipos de pools de objetos.
 /// </summary>
 
-public class ObjectPoolManager : MonoBehaviour
+public class ObjectPoolManager : Singleton<ObjectPoolManager>
 {
     private GameObject _emptyHolder;
 
@@ -16,16 +16,20 @@ public class ObjectPoolManager : MonoBehaviour
     private static Dictionary<GameObject, ObjectPool<GameObject>> _objectPool;
     private static Dictionary<GameObject, GameObject> _cloneToPrefabMap;
 
-    void Awake()
+    protected override void Awake()
     {
-        _objectPool = new Dictionary<GameObject, ObjectPool<GameObject>>();
-        _cloneToPrefabMap = new Dictionary<GameObject, GameObject>();
-        SetupEmpties();
+        base.Awake();
+        if(Instance._emptyHolder == null)
+        {
+            _objectPool = new Dictionary<GameObject, ObjectPool<GameObject>>();
+            _cloneToPrefabMap = new Dictionary<GameObject, GameObject>();
+            SetupEmpties();   
+        }
     }
 
     private void SetupEmpties()
     {
-        _emptyHolder = new GameObject("Object Pools");
+        Instance._emptyHolder = new GameObject("Object Pools");
 
         _dialogSystemEmpty = new GameObject("DialogSystem");
         _dialogSystemEmpty.transform.SetParent(_emptyHolder.transform);

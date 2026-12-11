@@ -48,7 +48,6 @@ public class WitchBookUI : MonoBehaviour
 
     public void SetBookVisibility(TypeBook type, List<GameQuest> playerQuests)
     {
-        Debug.Log("Aqui abriu");
         quests = playerQuests;
         CloseQuestUI();
         body.gameObject.SetActive(!body.gameObject.activeSelf);
@@ -67,11 +66,13 @@ public class WitchBookUI : MonoBehaviour
                 optionButton.SetActive(true);
                 menuExitButton.SetActive(true);
                 questButton.ClickSelectedButton(0);
+                 optionsUI.SetupOptionsButton(type);
             break;
            case TypeBook.MenuBook:
                 optionButton.SetActive(true);
                 menuExitButton.SetActive(true);
                 optionButton.ClickSelectedButton(2);
+                optionsUI.SetupOptionsButton(type);
                 break;
 
            case TypeBook.CreditsBook:
@@ -81,6 +82,7 @@ public class WitchBookUI : MonoBehaviour
                 break; 
         }
     }
+
     private void DesactiveAllButtons()
     {
         questButton.SetActive(false);

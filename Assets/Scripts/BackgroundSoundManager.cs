@@ -9,6 +9,7 @@ public class BackgroundSoundManager : Singleton<BackgroundSoundManager>
 
     public void InicializarMusica(EventReference music)
     {
+        Debug.Log("Ola");
         if(Utils.IsMusicPlaying(instanciaMusica))
             return;
         instanciaMusica = Utils.FmodSoundPlay(instanciaMusica, music);
