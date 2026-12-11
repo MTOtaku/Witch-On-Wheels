@@ -414,6 +414,7 @@ GameObject:
   - component: {fileID: 7262053786745677470}
   - component: {fileID: 5266892985028019736}
   - component: {fileID: 1833199572862793130}
+  - component: {fileID: 3576548002810220399}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -430,7 +431,7 @@ Transform:
   m_GameObject: {fileID: 3994564286547819278}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.7799997, z: -10}
+  m_LocalPosition: {x: -2.3703616, y: 5.0666714, z: -13.333335}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -471,7 +472,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10.94
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -561,6 +562,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!114 &3576548002810220399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3994564286547819278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
+  ShowDebugText: 0
+  ShowCameraFrustum: 1
+  IgnoreTimeScale: 0
+  WorldUpOverride: {fileID: 0}
+  ChannelMask: -1
+  UpdateMethod: 2
+  BlendUpdateMethod: 1
+  LensModeOverride:
+    Enabled: 0
+    DefaultMode: 2
+  DefaultBlend:
+    Style: 1
+    Time: 2
+    CustomCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  CustomBlends: {fileID: 0}
 --- !u!1 &4912226968568462924
 GameObject:
   m_ObjectHideFlags: 0
@@ -761,8 +794,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 23.49, y: -17.24, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.74999994, y: 0.74999994, z: 0.74999994}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2228567907260216212}
   - {fileID: 8701793374564086483}
@@ -836,7 +869,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
@@ -852,17 +885,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d2b36ce80a6e6d44b930afed122d2d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 10
-  accelerationTime: 0.5
-  decelerationTime: 2
+  maxSpeed: 14
+  accelerationTime: 0.2
+  decelerationTime: 0.3
   overspeedDeceleration: 1
-  turnOverMinSpeed: 1
-  jumpForce: 12
-  jumpSpeed: 0
-  jumpCutMultiplier: 0.3
-  fallMultiplier: 2
-  coyoteTime: 0.15
-  jumpBufferTime: 0.15
+  turnOverMinSpeed: 0.5
+  jumpForce: 12.5
+  jumpSpeed: 23
+  jumpCutMultiplier: 0.35
+  fallMultiplier: 4
+  coyoteTime: 0.2
+  jumpBufferTime: 0.2
   groundCheck: {fileID: 2224227966048103197}
   groundLayer:
     serializedVersion: 2
@@ -874,13 +907,13 @@ MonoBehaviour:
     m_Bits: 72
   wallCheckDistance: 0.15
   wallGrabEnabled: 1
-  wallGrabDuration: 0.6
+  wallGrabDuration: 0.8
   wallSlideSpeed: 2.5
   wallJumpEnabled: 1
-  wallJumpForce: 7
-  wallJumpHorizontalForce: 10
-  wallJumpControlLockDuration: 0.4
-  wallJumpCooldown: 0.1
+  wallJumpForce: 15
+  wallJumpHorizontalForce: 7
+  wallJumpControlLockDuration: 0.8
+  wallJumpCooldown: 0
   ledgeCheckDistance: 0.5
   ledgeGrabOffset: {x: 0.35, y: 0.7}
   ledgeClimbOffset: {x: 0.5, y: 2}
@@ -901,7 +934,7 @@ MonoBehaviour:
   railHopInput: 0.5
   railReattachCooldown: 0.25
   railSwitchRange: 3
-  railTimeLimitEnabled: 1
+  railTimeLimitEnabled: 0
   railTimeUpgradeLevels:
   - 45
   - 60
@@ -912,33 +945,33 @@ MonoBehaviour:
   railTimeRechargeDelay: 1
   railTimeMinToEnter: 1.5
   railTimeRemaining: 45
-  railCruiseSpeed: 9
+  railCruiseSpeed: 11
   railAcceleration: 8
-  railTurnDeceleration: 18
+  railTurnDeceleration: 57
   railSlopeEnabled: 1
   railSlopeGravity: 20
   railSlopeMinAngle: 5
   railSlopeMaxSpeed: 25
-  railSlopeMinSpeed: 3
+  railSlopeMinSpeed: 11
   railBoostAction: {fileID: -7471211009204490832, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   railBoostToggle: 1
   railBoostEffect: {fileID: 8196298488705489854}
   railBoostMaxSpeed: 40
-  railBoostAcceleration: 40
+  railBoostAcceleration: 60
   railBoostMaxCharge: 100
   railBoostDrainRate: 15
   railBoostRechargeRate: 25
-  railBoostRechargeDelay: 1.5
+  railBoostRechargeDelay: 3
   railBoostMinChargeToStart: 20
   railBoostCollectibleRecharge: 30
   collector: {fileID: 7149332743464143872}
-  railBoostEndDeceleration: 10
+  railBoostEndDeceleration: 40
   railTiltVisual: 1
   railVisual: {fileID: 5313584631457963771}
   railTiltSpeed: 12
   railFlipVisual: 1
-  railJumpForce: 12
-  railEndLaunchForce: 18
+  railJumpForce: 8
+  railEndLaunchForce: 5
   railSwitchSpeed: 12
   railSwitchAnimDuration: 0.3
   railFlipAction: {fileID: 8281549577370558145, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -969,8 +1002,8 @@ MonoBehaviour:
   railDropInputThreshold: 0.5
   railDropIgnoreTime: 0.4
   railDownSwitchesRail: 1
-  railMomentumDuration: 2
-  railAirTurnDeceleration: 18
+  railMomentumDuration: 0
+  railAirTurnDeceleration: 30
   railEntryKeepDirectionSpeed: 2
   TurnOverSprite: {fileID: 1467571229178400737}
   flipSpriteToFacing: 1
@@ -1078,7 +1111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DevCheatFly
   enableCheatAction: {fileID: 2570238036646058757, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   cheatMoveAction: {fileID: 6755962695049114211, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  flySpeed: 12
+  flySpeed: 80
   controller: {fileID: 6725432222808393767}
   cheatActive: 0
 --- !u!95 &91562889086148361
@@ -1339,7 +1372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3961917053620222252, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: 4.12
       objectReference: {fileID: 0}
     - target: {fileID: 3961917053620222252, guid: 5c6f5e440d36bd446a2cfa2aafc36c71, type: 3}
       propertyPath: m_LocalPosition.z

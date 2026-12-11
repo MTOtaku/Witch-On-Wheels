@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 680626078666521795, guid: 7ff2645ad1fdd634a9e4c0944f3fca59, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.29
+      objectReference: {fileID: 0}
     - target: {fileID: 6949440823164425691, guid: 7ff2645ad1fdd634a9e4c0944f3fca59, type: 3}
       propertyPath: m_Name
       value: Senhora Gaia
