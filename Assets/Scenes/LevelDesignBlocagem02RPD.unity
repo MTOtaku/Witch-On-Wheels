@@ -128,18 +128,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 437234217836118186, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.74999994
-      objectReference: {fileID: 0}
-    - target: {fileID: 437234217836118186, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.74999994
-      objectReference: {fileID: 0}
-    - target: {fileID: 437234217836118186, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.74999994
-      objectReference: {fileID: 0}
-    - target: {fileID: 437234217836118186, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 467.6
       objectReference: {fileID: 0}
@@ -179,169 +167,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 437234217836118186, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.3703616
-      objectReference: {fileID: 0}
-    - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.0666714
-      objectReference: {fileID: 0}
-    - target: {fileID: 1893777308391906746, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -13.333335
-      objectReference: {fileID: 0}
-    - target: {fileID: 3600075169590544203, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: flySpeed
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 6477359272641182134, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: maxSpeed
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: jumpForce
-      value: 12.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: jumpSpeed
-      value: 23
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: coyoteTime
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railJumpForce
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: wallJumpForce
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: fallMultiplier
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: jumpBufferTime
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railCruiseSpeed
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: accelerationTime
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: decelerationTime
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: turnOverMinSpeed
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: wallGrabDuration
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: wallJumpCooldown
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: jumpCutMultiplier
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostCooldown
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostDuration
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostMaxSpeed
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railSlopeMinSpeed
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: ledgeCheckDistance
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: ledgeClimbDuration
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railEndLaunchForce
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railMomentumDuration
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railTimeLimitEnabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railTurnDeceleration
-      value: 57
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostAcceleration
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostRechargeDelay
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railAirTurnDeceleration
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: wallJumpHorizontalForce
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: railBoostEndDeceleration
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 6725432222808393767, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: wallJumpControlLockDuration
-      value: 0.8
-      objectReference: {fileID: 0}
     - target: {fileID: 7093237488894433883, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7897587069675284398, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      propertyPath: orthographic size
-      value: 10
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3994564286547819278, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2077499540}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
 --- !u!1 &419159080
 GameObject:
@@ -22540,43 +22373,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015284083}
   m_CullTransparentMesh: 1
---- !u!1 &2077499538 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3994564286547819278, guid: b3f9d86e1d32c66469ae2139c6d41ef1, type: 3}
-  m_PrefabInstance: {fileID: 89694615}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2077499540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2077499538}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
-  ShowDebugText: 0
-  ShowCameraFrustum: 1
-  IgnoreTimeScale: 0
-  WorldUpOverride: {fileID: 0}
-  ChannelMask: -1
-  UpdateMethod: 2
-  BlendUpdateMethod: 1
-  LensModeOverride:
-    Enabled: 0
-    DefaultMode: 2
-  DefaultBlend:
-    Style: 1
-    Time: 2
-    CustomCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
