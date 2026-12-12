@@ -11,6 +11,7 @@ public static class GameEvents
 
     public static class System
     {
+        public static Action FinishGame;
         public static Action<bool, PauseTypeEnum> PauseGame;
         public static Action<List<AvatarData>> HideAvatarsAfterTaskCompleted;
         public static Action<List<AvatarData>> ShowAvatarsAfterTaskCompleted;

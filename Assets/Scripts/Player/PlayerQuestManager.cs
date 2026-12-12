@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Threading.Tasks;
 using System.Collections;
+using FMOD;
+using System;
 
 public class PlayerQuestManager : MonoBehaviour
 {
@@ -111,7 +113,6 @@ public class GameQuest
         yield return null; 
         IsComplete = true;
         GameEvents.Quest.QuestCompleted?.Invoke(QuestName);
-
     }
 }
 
@@ -125,7 +126,7 @@ public class Task
     public bool IsComplete;
 
     public void Initialize(TaskData data)
-    {        
+    {
         foreach (var subTaskData in data.SubTasks)
         {
             SubTask subTask = new SubTask();
@@ -155,6 +156,7 @@ public class Task
             if (!subtask.IsComplete)
             {
                 var wasComplete = subtask.CheckObjective(objective, npcObjective);
+                UnityEngine.Debug.Log(wasComplete);
                 if (!wasComplete)
                 {
                     isAllCompleted = false;
@@ -190,6 +192,10 @@ public class Task
             {
                 subtask.UpdateAvatarSubTaskDialog((AvatarData) subtask.Objective);
             }
+
+            if(subtask.ObjectiveType == ObjectiveTypeEnum.Place)
+                subtask.UpdateAvatarSubTaskDialog((AvatarData) subtask.Objective);
+
         }
     }
 }
@@ -231,6 +237,7 @@ public class SubTask
             {
                 compareItem = DeliveryItem;
             }
+
             if(ObjectiveType == ObjectiveTypeEnum.Avatar && objectiveSubtask.Name == compareItem.Name)
             {
                 IsComplete = true;
@@ -240,6 +247,13 @@ public class SubTask
             {
                 IsComplete = true;
             }
+
+            if(ObjectiveType == ObjectiveTypeEnum.Place && objectiveSubtask.Name == compareItem.Name)
+            {
+                IsComplete = true;
+            }
+
+
         }
         return IsComplete;
     }
