@@ -61,6 +61,7 @@ public class GameQuest
 {
     private MonoBehaviour _runner;
     public string QuestName;
+    public Sprite QuestPostage;
     public string Description;
 
     public List<Task> QuestTask = new List<Task>();
@@ -71,6 +72,7 @@ public class GameQuest
     {
         _runner = runner;
         QuestName = data.Name;
+        QuestPostage = data.QuestPostage;
         Description = data.Description;
         CurrentTaskIndex = 0;
         foreach (var taskData in data.Tasks)

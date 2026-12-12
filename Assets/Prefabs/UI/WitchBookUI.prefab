@@ -558,6 +558,7 @@ MonoBehaviour:
   questName: {fileID: 5826365133902510512}
   questDescription: {fileID: 3299567569244676887}
   questTask: {fileID: 3536420634289007994}
+  questPostage: {fileID: 8850397921875581117}
   questReward: {fileID: 1374640741600374491}
 --- !u!1 &995124120103930329
 GameObject:

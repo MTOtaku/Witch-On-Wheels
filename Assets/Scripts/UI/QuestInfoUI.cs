@@ -9,6 +9,7 @@ public class QuestInfoUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI questName;
     [SerializeField] private TextMeshProUGUI questDescription;
     [SerializeField] private TextMeshProUGUI questTask;
+    [SerializeField] private Image questPostage;
     [SerializeField] private Image questReward;
 
 
@@ -17,6 +18,8 @@ public class QuestInfoUI : MonoBehaviour
         questName.text = quest.QuestName;
         questDescription.text = quest.Description;
         questTask.text = FormaterTaskText(quest.QuestTask, quest.CurrentTaskIndex);
+        questPostage.sprite = quest.QuestPostage;
+        questPostage.color = quest.IsComplete ? Color.white : Color.black;
         questReward.enabled = quest.IsComplete;
     }
 
