@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Name: Sorvete Gelado
   Description: Sorvete geladinho o mais gelado de toda a cidade
-  ItemUIImage: {fileID: -6833696879240967287, guid: a672650c3ac90914f82dbae30a44f1b7, type: 3}
-  ItemBodyImage: {fileID: -6833696879240967287, guid: a672650c3ac90914f82dbae30a44f1b7, type: 3}
+  ItemUIImage: {fileID: 21300000, guid: 538461534fb70ba4d9ba1102c84e0eb1, type: 3}
+  ItemBodyImage: {fileID: 21300000, guid: 538461534fb70ba4d9ba1102c84e0eb1, type: 3}

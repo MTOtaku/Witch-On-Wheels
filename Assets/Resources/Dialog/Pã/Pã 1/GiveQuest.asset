@@ -28,7 +28,7 @@ MonoBehaviour:
     Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: Considere o trabalho concluido
+    Sentence: Considere o trabalho concluido.
     Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   NPCDeliveryAnItem: {fileID: 11400000, guid: 54ac6b622b73fde499a0b51af5e9b9e3, type: 2}
   CountDeliveryItem: 1

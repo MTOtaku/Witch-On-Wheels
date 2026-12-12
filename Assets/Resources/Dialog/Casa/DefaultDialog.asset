@@ -15,7 +15,7 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: "Ainda est\xE1 muito cedo para dormir"
+    Sentence: "Ainda est\xE1 muito cedo para dormir."
     Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
   CountDeliveryItem: 0

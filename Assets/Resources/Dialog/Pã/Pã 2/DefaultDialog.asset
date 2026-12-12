@@ -15,7 +15,7 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0.05
-    Sentence: Nossa que sorvete delicioso
+    Sentence: Nossa que sorvete delicioso.
     Avatar: {fileID: 11400000, guid: 51e8d412bb5770340a8aed8b81b82010, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
   CountDeliveryItem: 0

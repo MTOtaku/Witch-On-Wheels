@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: A horta da bisa
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   Name: A horta da bisa
-  Description: "Uma senhora que n\xE3o para de conversar sobre seu bisneto pedindo
-    que leve uma CESTA DE LEGUMES."
+  QuestPostage: {fileID: 21300000, guid: dbd17199f7db7a8458ba73ebc4e90a4c, type: 3}
+  Description: "Meu primeiro trabalho! A senhorinha deseja que eu entregue a cesta
+    de legumes para seu bisneto, mas onde est\xE1 ele?!!!"
   Tasks:
   - {fileID: 11400000, guid: 0ece765f77b3b724da1d3f57629eab1f, type: 2}
   - {fileID: 11400000, guid: 6bedab48041c5fa42b46ea92d65ce147, type: 2}
