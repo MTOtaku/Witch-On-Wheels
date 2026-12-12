@@ -28,7 +28,6 @@ public class QuestInfoUI : MonoBehaviour
         {
             if(indexTask <= currentQuestTaskIndex)
             {
-                Debug.Log(task.IsComplete);
                 textoFinal += task.IsComplete ? "\u25A0 " : "\u2713 ";
                 textoFinal += task.Name + "\n";
                 foreach(var subTask in task.SubTasks)
