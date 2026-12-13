@@ -15,7 +15,7 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: Finalmente cheguei em casa e poderei descansar
+    Sentence: Finalmente cheguei em casa e poderei descansar.
     Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   NPCDeliveryAnItem: {fileID: 11400000, guid: a287541e1bdb41c45abac57b39061e33, type: 2}
   CountDeliveryItem: 1

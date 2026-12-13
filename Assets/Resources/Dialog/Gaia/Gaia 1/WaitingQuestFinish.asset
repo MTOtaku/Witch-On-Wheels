@@ -15,6 +15,9 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0.05
-    Sentence: Aguarde mais um pouco estou terminando de preparar a cesta de legume
+    Sentence: Aguarde mais um pouco estou terminando de preparar a cesta de legume.
     Avatar: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
+  CountDeliveryItem: 0
+  NPCReceiveAnItem: {fileID: 0}
+  CountReceiveItem: 0

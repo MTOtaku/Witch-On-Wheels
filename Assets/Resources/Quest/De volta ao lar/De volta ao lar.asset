@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: De volta ao lar
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   Name: De volta ao lar
+  QuestPostage: {fileID: -7731744368768497498, guid: d98a8d9ae7d45cf4587c3873cd00b4de, type: 3}
   Description: Depois de um dia cansativo de trabalho chegou o momento de voltar
     para casa e descansar
   Tasks:

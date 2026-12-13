@@ -15,11 +15,11 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: "Aqui est\xE1 uma deliciosa Cesta de Legumes"
+    Sentence: "Aqui est\xE1. Uma deliciosa Cesta de Legumes."
     Avatar: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: "Entregarei o mais r\xE1pido que eu consigo"
+    Sentence: "Entregarei o mais r\xE1pido que eu consigo."
     Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0

@@ -15,15 +15,10 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: "Cuidados com a natureza \xE9 um dom que herdei da minha bisav\xF3"
-    Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
-  - IsNeedClearDialog: 0
-    CharacterDisplayDelay: 0
-    Sentence: "Voc\xEA sente falta dela?"
-    Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
-  - IsNeedClearDialog: 0
-    CharacterDisplayDelay: 0
-    Sentence: "Bastante s\xF3 de imaginar consigo sentir o sabor dos seus deliciosos
-      legumes"
+    Sentence: " Ol\xE1! T\xE1 olhando o qu\xEA? Se \xE9 meu ticket de sorvete, saiba
+      que n\xE3o vou entregar!"
     Avatar: {fileID: 11400000, guid: c15877f86b610564eb1b46794fb57ef5, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
+  CountDeliveryItem: 0
+  NPCReceiveAnItem: {fileID: 0}
+  CountReceiveItem: 0

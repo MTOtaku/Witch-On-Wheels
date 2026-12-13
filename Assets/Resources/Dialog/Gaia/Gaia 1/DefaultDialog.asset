@@ -15,7 +15,7 @@ MonoBehaviour:
   SequenceDialog:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: Ai ai como amo cuidar da minha horta
+    Sentence: Ai ai como amo cuidar da minha horta.
     Avatar: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
@@ -27,3 +27,6 @@ MonoBehaviour:
       minha horta"
     Avatar: {fileID: 11400000, guid: 9ccb534b4c0514646b6b42497fcb4ce2, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
+  CountDeliveryItem: 0
+  NPCReceiveAnItem: {fileID: 0}
+  CountReceiveItem: 0

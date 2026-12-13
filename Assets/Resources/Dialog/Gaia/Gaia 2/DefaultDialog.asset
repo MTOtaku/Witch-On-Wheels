@@ -16,11 +16,11 @@ MonoBehaviour:
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
     Sentence: Nossa obrigado por ajudar a me reunir com meu bisneto. Estou muito
-      feliz
+      feliz.
     Avatar: {fileID: 11400000, guid: d709f8f551cf303439eb9158df56cad6, type: 2}
   - IsNeedClearDialog: 0
     CharacterDisplayDelay: 0
-    Sentence: Espero que possam se ver mais vezes
+    Sentence: Espero que possam se ver mais vezes.
     Avatar: {fileID: 11400000, guid: 14c4ab30b76c8f448896af3eaf9a2c06, type: 2}
   NPCDeliveryAnItem: {fileID: 0}
   CountDeliveryItem: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Que Calor...
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   Name: Que Calor...
+  QuestPostage: {fileID: 21300000, guid: 60a9269c410c8a54a8fb533eb68a8e0d, type: 3}
   Description: Entregue o sorvete antes que derreta
   Tasks:
   - {fileID: 11400000, guid: 62643b15556c11143957815d659ae550, type: 2}
